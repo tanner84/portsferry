@@ -212,7 +212,7 @@ function _getFocalEntities() {
 
 function _buildResultRow(entity, type) {
   const li = document.createElement('div');
-  li.className = 'sr-item';
+  li.className = type === 'property' ? 'sr-item sr-property-item' : 'sr-item';
   li.setAttribute('role', 'button');
   li.setAttribute('tabindex', '0');
 
