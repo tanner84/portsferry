@@ -710,12 +710,7 @@ PF.panels._renderEventList = function () {
 
       /* Battle-type events: find matching BATTLES record and enter Battle Mode */
       if (li.dataset.evtType === 'battle') {
-        const battle = (PF.data.raw.BATTLES || []).find(b =>
-          b.name === evt.name ||
-          b.date === evt.date ||
-          (Math.abs(PF.data._parseCoord(b.lat) - PF.data._parseCoord(evt.lat)) < 0.01 &&
-           Math.abs(PF.data._parseCoord(b.lng) - PF.data._parseCoord(evt.lng)) < 0.01)
-        );
+        const battle = PF.data.getBattleForEvent(evt);
         if (battle) { PF.panels.showBattle(battle); return; }
       }
 
@@ -818,9 +813,9 @@ PF.panels.setView = function (view) {
 
 PF.panels._renderBattleMarkers = function () {
   (PF.data.raw.BATTLES || []).forEach(b => {
-    const lat = PF.data._parseCoord(b.lat);
-    const lng = PF.data._parseCoord(b.lng);
-    if (lat === null || lng === null) return;
+    const coordinates = PF.data.getBattleCoordinates(b);
+    if (!coordinates) return;
+    const { lat, lng } = coordinates;
 
     /* X-shaped battle site marker using divIcon */
     const icon = L.divIcon({
@@ -894,15 +889,7 @@ PF.panels.showIndividual = function (ind) {
   const aff      = ind.affiliation || 'Unknown';
   const affCls   = PF.map.affiliationClass(aff);
 
-  /* Split social neighbors: lateral coordination vs regular social */
-  const LATERAL_TYPES = new Set(['intelligence contact', 'coordination contact', 'supply contact']);
   const allNeighbors  = PF.data.getNetworkNeighbors(ind.ind_id);
-  const socialNeighbors  = allNeighbors.filter(({ relationship }) =>
-    !LATERAL_TYPES.has((relationship || '').toLowerCase())
-  );
-  const lateralNeighbors = allNeighbors.filter(({ relationship }) =>
-    LATERAL_TYPES.has((relationship || '').toLowerCase())
-  );
 
   const propLinks = PF.data.getIndividualProperties(ind.ind_id);
   const parishLinks = (PF.data.raw.IND_CHURCH || []).filter(link => link.ind_id === ind.ind_id && link.ch_id === 'ch_st_james_santee');
@@ -931,11 +918,13 @@ PF.panels.showIndividual = function (ind) {
       <p class="story-prose">Co-trustee of Old Bluff Presbyterian Church (1761–) and co-executor of Bluff Hector McNeill&#8217;s estate &#8212; while simultaneously representing Cumberland County at the Hillsboro Convention as a Patriot in 1776.</p>
     </div>` : ''}
 
-    ${_buildOrgContext(ind, lateralNeighbors)}
+    ${_buildOrgContext(ind, [])}
+
+    ${_buildIndividualBattleAssociations(ind.ind_id)}
 
     ${ind.battles_present ? `
     <div class="story-section">
-      <div class="story-section-label">Military record</div>
+      <div class="story-section-label">Military record summary</div>
       <p class="story-prose">${h(ind.battles_present)}</p>
     </div>` : ''}
 
@@ -945,21 +934,7 @@ PF.panels.showIndividual = function (ind) {
       <p class="story-prose">${h(ind.exception_reason)}</p>
     </div>` : ''}
 
-    ${socialNeighbors.length > 0 ? `
-    <div class="story-section">
-      <div class="story-section-label">Social network — ${socialNeighbors.length} connection${socialNeighbors.length !== 1 ? 's' : ''}</div>
-      <ul class="conn-list">
-        ${socialNeighbors.slice(0, 14).map(({ individual: n, relationship }) => `
-          <li data-ind-id="${h(n.ind_id)}" role="button" tabindex="0">
-            <span class="dot dot-${PF.map.affiliationClass(n.affiliation)}"></span>
-            ${h(n.full_name || 'Unknown')}
-            <span class="conn-rel">${h(relationship)}</span>
-          </li>`).join('')}
-        ${socialNeighbors.length > 14
-          ? `<li style="font-style:italic;color:var(--text-muted)">…and ${socialNeighbors.length - 14} more</li>`
-          : ''}
-      </ul>
-    </div>` : ''}
+    ${_buildRecordedConnections(allNeighbors)}
 
     ${parishLinks.length ? `<div class="story-section"><div class="story-section-label">St. James Santee parish records</div>${parishLinks.map(link => `<p class="story-prose"><strong>${h(link.role)} · ${h(link.date_from)}${link.date_to !== link.date_from ? ' to '+h(link.date_to) : ''}</strong><br>${h(link.notes)}</p>`).join('')}</div>` : ''}
     ${ind.notes ? `<div class="story-section"><div class="story-section-label">Research notes</div><p class="story-prose">${h(ind.notes)}</p></div>` : ''}
@@ -988,8 +963,8 @@ PF.panels.showIndividual = function (ind) {
   PF.journey?.syncControls();
   PF.journey?.render();
 
-  /* Wire social neighbor clicks */
-  document.querySelectorAll('#story-entity .conn-list li[data-ind-id]').forEach(li => {
+  /* Wire recorded connection clicks without intercepting citation links. */
+  document.querySelectorAll('#story-entity .conn-list button[data-ind-id]').forEach(li => {
     const go = () => {
       const neighbor = PF.data.getIndividualById(li.dataset.indId);
       if (!neighbor) return;
@@ -997,7 +972,13 @@ PF.panels.showIndividual = function (ind) {
       PF.network.renderForIndividual(neighbor.ind_id);
     };
     li.addEventListener('click', go);
-    li.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  });
+
+  document.querySelectorAll('#story-entity button[data-battle-association]').forEach(button => {
+    button.addEventListener('click', () => {
+      const battle = (PF.data.raw.BATTLES || []).find(b => b.battle_id === button.dataset.battleAssociation);
+      if (battle) PF.panels.showBattle(battle);
+    });
   });
 
   /* Wire lateral coordination clicks */
@@ -1028,6 +1009,36 @@ PF.panels.showIndividual = function (ind) {
   PF.map.clearProperties();
   if (propLinks.length > 0) PF.map.renderProperties(propLinks);
 };
+
+function _buildRecordedConnections(neighbors) {
+  const labels = ['Social and community connections', 'Military service', 'Operational contacts', 'Opposing actors', 'Other recorded connections'];
+  return labels.map(label => {
+    const entries = neighbors.filter(n => PF.data.getRelationshipCategory(n.relationship) === label);
+    if (!entries.length) return '';
+    const render = ({ individual, relationship, edge }) => `
+      <li class="recorded-connection">
+        <button type="button" class="property-person-button" data-ind-id="${h(individual.ind_id)}">${h(individual.full_name || 'Unknown')}</button>
+        <span class="conn-rel">${h(relationship || 'Relationship not specified')}</span>
+        ${edge.notes ? `<details><summary>Relationship notes</summary><p class="story-prose">${h(edge.notes)}</p></details>` : ''}
+        ${PF.data.getSourcesForEntity(edge).map(_srcCitation).join('')}
+      </li>`;
+    return `<div class="story-section"><div class="story-section-label">${h(label)} — ${entries.length}</div>
+      <ul class="conn-list">${entries.slice(0, 8).map(render).join('')}</ul>
+      ${entries.length > 8 ? `<details><summary>Show ${entries.length - 8} more connections</summary><ul class="conn-list">${entries.slice(8).map(render).join('')}</ul></details>` : ''}</div>`;
+  }).join('');
+}
+
+function _buildIndividualBattleAssociations(ind_id) {
+  const associations = PF.data.getIndividualBattleAssociations(ind_id);
+  if (!associations.length) return '';
+  return `<div class="story-section"><div class="story-section-label">Battle and campaign associations</div>
+    ${associations.map(({ battle, bp }) => `<div class="battle-association">
+      <button type="button" class="property-person-button" data-battle-association="${h(battle.battle_id)}">${h(battle.name || battle.battle_id)}</button>
+      <p class="story-prose">${h(battle.date || 'Date not recorded')}${bp.role ? '<br>' + h(bp.role) : ''}</p>
+      ${bp.association_basis ? `<p class="story-prose">Basis: ${h(bp.association_basis)}</p>` : ''}
+      ${bp.casualty && bp.casualty.toLowerCase() !== 'none' ? `<p class="story-prose">Recorded casualty: ${h(bp.casualty)}</p>` : ''}
+      ${PF.data.getSourcesForEntity(bp).map(_srcCitation).join('')}</div>`).join('')}</div>`;
+}
 
 /**
  * Build the Organizational Context section HTML for an individual.
@@ -1090,7 +1101,8 @@ function _buildOrgContext(ind, lateralNeighbors) {
       const unit   = PF.data.getUnitById(link.unit_id);
       const affCls = unit ? PF.map.affiliationClass(unit.affiliation) : 'unknown';
       const period = link.date_from
-        ? (link.date_to ? `${link.date_from}–${link.date_to}` : `${link.date_from}–`)
+        ? (link.date_to === link.date_from ? `Recorded ${link.date_from}`
+          : link.date_to ? `${link.date_from}–${link.date_to}` : `${link.date_from}–`)
         : '';
       timelineHtml += `
         <div class="affil-timeline-entry">
@@ -1322,7 +1334,7 @@ PF.panels.showUnit = function (unit) {
 
     ${members.length > 0 ? `
     <div class="story-section">
-      <div class="story-section-label">Officers on record — ${members.length}</div>
+      <div class="story-section-label">People with recorded service — ${members.length}</div>
       <ul class="conn-list">
         ${members.map(m => {
           const unitRank = PF.data.getIndUnitRank(m.ind_id, unit.unit_id) || m.rank || m.tier || '';
@@ -1347,7 +1359,7 @@ PF.panels.showUnit = function (unit) {
 
   _showEntity(unit.name || 'Unit', html);
 
-  /* Officer list clicks */
+  /* Recorded service list clicks */
   document.querySelectorAll('#story-entity .conn-list li[data-ind-id]').forEach(li => {
     li.addEventListener('click', () => {
       const ind = PF.data.getIndividualById(li.dataset.indId);
@@ -1364,7 +1376,7 @@ PF.panels.showUnit = function (unit) {
   });
 
   /* Community origin — member name clicks */
-  document.querySelectorAll('#story-entity .community-member-list li[data-ind-id]').forEach(li => {
+  document.querySelectorAll('#story-entity .community-member-list button[data-ind-id]').forEach(li => {
     li.addEventListener('click', () => {
       const ind = PF.data.getIndividualById(li.dataset.indId);
       if (ind) { PF.panels.showIndividual(ind); PF.network.renderForIndividual(ind.ind_id); }
@@ -1374,8 +1386,8 @@ PF.panels.showUnit = function (unit) {
 
 /**
  * Build the Community Origin section HTML for a unit story panel.
- * This section surfaces the pre-war community networks that fed the unit —
- * churches and properties cross-referenced against unit membership.
+ * Churches and properties cross-referenced against recorded unit membership.
+ * Dates and roles remain visible; overlap does not establish recruitment.
  *
  * @param {Object} unit    — UNITS row
  * @param {Object} origin  — result of PF.data.getUnitCommunityOrigin()
@@ -1385,52 +1397,21 @@ function _buildCommunityOrigin(unit, origin) {
   const { churches, properties, totalMembers, linkedMembers } = origin;
   const hasData = churches.length > 0 || properties.length > 0;
 
-  /* Interpretive lead sentence using live counts */
+  /* Counts describe linked records, not the composition of the whole unit. */
   let lede = '';
   if (totalMembers > 0 && linkedMembers > 0) {
-    const pct   = Math.round((linkedMembers / totalMembers) * 100);
-    const churchCount = churches.length;
     lede = `
       <p class="community-origin-lede">
-        <strong>${linkedMembers} of ${totalMembers}</strong> officers on record
-        share documented pre-war community ties in this area
-        (${pct}% of recorded membership).
-        ${churchCount === 1
-          ? `All traced to a single congregation, suggesting the unit drew its core from an existing parish network.`
-          : churchCount > 1
-            ? `Ties distributed across ${churchCount} congregations, indicating a broader community coalition.`
-            : ''}
+        <strong>${linkedMembers} of ${totalMembers}</strong> people with recorded unit membership
+        also have linked church or property records. These records do not by themselves establish recruitment or acquaintance.
       </p>`;
   }
 
-  /* Church entries */
-  let churchesHtml = '';
-  churches.forEach(({ church, members }) => {
-    churchesHtml += `
-      <div class="community-church-entry">
-        <div class="community-church-header" data-ch-id="${h(church.ch_id)}"
-             role="button" tabindex="0" title="Open church record">
-          <span class="dot dot-church"></span>
-          <span class="community-church-name">${h(church.name || church.ch_id)}</span>
-          <span class="community-church-count">${members.length} officer${members.length !== 1 ? 's' : ''}</span>
-        </div>
-        <ul class="community-member-list">
-          ${members.map(m => {
-            const rank = PF.data.getIndUnitRank(m.ind_id, unit.unit_id) || m.rank || '';
-            return `
-            <li data-ind-id="${h(m.ind_id)}" role="button" tabindex="0">
-              <span class="dot dot-${PF.map.affiliationClass(m.affiliation)}"></span>
-              ${h(m.full_name || 'Unknown')}
-              <span class="community-member-rank">${h(rank)}</span>
-            </li>`;
-          }).join('')}
-        </ul>
-      </div>`;
-  });
+  const churchesHtml = _buildChurchRecordGroups(churches);
 
   /* Property entries */
   let propertiesHtml = '';
-  properties.forEach(({ property, members }) => {
+  properties.forEach(({ property, members, records }) => {
     propertiesHtml += `
       <div class="community-property-entry">
         <div style="display:flex;align-items:center;gap:0.4rem;margin-bottom:0.25rem">
@@ -1438,23 +1419,19 @@ function _buildCommunityOrigin(unit, origin) {
           <span class="community-church-count">${members.length}</span>
         </div>
         <ul class="community-member-list">
-          ${members.map(m => `
-            <li data-ind-id="${h(m.ind_id)}" role="button" tabindex="0">
-              <span class="dot dot-${PF.map.affiliationClass(m.affiliation)}"></span>
-              ${h(m.full_name || 'Unknown')}
-            </li>`).join('')}
+          ${members.map(m => _buildCommunityMember(m, records || [])).join('')}
         </ul>
       </div>`;
   });
 
   /* Empty state for seed data */
   const emptyNote = !hasData && totalMembers > 0
-    ? `<p class="community-origin-empty">No church or property records yet linked for this unit's members. Add entries to IND_CHURCH and IND_PROPERTY to populate this section.</p>`
+    ? `<p class="community-origin-empty">No church or property records yet linked for this unit's recorded members.</p>`
     : '';
 
   return `
     <div class="story-section">
-      <div class="story-section-label">Community origin</div>
+      <div class="story-section-label">Linked community records</div>
       <div class="community-origin">
         ${lede}
         ${churchesHtml}
@@ -1558,11 +1535,8 @@ PF.panels.showBattle = function (battle) {
   }
 
   /* Fallback — no UNIT_POSITIONS for this battle yet */
-  const lat = PF.data._parseCoord(battle.lat);
-  const lng = PF.data._parseCoord(battle.lng);
-  if (lat !== null && lng !== null) PF.map.focusOn(lat, lng, 13);
-
-  const sources = PF.data.getSourcesForEntity(battle);
+  const coordinates = PF.data.getBattleCoordinates(battle);
+  if (coordinates) PF.map.focusOn(coordinates.lat, coordinates.lng, 13);
 
   const html = `
     <div class="story-section">
@@ -1572,39 +1546,56 @@ PF.panels.showBattle = function (battle) {
 
     <div class="story-section">
       <div class="battle-confidence-banner confidence-medium">
-        Battle reconstruction not yet available — unit position data has not been entered.
+        No unit positions are mapped for this battle yet.
       </div>
     </div>
 
-    ${battle.description ? `
-    <div class="story-section">
-      <p class="story-prose">${h(battle.description)}</p>
-    </div>` : ''}
-
-    ${sources.length > 0 ? `
-    <div class="story-section">
-      <div class="story-section-label">Sources</div>
-      ${sources.map(src => _srcCitation(src)).join('')}
-    </div>` : ''}
+    ${_buildBattleRecord(battle)}
+    ${_buildBattleParticipants(battle.battle_id)}
+    ${_buildBattleCommunityOrigin(PF.data.getBattleCommunityOrigin(battle.battle_id))}
   `;
 
   _showEntity(battle.name || 'Battle', html);
+  _wireBattleRecordLinks();
 };
+
+function _buildBattleRecord(battle) {
+  const sources = PF.data.getSourcesForEntity(battle);
+  return `<div class="story-section">
+    ${battle.outcome ? _dataRow('Recorded outcome', h(battle.outcome)) : ''}
+    ${battle.imported_from ? _dataRow('Reconstruction attribution', h(battle.imported_from)) : ''}
+    ${battle.description ? `<p class="story-prose">${h(battle.description)}</p>` : ''}
+    ${battle.strategic_significance ? `<details><summary>Recorded interpretation</summary><p class="story-prose">${h(battle.strategic_significance)}</p></details>` : ''}
+    ${battle.terrain_notes ? `<details><summary>Terrain notes</summary><p class="story-prose">${h(battle.terrain_notes)}</p></details>` : ''}
+    ${sources.length ? `<div class="story-section-label">Battle sources</div>${sources.map(_srcCitation).join('')}` : '<p class="story-prose">No source references are linked to this battle record.</p>'}
+  </div>`;
+}
+
+function _buildPositionConfidence(position) {
+  const value = String(position.confidence || '').trim();
+  const coordinateConfidence = String(position.coord_confidence || '').trim();
+  if (!value && !coordinateConfidence) return '';
+  const assessment = PF.data.getBattleConfidence({ reconstruction_confidence: value });
+  const label = /^imported$/i.test(value) ? 'Imported position record'
+    : assessment.className !== 'unknown' ? 'Position confidence: ' + value
+      : value ? 'Position assessment: ' + value : '';
+  const parts = [label, coordinateConfidence ? 'Coordinate confidence: ' + coordinateConfidence : ''].filter(Boolean);
+  return `<span class="battle-pos-confidence confidence-${assessment.className}">${parts.map(h).join(' · ')}</span>`;
+}
 
 /* ================================================================
    Story panel — BATTLE PHASE (called by PF.battle while in Battle Mode)
    Shows: confidence banner, phase label, per-unit sections with
-   action text + community origin (the men on the bridge = the men
-   from the church rolls).
+   action text, cited battle associations and dated community records.
    ================================================================ */
 PF.panels.showBattlePhase = function (battle, phase) {
   /* Sync left panel roster — idempotent, safe to call on every phase change */
   _enterBattlePanel(battle);
   _renderBattleRoster(phase);
 
-  const conf      = battle.reconstruction_confidence || 'Medium';
-  const confClass = conf.toLowerCase();
-  const nPhases   = PF.battle._phases.length;
+  const confidence = PF.data.getBattleConfidence(battle);
+  const sequence = PF.data.getBattleSequenceStatus(battle.battle_id);
+  const sequenceNeedsReview = sequence.missingMetadata || sequence.duplicateUnitPhases || sequence.conflictingLabels;
 
   /* Build a section for each unit position in this phase */
   const unitSectionsHtml = phase.positions.map(pos => {
@@ -1612,8 +1603,6 @@ PF.panels.showBattlePhase = function (battle, phase) {
     const affCls  = unit ? PF.map.affiliationClass(unit.affiliation) : 'unknown';
     const sources = PF.data.getSourcesForEntity(pos);
     const origin  = PF.data.getBattleCommunityOrigin(battle.battle_id, pos.unit_id);
-
-    const posConf = (pos.confidence || '').toLowerCase();
 
     return `
       <div class="battle-unit-section">
@@ -1623,17 +1612,14 @@ PF.panels.showBattlePhase = function (battle, phase) {
         </div>
 
         <div class="battle-action-text">${h(pos.action || '')}</div>
+        ${sequenceNeedsReview && pos.phase_label ? _dataRow('Recorded phase label', h(pos.phase_label)) : ''}
 
         <div style="margin-bottom:0.35rem">
           ${pos.strength_estimated && pos.strength_estimated !== '0' ? _dataRow('Strength', '~' + h(pos.strength_estimated) + ' men') : ''}
           ${pos.facing ? _dataRow('Facing', h(pos.facing)) : ''}
         </div>
 
-        ${posConf && posConf !== 'high' ? `
-          <span class="battle-pos-confidence confidence-${posConf}">
-            Position confidence: ${h(pos.confidence)}
-            ${pos.coord_confidence ? ' · ' + h(pos.coord_confidence) : ''}
-          </span>` : ''}
+        ${_buildPositionConfidence(pos)}
 
         ${_buildBattleParticipants(battle.battle_id, pos.unit_id)}
 
@@ -1647,29 +1633,37 @@ PF.panels.showBattlePhase = function (battle, phase) {
       </div>`;
   }).join('');
 
+  const phaseUnitIds = new Set(phase.positions.map(pos => pos.unit_id));
+  const otherAssociations = PF.data.getBattleParticipants(battle.battle_id)
+    .filter(({ bp }) => !phaseUnitIds.has(bp.unit_id));
+
   const html = `
     <div class="story-section">
-      <div class="battle-confidence-banner confidence-${confClass}">
-        <strong>${h(conf)} confidence reconstruction</strong> —
-        sourced from Moore's after-action letter (2 March 1776) and Rankin (1953 NCHR).
-        Unit positions are approximations; exact timing uncertain.
+      <div class="battle-confidence-banner confidence-${confidence.className}">
+        <strong>${h(confidence.label)}</strong>
+        ${battle.imported_from ? ' · ' + h(battle.imported_from) : ''}
       </div>
+      ${sequenceNeedsReview ? `<p class="battle-confidence-banner confidence-low">Movement animation unavailable: recorded positions contain conflicting or missing sequence information. All position records remain available to browse.</p>` : ''}
+      <details><summary>Battle record and sources</summary>${_buildBattleRecord(battle)}</details>
     </div>
 
     ${_buildWeatherSection(battle)}
 
     <div class="story-section">
       <div class="story-section-label">
-        Phase ${phase.phaseIndex} of ${nPhases} — ${h(phase.phaseLabel)}
+        ${phase.phaseIndex === null ? '' : 'Phase ' + phase.phaseIndex + ' — '}${h(phase.phaseLabel)}
       </div>
       ${unitSectionsHtml}
     </div>
+    ${otherAssociations.length ? `<details><summary>Other battle and campaign associations</summary>${_buildBattleParticipants(battle.battle_id, null, otherAssociations)}</details>` : ''}
   `;
 
-  _showEntity(`Phase ${phase.phaseIndex}: ${phase.phaseLabel}`, html);
+  _showEntity((phase.phaseIndex === null ? '' : `Phase ${phase.phaseIndex}: `) + phase.phaseLabel, html);
+  _wireBattleRecordLinks();
+};
 
-  /* Wire participant and community member clicks → individual story panel */
-  document.querySelectorAll('#story-entity li[data-ind-id]').forEach(li => {
+function _wireBattleRecordLinks() {
+  document.querySelectorAll('#story-entity button[data-ind-id]').forEach(li => {
     li.addEventListener('click', () => {
       const ind = PF.data.getIndividualById(li.dataset.indId);
       if (ind) PF.panels.showIndividual(ind);
@@ -1683,7 +1677,7 @@ PF.panels.showBattlePhase = function (battle, phase) {
       if (ch) PF.panels.showChurch(ch);
     });
   });
-};
+}
 
 /**
  * Build the weather conditions section for a battle story panel.
@@ -1730,25 +1724,24 @@ function _buildWeatherSection(battle) {
  * Shows individuals in BATTLE_PARTICIPANTS for this unit, with role and
  * casualty status. Clicking a name opens the individual story panel.
  */
-function _buildBattleParticipants(battle_id, unit_id) {
-  const participants = PF.data.getBattleParticipants(battle_id, unit_id);
+function _buildBattleParticipants(battle_id, unit_id, records) {
+  const participants = records || PF.data.getBattleParticipants(battle_id, unit_id);
   if (participants.length === 0) return '';
 
   return `
     <div class="story-section" style="margin-top:0.5rem">
-      <div class="story-section-label">Named individuals — database record</div>
+      <div class="story-section-label">Battle and campaign associations</div>
       <ul class="conn-list">
         ${participants.map(({ bp, individual }) => {
-          const affCls   = PF.map.affiliationClass(individual.affiliation);
           const casualty = bp.casualty && bp.casualty !== 'None'
             ? `<span style="color:#a04040;font-size:0.68rem;margin-left:0.3rem">${h(bp.casualty)}</span>`
             : '';
           return `
-            <li data-ind-id="${h(individual.ind_id)}" role="button" tabindex="0">
-              <span class="dot dot-${affCls}"></span>
-              ${h(individual.full_name || 'Unknown')}
+            <li class="recorded-connection">
+              <button type="button" class="property-person-button" data-ind-id="${h(individual.ind_id)}">${h(individual.full_name || 'Unknown')}</button>
               ${casualty}
               <span class="conn-rel">${h(bp.role || '')}</span>
+              ${PF.data.getSourcesForEntity(bp).map(_srcCitation).join('')}
             </li>`;
         }).join('')}
       </ul>
@@ -1762,36 +1755,47 @@ function _buildBattleParticipants(battle_id, unit_id) {
 function _buildBattleCommunityOrigin(origin) {
   if (!origin || origin.churches.length === 0) return '';
 
-  const { churches, participants } = origin;
-  const linkedCount = churches.reduce((n, { members }) => n + members.length, 0);
+  const { churches, battleDate } = origin;
+  const linkedCount = new Set(churches.flatMap(({ members }) => members.map(m => m.ind_id))).size;
 
   return `
     <div class="battle-community-origin">
       <div class="story-section-label" style="margin-bottom:0.4rem;border-bottom:none">
-        Community network
+        Linked congregation records
       </div>
       <p class="community-origin-lede">
-        <strong>${linkedCount} officer${linkedCount !== 1 ? 's' : ''}</strong>
-        in this unit appear in pre-war congregation records.
-        The men on the bridge are the same men from the church rolls.
+        <strong>${linkedCount} ${linkedCount === 1 ? 'person' : 'people'}</strong>
+        associated with this battle or campaign also have congregation records.
+        Dates and roles below describe those records, not presence in this battle phase.
       </p>
-      ${churches.map(({ church, members }) => `
+      ${_buildChurchRecordGroups(churches, battleDate)}
+    </div>`;
+}
+
+function _buildChurchRecordGroups(churches, battleDate) {
+  return churches.map(({ church, members, records }) => `
         <div class="community-church-entry">
-          <div class="community-church-header" data-ch-id="${h(church.ch_id)}"
-               role="button" tabindex="0" title="Open church record">
+          <button type="button" class="community-church-header" data-ch-id="${h(church.ch_id)}" title="Open church record">
             <span class="dot dot-church"></span>
             <span class="community-church-name">${h(church.name || church.ch_id)}</span>
             <span class="community-church-count">${members.length}</span>
-          </div>
+          </button>
           <ul class="community-member-list">
-            ${members.map(m => `
-              <li data-ind-id="${h(m.ind_id)}" role="button" tabindex="0">
-                <span class="dot dot-${PF.map.affiliationClass(m.affiliation)}"></span>
-                ${h(m.full_name || 'Unknown')}
-              </li>`).join('')}
+            ${members.map(m => _buildCommunityMember(m, records || [], battleDate)).join('')}
           </ul>
-        </div>`).join('')}
-    </div>`;
+        </div>`).join('');
+}
+
+function _buildCommunityMember(person, records, battleDate) {
+  return `<li class="recorded-connection"><button type="button" class="property-person-button" data-ind-id="${h(person.ind_id)}">${h(person.full_name || 'Unknown')}</button>
+    ${records.filter(record => record.ind_id === person.ind_id).map(record => {
+      const dates = record.date_from && record.date_to ? (record.date_from === record.date_to ? record.date_from : `${record.date_from}–${record.date_to}`)
+        : record.date_from ? 'From ' + record.date_from : record.date_to ? 'Until ' + record.date_to : 'Dates not recorded';
+      return `<p class="story-prose">${h(record.role || record.relationship || 'Role not recorded')} · ${h(dates)}
+        ${battleDate ? '<br>' + h(PF.data.getRecordTiming(record, battleDate)) : ''}</p>
+        ${record.notes ? `<details><summary>Record notes</summary><p class="story-prose">${h(record.notes)}</p></details>` : ''}
+        ${PF.data.getSourcesForEntity(record).map(_srcCitation).join('')}`;
+    }).join('')}</li>`;
 }
 
 /* ================================================================
@@ -1803,19 +1807,20 @@ PF.panels.showSource = function (src_id) {
 
   document.getElementById('source-tray-title').textContent = `Source · ${src.src_id}`;
 
-  const digitized = src.digitized === 'Y';
-  const hasUrl    = src.url && /^https?:\/\//i.test(src.url.trim()).length > 0;
+  const digitized = /^(y|yes)$/i.test(src.digitized || '');
+  const url = String(src.url || '').trim();
+  const hasUrl = /^https?:\/\//i.test(url);
 
   document.getElementById('source-tray-body').innerHTML = `
     <div class="src-doc-title">${h(src.title || 'Untitled')}</div>
     <div class="src-doc-meta">
       ${src.type       ? h(src.type) + ' &nbsp;·&nbsp; ' : ''}
       ${src.repository ? h(src.repository) : ''}
-      ${src.zone       ? ' &nbsp;·&nbsp; Zone ' + h(src.zone) : ''}
+      ${src.region     ? ' &nbsp;·&nbsp; Region: ' + h(src.region) : ''}
     </div>
     ${src.evidence_type ? `<div class="src-doc-meta">Evidence type: ${h(src.evidence_type)}</div>` : ''}
-    ${digitized && hasUrl
-      ? `<a class="src-doc-link" href="${h(src.url)}" target="_blank" rel="noopener noreferrer">View document ↗</a>`
+    ${hasUrl
+      ? `<a class="src-doc-link" href="${h(url)}" target="_blank" rel="noopener noreferrer">Open source link ↗</a>`
       : digitized
         ? '<div class="src-doc-meta"><em>Digitized — URL not yet entered</em></div>'
         : '<div class="src-doc-meta"><em>Not yet digitized — consult repository</em></div>'

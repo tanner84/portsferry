@@ -1,0 +1,181 @@
+[
+  {
+    "entry_type": "BATTLES",
+    "operation": "update",
+    "record_id": "bat_010",
+    "reason": "Official NC chronology confirms September 12; preserve pension date variation as source text, not preferred event date. Checked sources: https://www.dncr.nc.gov/blog/2016/09/12/thomas-burke-governor-prisoner-war | Remove unproved monopoly on road knowledge and network penetration causation. Checked sources: https://www.dncr.nc.gov/blog/2016/09/12/thomas-burke-governor-prisoner-war | Correct date and separate retrospective pension testimony from consensus event chronology. Checked sources: https://www.dncr.nc.gov/blog/2016/09/12/thomas-burke-governor-prisoner-war; https://www.dncr.nc.gov/blog/2023/12/19/lindleys-mill-g-21 | Append public source identifiers for the inspected narrative evidence used in this correction; retain earlier citations and distinguish secondary summary from exact deployment evidence.",
+    "changes": {
+      "date": "1781-09-12",
+      "strategic_significance": "The raid captured Governor Thomas Burke and other Patriot officials and troops at Hillsborough. It demonstrates the reach of Loyalist militia operations in central North Carolina. Explaining that success through particular community intelligence ties requires evidence identifying the informants, guides, or service relationships involved.",
+      "description": "On September 12, 1781, a Loyalist force led by David Fanning captured Governor Thomas Burke at Hillsborough. Archibald McDougald and Hector McNeill were associated with the Loyalist force. The prisoners were taken toward Wilmington, and a Patriot attempt to rescue them at Lindley's Mill followed on September 13. The William Allen pension provides a participant's retrospective account; differences in its dates and details should be preserved alongside the preferred event chronology.",
+      "source_ids": "SRC_CSR_VOL22_ALLEN_PENSION_1832|SRC_FANNING_NARRATIVE_1861"
+    }
+  },
+  {
+    "entry_type": "BATTLE_PARTICIPANTS",
+    "operation": "update",
+    "record_id": "bp_cow_009",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "tier_justification": "Company tier — recorded battalion commander in the skirmisher screen; the retained research notes cite Babits for the command assignment. A separate social relationship is not established by that assignment."
+    }
+  },
+  {
+    "entry_type": "BATTLE_PARTICIPANTS",
+    "operation": "update",
+    "record_id": "bp_cow_010",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "role": "Skirmisher command — left of road; North Carolina contingent",
+      "tier_justification": "Command tier — recorded commander of the North Carolina skirmish contingent. The retained notes cite Babits pp. 72–75 and name Surry, Wilkes, Burke, Lincoln, and Rutherford Counties. County origin does not by itself establish a prior social connection."
+    }
+  },
+  {
+    "entry_type": "BATTLE_PARTICIPANTS",
+    "operation": "update",
+    "record_id": "bp_cow_011",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "tier_justification": "Command tier — recorded South Carolina militia commander; retained notes cite Babits pp. 75–77 and the Hammond Map for the formation."
+    }
+  },
+  {
+    "entry_type": "BATTLE_PARTICIPANTS",
+    "operation": "update",
+    "record_id": "bp_cow_013",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "tier_justification": "Command tier — recorded South Carolina skirmisher battalion commander; retained notes cite Babits pp. 73–76. The command role is distinct from any separately documented community relationship."
+    }
+  },
+  {
+    "entry_type": "BATTLE_PARTICIPANTS",
+    "operation": "update",
+    "record_id": "bp_cow_017",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "tier_justification": "Exception — named participant whose memoir is cited in the retained research notes for Washington’s cavalry charge and pursuit. The Spartanburg association supplies geographic context; it does not alone establish a social tie."
+    }
+  },
+  {
+    "entry_type": "BATTLE_PARTICIPANTS",
+    "operation": "update",
+    "record_id": "bp_cow_018",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "tier_justification": "Company tier — recorded company captain in Brandon’s formation; retained notes cite Babits p. 76."
+    }
+  },
+  {
+    "entry_type": "BATTLE_PARTICIPANTS",
+    "operation": "update",
+    "record_id": "bp_cow_020",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "role": "North Carolina Continental in the Flying Army advance force; Rutherford County association recorded in research notes",
+      "pension_account": "Retained research notes identify pension M804, roll 628, filed 15 August 1833, and cite Babits p. 248 n. 27 for placement among fourteen North Carolina Continentals in the advance force. They also mention Captain Yarborough’s unit at Salisbury in January 1781. The pension, geographic identification, and exact unit assignment require direct comparison before a new service or social connection is inferred.",
+      "tier_justification": "Exception — pension and published reconstruction are cited for the recorded Cowpens association. County residence, pension filing location, and wartime recruiting origin must be distinguished; the existing militia unit and position links remain under review."
+    }
+  },
+  {
+    "entry_type": "BATTLE_PARTICIPANTS",
+    "operation": "update",
+    "record_id": "bp_cow_021",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "role": "South Carolina militia major under Pickens; Union County association recorded in research notes",
+      "tier_justification": "Exception — named memoir author whose account is cross-referenced in Babits. The memoir is evidence to examine for service and named relationships; the Union County association alone is geographic context."
+    }
+  },
+  {
+    "entry_type": "BATTLE_PARTICIPANTS",
+    "operation": "update",
+    "record_id": "bp_cow_022",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "tier_justification": "Company tier — recorded captain in Brandon’s formation; retained notes cite Babits nn. 42 and 77 and pension M804, roll 994."
+    }
+  },
+  {
+    "entry_type": "BATTLE_PARTICIPANTS",
+    "operation": "update",
+    "record_id": "bp_cow_023",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "tier_justification": "Company tier — recorded captain in Brandon’s formation; retained notes cite Babits nn. 42 and 77."
+    }
+  },
+  {
+    "entry_type": "BATTLE_PARTICIPANTS",
+    "operation": "update",
+    "record_id": "bp_mcb_013",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "tier_justification": "Command tier — the retained notes cite the Halifax Committee report, Colonial and State Records of North Carolina, vol. 10, p. 595, for a company of 38 men and Category 2 prisoner classification. August 1775 Provincial Congress records are cited for his earlier Patriot Test and committee service. These records support examining changes in political service; they do not establish that he passed Patriot intelligence to the Loyalists."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_009",
+    "reason": "Repair case-only reference mismatch to the uniquely matching existing NCpedia Farquhard Campbell source.",
+    "changes": {
+      "source_ids": "src_006|src_colonial_records_nc_v11|SRC_CAMPBELL_FILE566|src_ncpedia_campbell_farquhard|SRC_CSR_VOL22_CUMBERLAND_MILITIA|SRC_CAMPBELL_FILE745|SRC_CAMPBELL_FILE551|SRC_CAMPBELL_FILE564|SRC_CAMPBELL_FILE131|SRC_CAMPBELL_FILE288|SRC_CAMPBELL_FILE289|SRC_CAMPBELL_FILE483|SRC_CAMPBELL_FILE747|SRC_CSR_VOL10_PROVINCIAL_CONGRESS_AUG1775"
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_038",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Recorded as commander of the Georgia militia contingent on the American right of the militia line at Cowpens. Existing research notes attribute medium-confidence placement to Babits. Georgia and South Carolina backcountry associations are geographic context; particular recruiting or social relationships require separate evidence. COORDINATE CONFIDENCE: Approximate."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_052",
+    "reason": "Link inspected Fanning 1861 edition; named officers explicitly appear in Hillsborough/Lindley narrative. Edition-specific pp.34–39 (PDF65–70); retrospective report, not new proof of kinship. | Synchronize inspected event chronology and named regional geography; preserve source disagreement without retaining the incorrect preferred date.",
+    "changes": {
+      "source_ids": "SRC_FANNING_NARRATIVE_1790|SRC_CSR_VOL22_ALLEN_PENSION_1832|SRC_FANNING_NARRATIVE_1861",
+      "notes": "Colonel of the Cumberland County Loyalist Militia regiment. Fanning Narrative p.206: joined by Col. McDugald of the Loyal Militia of Cumberland. HILLSBOROUGH RAID September 12 1781 (bat_010): William Allen pension (CSR Vol.22 p.102) confirms McDougald present — Allen identifies the British under Col. McDougan alongside Tory Fanning. Governor Burke and 300 prisoners taken. LINDLEY'S MILL September 13 1781 (bat_011): same prisoner column attacked by Patriot relief force. Hector McNeill (ind_135) killed in action at Lindley's Mill. McDougald's presence at Lindley's Mill is confirmed by the continuous prisoner column command. HIGHLAND SCOTS NETWORK: McDougald is a Highland Scots name — Archibald McDougald connects the Cross Creek community network directly to the 1781 field operations. His command alongside Fanning (Scots-Irish/backcountry) and McNeill (Highland Scots) reflects the mixed-ethnicity nature of the late-war Loyalist force while the Highland core maintained command roles. Preferred Hillsborough chronology is 12 September 1781; the previously recorded 4 September date is retained in the correction archive as a reading of the retrospective Allen account, not the event date. Fanning (1861), printed pp.34–36 (PDF65–67), dates Hillsborough to the 12th and the subsequent action to the next morning; its editor records a date variation on p.84."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_054",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Recorded as commander of a South Carolina skirmisher battalion on the American right at Cowpens. Existing research notes associate him with Spartanburg District, South Carolina, report that he was killed by Loyalists in October 1783, and cite Babits pp. 73–76. These notes do not identify a separate church, kinship, or recruiting relationship."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_055",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Recorded as commander of the North Carolina skirmish contingent west of the road at Cowpens. Existing notes associate him with Burke County and identify men from Surry, Wilkes, Burke, Lincoln, and Rutherford Counties, citing Babits pp. 72–75. They also identify later congressional service. The particular Joseph McDowell and family relationships require identity checking; the previous father/son description is not treated as established here. Shared regional origins do not demonstrate a single prewar network or an inability of opposing forces to obtain intelligence."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_056",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Existing research notes identify Brandon as commander of the Little River Regiment, South Carolina militia, on the American right of the militia line at Cowpens; they associate the formation with the Union County area, name Lt. Col. William Farr as a subordinate, and cite Babits pp. 75–77. Regiment naming, exact position, and recruiting geography remain attributed to those notes pending comparison with the cited pages."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_057",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Recorded as a South Carolina militia commander in Hayes’s skirmisher formation. Existing research notes identify Hammond’s First View and Second View maps as cartographic evidence used by Babits and cite pp. 65–70. The maps and their reconstruction should be distinguished from independently demonstrated social connections."
+    }
+  }
+]

@@ -1,0 +1,835 @@
+[
+  {
+    "entry_type": "BATTLES",
+    "operation": "update",
+    "record_id": "bat_001",
+    "reason": "180 minutes is unsupported; NPS accounts differ between about 3 and about 30 minutes. A single exact duration would conceal that uncertainty. Checked sources: https://www.nps.gov/mocr/planyourvisit/park-brochure.htm; https://home.nps.gov/places/a-stunning-defeat-wayside-exhibit.htm | Remove absolute end of resistance and first battlefield victory claims; retain bounded campaign and political significance. Checked sources: https://www.nps.gov/mocr/planyourvisit/park-brochure.htm; https://home.nps.gov/articles/verifying-independence-archeology-moores-creek.htm | NPS reports sparse artifacts and earlier failures to identify the original bridge and earthworks; exact confirmation is overstated. Checked sources: https://home.nps.gov/articles/verifying-independence-archeology-moores-creek.htm | Distinguish immediate combat from later captures, preserve duration uncertainty, and remove exact archaeological validation of troop positions. Checked sources: https://www.nps.gov/mocr/planyourvisit/park-brochure.htm; https://home.nps.gov/places/a-stunning-defeat-wayside-exhibit.htm; https://home.nps.gov/articles/verifying-independence-archeology-moores-creek.htm",
+    "changes": {
+      "duration_mins": "",
+      "strategic_significance": "The Patriot victory disrupted the 1776 plan to unite North Carolina Loyalists with British forces arriving on the coast and helped strengthen support for the Halifax Resolves of April 12, 1776. It did not end Loyalist activity in North Carolina for the remainder of the war.",
+      "terrain_notes": "The creek, bridge, swampy approaches, and defensive position on the east bank shaped the engagement. Patriots removed bridge planks before the Loyalist crossing. Modern earthworks and the bridge are reconstructions. NPS archaeological work supports locating the engagement within the recognized battlefield area, but does not establish every reconstructed earthwork or mapped unit position exactly.",
+      "description": "Patriots under Richard Caswell and Alexander Lillington defeated a Loyalist column at Moores Creek Bridge on February 27, 1776. The defenders occupied the east bank after removing the bridge planks; Donald MacLeod was killed during the assault. Many Loyalists were captured during the defeat and subsequent pursuit. The principal fighting was brief: NPS accounts describe estimates ranging from about three to thirty minutes. Mapped unit positions are interpretive reconstructions from the cited historical accounts, not surveyed battle positions."
+    }
+  },
+  {
+    "entry_type": "BATTLES",
+    "operation": "update",
+    "record_id": "bat_002",
+    "reason": "The British Legion was not wholly destroyed; remove unverified quarter-of-force calculation and deterministic causal chain. Checked sources: https://www.nps.gov/cowp/learn/historyculture/british-units-at-the-cowpens.htm; https://www.nps.gov/cowp/learn/historyculture/the-battle-of-cowpens.htm | Remove terrain-as-proof of militia confinement; maintain source attribution without claiming page-level verification. Checked sources: https://www.nps.gov/cowp/learn/historyculture/the-battle-of-cowpens.htm | Populate missing description with a bounded battle summary and explicit reconstruction attribution. Checked sources: https://www.nps.gov/cowp/learn/historyculture/the-battle-of-cowpens.htm | Append public source identifiers for the inspected narrative evidence used in this correction; retain earlier citations and distinguish secondary summary from exact deployment evidence.",
+    "changes": {
+      "strategic_significance": "Morgan's victory inflicted severe losses on Tarleton's force, including much of its infantry and both fieldpieces. Tarleton and surviving cavalry escaped. Cowpens changed the balance of the southern campaign and was followed by Cornwallis's pursuit of the American forces toward North Carolina and Virginia.",
+      "terrain_notes": "The battlefield was open grazing ground with scattered trees, gentle rises, and the Green River Road. The terrain supported Morgan's successive infantry lines and placement of cavalry behind the main position. Displayed deployments are interpretive positions attributed to Babits (1998).",
+      "description": "On January 17, 1781, Daniel Morgan commanded Continental troops and militia against Banastre Tarleton at Cowpens. American infantry and cavalry combined to defeat the British attack and capture a large part of Tarleton's force. Tarleton escaped with surviving cavalry. The site's tactical reconstruction is attributed to Lawrence E. Babits, A Devil of a Whipping (1998).",
+      "source_ids": "src_babits_1998|SRC_NPS_COWPENS_HISTORY"
+    }
+  },
+  {
+    "entry_type": "BATTLES",
+    "operation": "update",
+    "record_id": "bat_003",
+    "reason": "Repair reused-ID error: field resolves to Joseph Hayes; battle narrative explicitly names Francis Marion. This corrects identity linkage, not independent verification of the battle account. | Remove cannon-abandonment claim; James places disposal of two fieldpieces later at Catfish Creek. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, Sampit passage and later Catfish Creek retreat (web lines 207–208, 231–232). | Existing significance contradicts Watson reaching Georgetown and overstates success. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, lines 207–208. | Remove unsupported bridge-level maneuvers and maintain distinction between account and coordinate precision. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, lines 205–208. | Correct episode conflation without inventing replacement casualties or horse anecdote. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, lines 207–208 and 231–232. | Append public source identifiers for the inspected narrative evidence used in this correction; retain earlier citations and distinguish secondary summary from exact deployment evidence.",
+    "changes": {
+      "american_commander": "ind_093",
+      "outcome": "Watson crossed the Sampit and continued toward Georgetown under Patriot pressure.",
+      "strategic_significance": "The action formed part of Marion's harassment of Watson's column during its movement toward Georgetown. Watson reached Georgetown; the engagement should not be described as preventing that concentration. The episode illustrates contested crossings and the limits of Patriot interdiction during the campaign.",
+      "terrain_notes": "The Sampit River crossing lay on Watson's route toward Georgetown. The bridge and surrounding wet ground constrained movement. Peter Horry's cavalry and riflemen operated ahead of the British column while Marion pressed its rear, according to James's retrospective narrative. Detailed firing positions require comparison with the Watson letter and the cited Parker guide.",
+      "description": "Smith describes Watson encountering a partly destroyed bridge and Marion's mounted riflemen at the Sampit. Watson sent light infantry across and used artillery against Marion's force approaching from the rear, allowing his column to proceed. Smith places Watson at Trapier's Plantation near Georgetown on March 21 and tentatively at Georgetown the next day (p. 131). James's narrative also places Watson at Georgetown after the crossing; his account of fieldpieces discarded in Catfish Creek belongs to a later retreat.",
+      "source_ids": "SRC_PARKER_MARION|SRC_WATSON_LETTER_1781|SRC_JAMES_1821|SRC_GREENE_PAPERS|SRC_SMITH_2021"
+    }
+  },
+  {
+    "entry_type": "BATTLES",
+    "operation": "update",
+    "record_id": "bat_004",
+    "reason": "Repair reused-ID error: field resolves to Joseph Hayes; battle narrative explicitly names Francis Marion. This corrects identity linkage, not independent verification of the battle account. | January raid and June evacuation are separate episodes. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, lines 141–143 and 305–306. | Prevent false successful conquest from January/June conflation. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, January raid and June approach. | Existing terrain omits amphibious component and implies all forces approached inland. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, line 141. | Separate two dated operations, preserve named participants and service cooperation. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, lines 141–143, 305–306.",
+    "changes": {
+      "american_commander": "ind_093",
+      "outcome": "Patriot raid captured Colonel Campbell; the British redoubt held and the raiders withdrew.",
+      "strategic_significance": "The raid combined Marion's militia and Henry Lee's troops in an attempt to surprise Georgetown. Capturing the commandant did not produce the capture of the redoubt or town. The British evacuation associated with Marion's June approach belongs to a separate event.",
+      "terrain_notes": "The operation combined water and land approaches. James describes Carnes and Rudolph descending the Pee Dee by boat and landing near Georgetown, while Marion and Lee approached overland. The town center coordinates are a general reference point, not the verified position of the redoubt or landing.",
+      "description": "On January 24, 1781, forces associated with Francis Marion and Henry Lee raided Georgetown. In James's account, Captains Carnes and Rudolph approached by water with a detachment while Marion and Lee moved by land. Carnes's party captured Colonel Campbell, but delay allowed the redoubt to prepare its defense; the raiders withdrew without taking it. James separately describes Marion approaching Georgetown on June 6 and the garrison evacuating that night."
+    }
+  },
+  {
+    "entry_type": "BATTLES",
+    "operation": "update",
+    "record_id": "bat_005",
+    "reason": "Delete accidental assertion Barfield died, old Zone 2 dead-zone language, and unsupported network equivalence. | Preserve reported engagement while exposing identity/casualty ambiguity and removing nonsensical duplicate captain.",
+    "changes": {
+      "strategic_significance": "The reported defeat of a Patriot detachment by Jesse Barfield's Loyalists shows continued Loyalist military activity in the Pee Dee area in November 1780. The commander's identity and reported casualties remain uncertain in the cited accounts.",
+      "description": "The Parker-derived account reports that Jesse Barfield commanded about ninety Loyalists near Jefferies Creek and defeated a Patriot force sent to contain them on November 8, 1780. The identity and reported death of the officer called Murphy or Murphey require caution: the existing source note also cites Moss listing Morris Murphy as a major in both 1780 and 1781 (p. 712). The mapped location is approximate."
+    }
+  },
+  {
+    "entry_type": "BATTLES",
+    "operation": "update",
+    "record_id": "bat_006",
+    "reason": "Repair reused-ID error: field resolves to Joseph Hayes; battle narrative explicitly names Francis Marion. This corrects identity linkage, not independent verification of the battle account. | Remove wrong commander ID: ind_059 is Benjamin Roebuck, while narrative names Revolutionary Captain John Coming Ball. No securely identified matching Revolutionary Ball record exists. Do not substitute older parish churchwarden ind_stjb_john_coming_ball_1762. | Replace unsupported structurally-identical networks and horse-name inference with an attributed, genuinely relevant service-history observation. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/ — chapter II, lines368–376; horse footnote lines424–430. | Correct swapped Waties/Horry commands, Waties rank/name, retain direct participation evidence with memoir attribution. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/ — chapter II, lines368–375; horse footnote 424–430. | Remove unsupported separate cavalry/infantry creek approaches and clarify source-described terrain. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/ — chapter II, lines369–373.",
+    "changes": {
+      "american_commander": "ind_093",
+      "british_commander": "",
+      "strategic_significance": "Black Mingo was a Patriot victory against a Loyalist force in the Williamsburg–Georgetown area. James reports that some of Marion's opponents had previously served alongside him and later rejoined him, suggesting changing wartime allegiances. His account does not identify all those men, so individual connections require further evidence.",
+      "description": "James describes Marion learning that Loyalists under Captain John Coming Ball were at Shepherd's Ferry on Black Mingo Creek. After Marion's men crossed a plank bridge near midnight, an alarm gun warned the camp. Captain Thomas Waties led the corps of supernumerary officers toward Dollard's house; Colonel Hugh Horry led two companies to the right, while a small cavalry body moved to the left. Horry's men initially fell back, then rallied with Captain John James's assistance; the Loyalists withdrew into the swamp after fire reached their flank. James reports Captain George Logan killed and Captain Henry Mouzon and Lieutenant Joseph Scott wounded. He also records that Marion's horse Ball was taken from Captain Ball at this action. Parker supplies the existing site coordinates and confidence ratings; they are not surveyed troop positions.",
+      "terrain_notes": "James places the Loyalist force on the south side of Black Mingo Creek near Shepherd's Ferry. Marion crossed by a boggy causeway and plank bridge about a mile above the ferry, then approached the road leading to Dollard's house. The first exchange occurred with Loyalists drawn up in a nearby field; the swamp lay behind them. Parker's separate tavern, bridge, and skirmish coordinates are modern interpretations of this geography."
+    }
+  },
+  {
+    "entry_type": "BATTLES",
+    "operation": "update",
+    "record_id": "bat_007",
+    "reason": "Repair reused-ID error: field resolves to Thomas Inman; battle narrative explicitly names Major James Wemyss. This corrects identity linkage, not independent verification of the battle account. | Separate documented destruction from dissertation causal claims; omit unverified Blue Savannah church. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/ — chapter II, lines365–367.; https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter II continuation, lines81–85. | Preserve Parker-derived lead and confidence while avoiding merging campaign destruction into an exactly located battle. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/ — chapter II, lines362–367.; https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter II continuation, lines81–85.",
+    "changes": {
+      "british_commander": "ind_113",
+      "strategic_significance": "Wemyss's September 1780 operations in Williamsburg combined military pursuit with destruction of homes, provisions, and other property. James specifically reports the burning of Indiantown Presbyterian Church and Major John James's house. These accounts connect military coercion with damage to local households and community institutions.",
+      "description": "The Parker-derived account places an action involving Major John James and Major James Wemyss near Kingstree around September 6, 1780, and reports an attack on the British rear guard. James's memoir separately describes Wemyss's destructive Williamsburg march and the burning of Indiantown Presbyterian Church and Major James's house. These acts belong to the wider operation and should be located and dated separately when the evidence allows. The mapped marker identifies a commemorative site; the skirmish location and reported casualties remain provisional."
+    }
+  },
+  {
+    "entry_type": "BATTLES",
+    "operation": "update",
+    "record_id": "bat_008",
+    "reason": "Repair reused-ID error: field resolves to Thomas Young; battle narrative explicitly names Hugh Horry. This corrects identity linkage, not independent verification of the battle account. | Remove internally contradictory impermeability and universal claims from a British crossing success. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, lines188–190. | Bound tactical interpretation to observed movement. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, line188. | Correct stale person reference and retain distinction between inspected James and uninspected Parker detail. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, lines183–195. | Append public source identifiers for the inspected narrative evidence used in this correction; retain earlier citations and distinguish secondary summary from exact deployment evidence.",
+    "changes": {
+      "american_commander": "ind_116",
+      "strategic_significance": "At Mount Hope, Watson's force overcame a defended crossing with artillery and continued its march. The episode shows how bridges, rifle fire, and fieldpieces shaped movement during the campaign, as well as the limits of Patriot efforts to block the British column.",
+      "terrain_notes": "James describes damaged bridges at Mount Hope and a defense led by Hugh Horry. Watson's fieldpieces and stronger column enabled the crossing. Modern mapped coordinates are approximate.",
+      "description": "After the encounter at Wyboo, Watson moved along the Santee corridor. James reports that he rebuilt bridges at Mount Hope and fought Hugh Horry's advance force, eventually forcing a passage with fieldpieces and the strength of his column. The Parker-derived account additionally identifies McCotry's riflemen and grapeshot. The next major defended crossing in James's narrative was the lower bridge over Black River; the exact chronology of these encounters requires comparison of the accounts.",
+      "source_ids": "SRC_PARKER_MARION|SRC_WATSON_LETTER_1781|SRC_JAMES_1821"
+    }
+  },
+  {
+    "entry_type": "BATTLES",
+    "operation": "update",
+    "record_id": "bat_009",
+    "reason": "Remove Zone 1 and proof-of-community-network assertions while retaining analytical usefulness. | Correct embedded Horry ID and distinguish related campaign events and source coverage. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, lines213–217.",
+    "changes": {
+      "strategic_significance": "The Parker-derived account describes scouts reporting British foragers and Marion directing a detachment to respond in the Pee Dee–Lynches River corridor. This is a useful lead for reconstructing an information-to-action sequence. Establishing the scouts' social relationships or a community-wide intelligence mechanism requires named participants and corroborating evidence.",
+      "description": "The Parker-derived account (p. 436, endnote 516) reports an attack on Doyle's foragers on March 26, 1781, after information reached Marion from scouts. It identifies Hugh Horry and McCotry's riflemen and reports nine killed and sixteen captured. The precise date, casualties, and McGill plantation identification remain provisional. James describes a subsequent pursuit of Doyle and fighting at Witherspoon's Ferry. The mapped coordinates identify a general area between the Pee Dee and Lynches River."
+    }
+  },
+  {
+    "entry_type": "BATTLES",
+    "operation": "update",
+    "record_id": "bat_010",
+    "reason": "Official NC chronology confirms September 12; preserve pension date variation as source text, not preferred event date. Checked sources: https://www.dncr.nc.gov/blog/2016/09/12/thomas-burke-governor-prisoner-war | Remove unproved monopoly on road knowledge and network penetration causation. Checked sources: https://www.dncr.nc.gov/blog/2016/09/12/thomas-burke-governor-prisoner-war | Correct date and separate retrospective pension testimony from consensus event chronology. Checked sources: https://www.dncr.nc.gov/blog/2016/09/12/thomas-burke-governor-prisoner-war; https://www.dncr.nc.gov/blog/2023/12/19/lindleys-mill-g-21 | Append public source identifiers for the inspected narrative evidence used in this correction; retain earlier citations and distinguish secondary summary from exact deployment evidence.",
+    "changes": {
+      "date": "1781-09-12",
+      "strategic_significance": "The raid captured Governor Thomas Burke and other Patriot officials and troops at Hillsborough. It demonstrates the reach of Loyalist militia operations in central North Carolina. Explaining that success through particular community intelligence ties requires evidence identifying the informants, guides, or service relationships involved.",
+      "description": "On September 12, 1781, a Loyalist force led by David Fanning captured Governor Thomas Burke at Hillsborough. Archibald McDougald and Hector McNeill were associated with the Loyalist force. The prisoners were taken toward Wilmington, and a Patriot attempt to rescue them at Lindley's Mill followed on September 13. The William Allen pension provides a participant's retrospective account; differences in its dates and details should be preserved alongside the preferred event chronology.",
+      "source_ids": "SRC_CSR_VOL22_ALLEN_PENSION_1832|SRC_FANNING_NARRATIVE_1861"
+    }
+  },
+  {
+    "entry_type": "BATTLE_PARTICIPANTS",
+    "operation": "update",
+    "record_id": "bp_cow_009",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "tier_justification": "Company tier — recorded battalion commander in the skirmisher screen; the retained research notes cite Babits for the command assignment. A separate social relationship is not established by that assignment."
+    }
+  },
+  {
+    "entry_type": "BATTLE_PARTICIPANTS",
+    "operation": "update",
+    "record_id": "bp_cow_010",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "role": "Skirmisher command — left of road; North Carolina contingent",
+      "tier_justification": "Command tier — recorded commander of the North Carolina skirmish contingent. The retained notes cite Babits pp. 72–75 and name Surry, Wilkes, Burke, Lincoln, and Rutherford Counties. County origin does not by itself establish a prior social connection."
+    }
+  },
+  {
+    "entry_type": "BATTLE_PARTICIPANTS",
+    "operation": "update",
+    "record_id": "bp_cow_011",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "tier_justification": "Command tier — recorded South Carolina militia commander; retained notes cite Babits pp. 75–77 and the Hammond Map for the formation."
+    }
+  },
+  {
+    "entry_type": "BATTLE_PARTICIPANTS",
+    "operation": "update",
+    "record_id": "bp_cow_013",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "tier_justification": "Command tier — recorded South Carolina skirmisher battalion commander; retained notes cite Babits pp. 73–76. The command role is distinct from any separately documented community relationship."
+    }
+  },
+  {
+    "entry_type": "BATTLE_PARTICIPANTS",
+    "operation": "update",
+    "record_id": "bp_cow_017",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "tier_justification": "Exception — named participant whose memoir is cited in the retained research notes for Washington’s cavalry charge and pursuit. The Spartanburg association supplies geographic context; it does not alone establish a social tie."
+    }
+  },
+  {
+    "entry_type": "BATTLE_PARTICIPANTS",
+    "operation": "update",
+    "record_id": "bp_cow_018",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "tier_justification": "Company tier — recorded company captain in Brandon’s formation; retained notes cite Babits p. 76."
+    }
+  },
+  {
+    "entry_type": "BATTLE_PARTICIPANTS",
+    "operation": "update",
+    "record_id": "bp_cow_020",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "role": "North Carolina Continental in the Flying Army advance force; Rutherford County association recorded in research notes",
+      "pension_account": "Retained research notes identify pension M804, roll 628, filed 15 August 1833, and cite Babits p. 248 n. 27 for placement among fourteen North Carolina Continentals in the advance force. They also mention Captain Yarborough’s unit at Salisbury in January 1781. The pension, geographic identification, and exact unit assignment require direct comparison before a new service or social connection is inferred.",
+      "tier_justification": "Exception — pension and published reconstruction are cited for the recorded Cowpens association. County residence, pension filing location, and wartime recruiting origin must be distinguished; the existing militia unit and position links remain under review."
+    }
+  },
+  {
+    "entry_type": "BATTLE_PARTICIPANTS",
+    "operation": "update",
+    "record_id": "bp_cow_021",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "role": "South Carolina militia major under Pickens; Union County association recorded in research notes",
+      "tier_justification": "Exception — named memoir author whose account is cross-referenced in Babits. The memoir is evidence to examine for service and named relationships; the Union County association alone is geographic context."
+    }
+  },
+  {
+    "entry_type": "BATTLE_PARTICIPANTS",
+    "operation": "update",
+    "record_id": "bp_cow_022",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "tier_justification": "Company tier — recorded captain in Brandon’s formation; retained notes cite Babits nn. 42 and 77 and pension M804, roll 994."
+    }
+  },
+  {
+    "entry_type": "BATTLE_PARTICIPANTS",
+    "operation": "update",
+    "record_id": "bp_cow_023",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "tier_justification": "Company tier — recorded captain in Brandon’s formation; retained notes cite Babits nn. 42 and 77."
+    }
+  },
+  {
+    "entry_type": "BATTLE_PARTICIPANTS",
+    "operation": "update",
+    "record_id": "bp_mcb_013",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "tier_justification": "Command tier — the retained notes cite the Halifax Committee report, Colonial and State Records of North Carolina, vol. 10, p. 595, for a company of 38 men and Category 2 prisoner classification. August 1775 Provincial Congress records are cited for his earlier Patriot Test and committee service. These records support examining changes in political service; they do not establish that he passed Patriot intelligence to the Loyalists."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_009",
+    "reason": "Repair case-only reference mismatch to the uniquely matching existing NCpedia Farquhard Campbell source.",
+    "changes": {
+      "source_ids": "src_006|src_colonial_records_nc_v11|SRC_CAMPBELL_FILE566|src_ncpedia_campbell_farquhard|SRC_CSR_VOL22_CUMBERLAND_MILITIA|SRC_CAMPBELL_FILE745|SRC_CAMPBELL_FILE551|SRC_CAMPBELL_FILE564|SRC_CAMPBELL_FILE131|SRC_CAMPBELL_FILE288|SRC_CAMPBELL_FILE289|SRC_CAMPBELL_FILE483|SRC_CAMPBELL_FILE747|SRC_CSR_VOL10_PROVINCIAL_CONGRESS_AUG1775"
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_038",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Recorded as commander of the Georgia militia contingent on the American right of the militia line at Cowpens. Existing research notes attribute medium-confidence placement to Babits. Georgia and South Carolina backcountry associations are geographic context; particular recruiting or social relationships require separate evidence. COORDINATE CONFIDENCE: Approximate."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_052",
+    "reason": "Link inspected Fanning 1861 edition; named officers explicitly appear in Hillsborough/Lindley narrative. Edition-specific pp.34–39 (PDF65–70); retrospective report, not new proof of kinship. | Synchronize inspected event chronology and named regional geography; preserve source disagreement without retaining the incorrect preferred date.",
+    "changes": {
+      "source_ids": "SRC_FANNING_NARRATIVE_1790|SRC_CSR_VOL22_ALLEN_PENSION_1832|SRC_FANNING_NARRATIVE_1861",
+      "notes": "Colonel of the Cumberland County Loyalist Militia regiment. Fanning Narrative p.206: joined by Col. McDugald of the Loyal Militia of Cumberland. HILLSBOROUGH RAID September 12 1781 (bat_010): William Allen pension (CSR Vol.22 p.102) confirms McDougald present — Allen identifies the British under Col. McDougan alongside Tory Fanning. Governor Burke and 300 prisoners taken. LINDLEY'S MILL September 13 1781 (bat_011): same prisoner column attacked by Patriot relief force. Hector McNeill (ind_135) killed in action at Lindley's Mill. McDougald's presence at Lindley's Mill is confirmed by the continuous prisoner column command. HIGHLAND SCOTS NETWORK: McDougald is a Highland Scots name — Archibald McDougald connects the Cross Creek community network directly to the 1781 field operations. His command alongside Fanning (Scots-Irish/backcountry) and McNeill (Highland Scots) reflects the mixed-ethnicity nature of the late-war Loyalist force while the Highland core maintained command roles. Preferred Hillsborough chronology is 12 September 1781; the previously recorded 4 September date is retained in the correction archive as a reading of the retrospective Allen account, not the event date. Fanning (1861), printed pp.34–36 (PDF65–67), dates Hillsborough to the 12th and the subsequent action to the next morning; its editor records a date variation on p.84."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_054",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Recorded as commander of a South Carolina skirmisher battalion on the American right at Cowpens. Existing research notes associate him with Spartanburg District, South Carolina, report that he was killed by Loyalists in October 1783, and cite Babits pp. 73–76. These notes do not identify a separate church, kinship, or recruiting relationship."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_055",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Recorded as commander of the North Carolina skirmish contingent west of the road at Cowpens. Existing notes associate him with Burke County and identify men from Surry, Wilkes, Burke, Lincoln, and Rutherford Counties, citing Babits pp. 72–75. They also identify later congressional service. The particular Joseph McDowell and family relationships require identity checking; the previous father/son description is not treated as established here. Shared regional origins do not demonstrate a single prewar network or an inability of opposing forces to obtain intelligence."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_056",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Existing research notes identify Brandon as commander of the Little River Regiment, South Carolina militia, on the American right of the militia line at Cowpens; they associate the formation with the Union County area, name Lt. Col. William Farr as a subordinate, and cite Babits pp. 75–77. Regiment naming, exact position, and recruiting geography remain attributed to those notes pending comparison with the cited pages."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_057",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Recorded as a South Carolina militia commander in Hayes’s skirmisher formation. Existing research notes identify Hammond’s First View and Second View maps as cartographic evidence used by Babits and cite pp. 65–70. The maps and their reconstruction should be distinguished from independently demonstrated social connections."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_058",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Existing research notes identify him as commander of a South Carolina skirmisher battalion associated with the Spartanburg Regiment, son of Col. John Thomas Sr., and associated with men from Chester and Fairfield Districts. The retained citation is Babits pp. 73–76. Those details remain source-attributed; regional proximity does not itself establish a wider social relationship."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_062",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Recorded as a volunteer dragoon associated with Spartanburg District, South Carolina. Existing notes cite his memoir for participation in Washington’s cavalry charge and pursuit at Cowpens and cite Babits pp. 121–128. The notes also report a pension filing, which should be matched to its exact file before being used as independent corroboration. His named tactical account supports inclusion; residence alone does not establish a social tie."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_065",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Identity distinction: Rev. John MacLeod is not ind_002 Donald MacLeod, the officer recorded as leading the charge at Moore’s Creek. Existing notes identify Rev. MacLeod as pastor of Barbecue and Longstreet churches, Loyalist chaplain with the Moore’s Creek column, and a prisoner at Halifax after the battle. They describe Rev. James Campbell’s intercession, a later departure from Charleston for Scotland, and presumed loss at sea about 1776, citing McKenzie (1965), p. 16. The notes associate Allan and Flora MacDonald with his congregations. Graham (1956), pp. 108–109, is cited for Gaelic preaching and limited English among Cumberland County Highlanders in 1756. Language is relevant to communication and access, but these observations do not by themselves demonstrate that commanders could not obtain information or that a whole congregation shared one political allegiance."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_070",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Existing research notes associate Henry Connelly with Rutherford County, North Carolina, and identify him as a Continental soldier in Morgan’s Flying Army at Cowpens. They cite pension M804, roll 628, filed 15 August 1833, and Babits p. 248 n. 27 for placement among fourteen North Carolina Continentals in the advance force. The same notes state that Captain Yarborough’s unit remained at Salisbury in January 1781 because its men lacked shoes. This material requires direct comparison to distinguish Connelly’s service from that other unit’s movements. The current McDowell militia unit and battlefield position links remain under review. Pension residence, wartime residence, and recruiting origin are separate questions."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_071",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Existing research notes associate Joseph McJunkin with Union County, South Carolina, and record service as a militia major at Cowpens. They cite Saye, Memoirs of Major Joseph McJunkin, p. 36, and Babits nn. 71 and 87 for an account of militia deployment and service under Pickens. Named commanders and actions in that account can support specific service links. The Union County association alone does not establish other community relationships."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_078",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "affiliation_notes": "Recorded captain in Brandon’s Little River Regiment, South Carolina militia.",
+      "notes": "Existing research notes identify Sexton as a captain in Brandon’s Little River Regiment at Cowpens, cite pension M804, roll 994, filed 17 September 1833, and refer to Babits nn. 42 and 77. They list James Ewing, William Harris, James Dugan, and James Irby alongside him as junior captains. The Little River/Union District association is recorded geographic context. A shared command structure should not be expanded into kinship, church membership, or other social relationships without additional evidence."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_079",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "affiliation_notes": "Recorded captain in Brandon’s Little River Regiment, South Carolina militia.",
+      "notes": "Existing research notes identify Irby as a captain in Brandon’s Little River Regiment at Cowpens and cite Babits nn. 42 and 77, listing Sexton, Ewing, Harris, and Dugan alongside him. They associate the formation with Little River/Union District, South Carolina. The exact regiment attribution and page references should be checked against the book before additional service links are derived; no separate social relationship follows solely from the shared formation."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_080",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "affiliation_notes": "Recorded captain commanding a right-flank company in Brandon’s Little River Regiment.",
+      "notes": "Existing research notes identify Ewing as captain of a right-flank company in Brandon’s Little River Regiment at Cowpens and cite Babits nn. 42 and 77. They place the company on the Green River Road and associate the formation with Little River/Union District, South Carolina. The previous equivalence between tactical right and the eastern edge is not established: exact orientation and regiment attribution need comparison with the cited reconstruction. The command role is distinct from any separately evidenced social connection."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_093",
+    "reason": "Synchronize person battle index with explicit named participant records in the same ingest batch; no all-to-all social relationships inferred.",
+    "changes": {
+      "battles_present": "bat_blue_savannah"
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_095",
+    "reason": "Remove false shared-file claim and preserve source-reported chronological contradiction. Inspected Smith printed pp. 90, 98, 99, 101; underlying archival records not independently reverified.",
+    "changes": {
+      "notes": "[Approximate — Britton's Neck area, Williamsburg County SC] EXCEPTION to company commander floor — three-record appearance plus documented imprisonment. At Port's Ferry when British fleet arrived 1776. Captured after fall of Charleston; kept in prison in Charleston for 18 months (ca. 1780-1782). Pension S18771 belongs to Collins; Loftis Munnerlyn is cited as S18136. Smith p.98 places Collins in Marion's ranks at Savannah in 1779. Smith p.101 n19 explicitly flags a conflict between Collins's claimed 18-month imprisonment after Charleston and his claimed presence at Blue Savannah four months later. These claims require reconciliation. Married Elizabeth Dunnam — Dunnam-Collins kinship confirmed. Post-war: 1794 Georgetown District Presentment co-signer with Joseph Davis, Benjamin Davis, Francis Munnerlyn, Benjamin Munnerlyn, Moses King. COORDINATE CONFIDENCE: Approximate county-level."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_096",
+    "reason": "550 days migrated from adjacent Nathan Savage paragraph to George McCall. Inspected Smith printed pp. 97, 101; underlying archival records not independently reverified.",
+    "changes": {
+      "affiliation_notes": "Pension applicant; served at Seewee Bay under Captain Daniel Dubose; at Blue Savannah; escaped Charleston area day after fall.",
+      "exception_reason": "Pension applicant with multiple specific operational placements: Seewee Bay under Captain Dubose, Blue Savannah. Escaped Charleston day after fall. Cross-record appearance in pension and Smith narrative.",
+      "notes": "[Approximate — Lynches Creek area, Williamsburg County SC] EXCEPTION to company commander floor — pension applicant with multiple specific operational placements. Born 1760, Lynches Creek. Father Charles McCall had 250 acres on Muddy Creek 1764. Served at Seewee Bay under Captain Daniel Dubose. Smith p.97 assigns 550 total service days to Nathan Savage, not McCall. Blue Savannah engagement. Escaped Charleston day after the fall (13 May 1780). Confirmed at Indiantown receiving intelligence. Moved to Darlington District after war, moved to Georgia and then back to South Carolina. COORDINATE CONFIDENCE: Approximate county-level."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_102",
+    "reason": "Correct pension identity, remove John Tyler service dates, avoid surname-based kinship inference. Inspected Smith printed pp. 73, 90, 98, 101; underlying archival records not independently reverified. | Synchronize person battle index with explicit named participant records in the same ingest batch; no all-to-all social relationships inferred.",
+    "changes": {
+      "source_ids": "SRC_SMITH_2021|SRC_S18136",
+      "affiliation_notes": "Pension S18136; audited account A.A.5399. Served in Greaves's company near Charleston in 1780. Smith reports his Blue Savannah participation. Married Rachel Collins; her relationship to Jonathan Collins remains unverified.",
+      "notes": "[Approximate — Reedy Creek area, Marion County SC per Mills' Atlas] EXCEPTION — pension applicant. In Captain Joseph Greaves's company near Charleston in 1780; Smith does not assign Loftis the 1 March–22 May dates, which belong to John Tyler. Pension S18136 places Battle of Blue Savannah 'near where this deponent lives' — Reedy Creek on Mills' Atlas. This is Incidental geography evidence for Blue Savannah location. Post-war home shown on Mills' Atlas along Reedy Creek. James Ervin was his post-war attorney — Ervin-Munnerlyn professional network continuity. Married Rachel Collins (her relationship to Jonathan Collins is not established by the cited passage). COORDINATE CONFIDENCE: Approximate — Reedy Creek per Mills' Atlas description.",
+      "battles_present": "bat_blue_savannah"
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_103",
+    "reason": "The Port's Ferry marriage is a mistranscription; stored lifespan belongs to James II; A.A.430 belongs Bellune. Do not substitute another uncertain lifespan. Inspected Smith printed pp. 73, 98, 101; underlying archival records not independently reverified.",
+    "changes": {
+      "birth_year": "",
+      "death_year": "",
+      "affiliation_notes": "Smith p.73 reports that Benjamin married Ann Batchelor after the war and that Jonathan Collins joined Benjamin at Port's Ferry to go to war. Smith p.98 reports Benjamin in Marion's ranks at Savannah and wounded in the leg; n15 cites pension W8479. Identity and lifespan require comparison with the original pension and deeds.",
+      "exception_reason": "Pension W8479 cited by Smith; named wartime participant at Savannah, wounded in the leg. Existing petition and post-war presentment references require individual identity reconciliation.",
+      "notes": "Smith p.73 says Benjamin did not marry until after the war, when he married Ann Batchelor. The Port's Ferry passage describes Jonathan Collins joining Benjamin to go to war, not a marriage. The previously stored 1748–1818 lifespan belongs to James II in Smith's family list, not Benjamin. That list gives P. Benjamin ca.1750–1800, while the same page mentions an 1817 deed by Benjamin; these identities must be reconciled before setting dates. Smith p.98 places Benjamin with Jonathan Collins in Marion's ranks at Savannah and reports his leg wound. Note15 p.101 cites B. Munnerlyn Pension W8479. A.A.430 belongs to William Bellune in note17; do not attach it to Benjamin. Earlier database claims of a 1776 petition signature and 1794 presentment signature are retained as research leads, not independently reverified here."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_104",
+    "reason": "Bellune inherited John Tyler dates and audited-account uncertainty despite explicit source note. Inspected Smith printed pp. 98, 101; underlying archival records not independently reverified.",
+    "changes": {
+      "notes": "[Approximate — Britton's Neck / Port's Ferry area, Marion County SC] EXCEPTION — exceptional documentary density. NOTE: 'William Balloon' in legal documents = William Bellune (confirmed by Smith 2021). Confirmed in Greaves's company near Charleston (28 March–22 May 1780). Named heir in Frances Port's will — inherits property at Port's Ferry area. Named 'trusty friend' in Frances Port's will AND in Farwell Johnson's will — rare double will appearance documenting trusted community status. 1776, 1783, 1814 petition signer. 1808 appraisers document with Joseph Greaves, Benjamin Davis Sr., John Greaves Sr. Married Mary Bellune first; later married Elizabeth Britton (widow of Henry Britton) — Bellune-Britton kinship link. Witnessed deed for Daniel Britton. A.A.430 is attributed to Bellune by Smith p.101 n17; Loftis Munnerlyn is A.A.5399. COORDINATE CONFIDENCE: Approximate county-level."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_118",
+    "reason": "Synchronize person battle index with explicit named participant records in the same ingest batch; no all-to-all social relationships inferred.",
+    "changes": {
+      "battles_present": "bat_guilford_17810315"
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_121",
+    "reason": "Remove unsupported origin/composition details and network-failure conclusion; distinguish Watson from Doyle. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III. | Remove false Watson–Miscally guide episode, universal intelligence claims, and geographic-zone label. Preserve directly inspected operations. | Append public source identifiers for the inspected narrative evidence used in this correction; retain earlier citations and distinguish secondary summary from exact deployment evidence.",
+    "changes": {
+      "affiliation_notes": "British officer who led a column against Marion in March 1781. His correspondence with Saunders and Marion is cited for the campaign. Smith describes Watson's contested crossings and eventual movement toward Georgetown.",
+      "notes": "Watson commanded the British column pursued by Marion during the March 1781 campaign. Smith describes repeated contests over bridges and fords. At the Sampit crossing, Watson's light infantry engaged riflemen ahead while artillery checked Marion's approach from the rear, enabling the British column to cross. Smith places Watson at Trapier's Plantation on March 21 and tentatively at Georgetown the following day (p. 131). His correspondence provides evidence of British operations and his perspective on the campaign. The mapped Georgetown point is approximate and does not identify the campaign's starting location.",
+      "source_ids": "SRC_SMITH_2021|SRC_CLINTON_PAPERS|SRC_WATSON_LETTER_1781|SRC_JAMES_1821"
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_122",
+    "reason": "Replace unsupported exact March 15 date and distinguish this column from Watson. | Remove obsolete zone, only-successful-operation assertion, exact unverified date, and claims of social exclusion/network survival as proven mechanisms. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, Doyle raid and subsequent pursuit. | Append public source identifiers for the inspected narrative evidence used in this correction; retain earlier citations and distinguish secondary summary from exact deployment evidence.",
+    "changes": {
+      "affiliation_notes": "British officer who led a separate operation against Marion's Snow's Island base in March 1781. Smith identifies Hugh Miscally as Doyle's local guide (p. 131, note 100).",
+      "notes": "Colonel Welbore Ellis Doyle led the British force that struck Marion's Snow's Island base while Marion was occupied with Watson. Smith names Hugh Miscally, a resident of the Snow's Island community, as Doyle's guide (p. 131, note 100). The episode documents local assistance to a British operation and the vulnerability of the base. Individual relationships, losses, supply destruction, and the exact chronology should be attributed to their specific accounts. The mapped location represents the general Snow's Island area.",
+      "source_ids": "SRC_SMITH_2021|SRC_JAMES_1821"
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_124",
+    "reason": "Remove unsupported Watson guiding claim and social-exclusion conclusion while retaining documented geographic association. | An analytical case label should not assert a predetermined causal conclusion. | Remove false Watson episode, unsupported exclusivity and church/petition absence, old zone wording, and proof-by-absence causation. Preserve genealogical leads as leads.",
+    "changes": {
+      "affiliation_notes": "Identified as a Loyalist and a landholder in the Muddy Creek–Snow's Island area. Smith describes him as a Snow's Island community resident and names him as Doyle's guide in March 1781 (p. 131, note 100).",
+      "exception_reason": "Included as a case for examining how local residence, documented family relationships, and wartime political action related. His guiding role is directly reported; its motives require separate evidence.",
+      "notes": "Smith identifies Hugh Miscally as a Snow's Island community resident who guided Colonel Welbore Ellis Doyle during the March 1781 operation against Marion's base (p. 131, note 100). Existing land and household notes associate the Miscally family with the Muddy Creek area and Mary Miscally with the 1790 Williamsburg census; those records should retain their individual citations and identity checks. A lack of known marriages in the available research does not establish a lack of all social relationships, and does not by itself explain his allegiance or guiding role. The mapped point is approximate."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_125",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Approximate location: Cumberland County, North Carolina. Existing notes cite Patent Book 18, p. 230, FILE746, for a 50-acre grant on Jumping Run including Roberts Great Meadow, dated 30 October 1765 and surveyed by William Lyon. Farquard Campbell FILE747 and Archibald McKay FILE751 are recorded with the same date and surveyor; physical adjacency requires comparison of their plats and boundaries. The Halifax Committee report, Colonial and State Records of North Carolina, vol. 10, pp. 602–603, is cited for recruiting Daniel Treadaway to the King’s standard and coercing James McEahon to disclose information associated with Capt. Folesom. The notes identify him as a Category 4 prisoner under suspicious circumstances, not a combatant in the Moore’s Creek column. His oath at Halifax on 13 August 1776 is cited to vol. 10, p. 743; that act does not establish his private motive or later allegiance. Existing notes also identify McNeill’s Millpond as a landmark in Archibald Smith deed 10/400 (1790) and an estate settlement about 1805. Surname and survey clustering alone do not prove ethnicity or a social relationship. The reported intelligence activity is a useful case for comparing political behavior with independently documented property and family ties."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_127",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "exception_reason": "Existing research notes cite a direct service connection to Banastre Tarleton (ind_036) and identify James as a son of Allan MacDonald in the Cross Creek Highland Scots community. This is a candidate link between family history and subsequent British Legion service. The archival citations should be checked directly; it is not described as the only such connection in the dissertation."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_129",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "exception_reason": "Existing notes identify him as Allan MacDonald’s son and report a January 1784 agency signature in Piece 122, followed by a report of death at sea in Piece 87 filed in February 1785. If both records concern this Alexander, they bound the reported death between those dates; identity and the documents should be checked directly."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_132",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Approximate location: Cumberland County, North Carolina. Existing research notes cite the Halifax Committee report, Colonial and State Records of North Carolina, vol. 10, p. 595, for Alexander McKay as a Loyalist company commander leading 38 men in the Moore’s Creek column and classified as a Category 2 prisoner. August 1775 Provincial Congress records are cited for his Patriot Test and committee work with Farquard Campbell (ind_009) and Alexander McAlister (ind_006). Read those associations with their dates: earlier Patriot committee service and later Loyalist command are different episodes. Do not merge him with Archibald McKay (ind_019) or infer kinship from their surname. The earlier notes contradict themselves about whether Archibald signed the Patriot Test; that question remains unresolved here. Alexander’s earlier committee service gives grounds to investigate access to information, but it does not itself prove that he transmitted Patriot plans or intelligence to the Loyalists."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_134",
+    "reason": "Link inspected Fanning 1861 edition; named officers explicitly appear in Hillsborough/Lindley narrative. Edition-specific pp.34–39 (PDF65–70); retrospective report, not new proof of kinship. | Synchronize inspected event chronology and named regional geography; preserve source disagreement without retaining the incorrect preferred date.",
+    "changes": {
+      "source_ids": "SRC_FANNING_NARRATIVE_1790|SRC_CSR_VOL15_RAMSEY_LETTER_1781|SRC_CSR_VOL22_ALLEN_PENSION_1832|SRC_FANNING_NARRATIVE_1861",
+      "notes": "[Randolph County, North Carolina anchor; operational range across central North Carolina] David Fanning operated from Randolph County as his primary base but ranged from Cumberland County through the Piedmont to Guilford Courthouse corridor. SRC_FANNING_NARRATIVE_1790 already in database as source for ind_019 Archibald McKay — Fanning documents McKay joining his force. CSR Vol.15 p.577: John Ramsey July 26 1781 reports McNeil or Fanning with his men intends up the Country toward Chatham — Fanning and McNeill operating in the same theater, indistinguishable to Patriot observers. William Allen pension (AO invalied 30822) eyewitness at Hillsborough: saw Fanning personally wound Col. Lytle with a sword in the head during the September 12 1781 raid. September 13 1781: prisoner column at Lindley's Mill, Colonel Hector McNeill (ind_135) killed in the action. Prisoner route: Hillsborough — Lindley's Mill — Wilcox's Iron Works — Wilmington — ships — Charleston. COORDINATE: Randolph County NC anchor per operational record. Ranged widely — do not treat as a fixed location node. Preferred Hillsborough chronology is 12 September 1781; the previously recorded 4 September date is retained in the correction archive as a reading of the retrospective Allen account, not the event date. Fanning (1861), printed pp.34–36 (PDF65–67), dates Hillsborough to the 12th and the subsequent action to the next morning; its editor records a date variation on p.84.",
+      "exception_reason": "Command tier — principal Loyalist partisan commander in central North Carolina corridor 1781-1782. Narrative of his own operations (1790) is a primary source already in the database. Eyewitness pension evidence (Allen, ind not yet created) places him at Hillsborough September 12 1781 and the prisoner column at Lindley's Mill September 13 1781. Preferred Hillsborough chronology is 12 September 1781; the previously recorded 4 September date is retained in the correction archive as a reading of the retrospective Allen account, not the event date. Fanning (1861), printed pp.34–36 (PDF65–67), dates Hillsborough to the 12th and the subsequent action to the next morning; its editor records a date variation on p.84."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_135",
+    "reason": "Link inspected Fanning 1861 edition; named officers explicitly appear in Hillsborough/Lindley narrative. Edition-specific pp.34–39 (PDF65–70); retrospective report, not new proof of kinship.",
+    "changes": {
+      "battles_present": "bat_011|bat_010",
+      "source_ids": "SRC_CSR_VOL15_ROBESON_LETTER_1781|SRC_CSR_VOL22_ALLEN_PENSION_1832|SRC_FANNING_NARRATIVE_1861"
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_142",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Approximate location: Cumberland County, North Carolina. Existing research notes cite an AO13/118 memorial filed in London on 21 September 1784 and describe this sequence: raised a company and was appointed captain in February 1776; captured at Moore’s Creek; exchanged in August 1778; accompanied Col. Campbell’s Georgia expedition in November 1778; served at Savannah and Charleston and in the Carolinas during 1780–1781; received a September 1780 warrant as captain of the North Carolina Highlanders; was captured again in South Carolina, lost baggage and money, and returned to Charleston in ill health; remained until the 1782 evacuation, then went to Jamaica before departing for London in June 1784. The Halifax Committee report, Colonial and State Records of North Carolina, vol. 10, p. 602, is cited for a company of 30 men in 1776. The notes identify the expedition’s Col. Campbell as Archibald Campbell, distinct from Farquard Campbell (ind_009). These are source-attributed service episodes, pending direct checking of the memorial. They support examining continued individual service after captivity. They do not demonstrate that the entire Barbecue congregation supplied the company, that the 1776 column was reconstituted unchanged, or that a shared surname explains enlistment. The Jamaica stay is a lead for further inquiry; a Caribbean trading relationship has not been established. Birth about 1748 is an estimate without primary-source confirmation."
+    }
+  },
+  {
+    "entry_type": "IND_CHURCH",
+    "operation": "delete",
+    "record_id": "ich_041",
+    "reason": "Wrong person: ind_065 is Rev. John MacLeod; retained note names Robert Wilson as Indiantown founding ruling elder. No Robert Wilson individual exists in snapshot. Do not transfer elder status to MacLeod."
+  },
+  {
+    "entry_type": "IND_CHURCH",
+    "operation": "delete",
+    "record_id": "ich_069",
+    "reason": "Dangling person ind_126 does not exist. Note describes minister MacLeod. The same church, role, 1770–1776 dates, and source_ids already exist on ich_032 for Rev. John MacLeod ind_065; preserve that valid row and archive this obsolete duplicate rather than creating a duplicate relationship."
+  },
+  {
+    "entry_type": "IND_CHURCH",
+    "operation": "delete",
+    "record_id": "ich_070",
+    "reason": "Dangling person ind_126 does not exist. Note describes minister MacLeod. The same church, role, 1770–1776 dates, and source_ids already exist on ich_033 for Rev. John MacLeod ind_065; preserve that valid row and archive this obsolete duplicate rather than creating a duplicate relationship."
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "delete",
+    "record_id": "iind_027",
+    "reason": "Wrong-person endpoint(s): current edge joins Duncan McNeill of the Bluff (ind_028) and Rev. James Campbell (ind_030), but retained narrative states: William McKay and Adam MacKay are brothers. Sons of unnamed Scottish immigrant parents who emigrated to NC approximately 1772-73. Adam residing Robeson County NC in 1816. No verified replacement identity mapping is established. Archive rather than transfer these claims to namesakes."
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "delete",
+    "record_id": "iind_028",
+    "reason": "Wrong-person endpoint(s): current edge joins Duncan McNeill of the Bluff (ind_028) and John McNeill of the Bluff (ind_029), but retained narrative states: William McKay and Hugh McKay are brothers. Hugh residing Richmond County NC at Laurel Hill in 1816. Hugh married daughter of Hugh McLean who was niece of Kenneth Campbell confirming McKay-McLean-Campbell kinship chain. No verified replacement identity mapping is established. Archive rather than transfer these claims to namesakes."
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "delete",
+    "record_id": "iind_029",
+    "reason": "Wrong-person endpoint(s): current edge joins Rev. James Campbell (ind_030) and Alexander McAlister (ind_006), but retained narrative states: Adam MacKay letter 1816 states sister Margaret and husband John Gordon are living up Shoe Heel where Angus McAllister formerly lived. McAlister and McKay families confirmed as residential neighbors in Robeson County NC post-war. Alexander McAlister ind_006 is Old Bluff founding contract signatory 1758 and Cumberland County militia Lieutenant Colonel 1775. McKay-McAlister residential adjacency in same community confirms network continued operating after the war consistent with Brannons reintegration argument. No verified replacement identity mapping is established. Archive rather than transfer these claims to namesakes."
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "delete",
+    "record_id": "iind_030",
+    "reason": "Wrong-person endpoint(s): current edge joins Daniel Morgan (ind_031) and John Eager Howard (ind_032), but retained narrative states: Robert McKay served as bondsman at marriage of Alexander McKay to Jean Munroe in Rowan County March 12 1779. Legal surety relationship between two Rowan County soldiers in the same theater at the same time. Both present in Zone 3 during the critical 1779-1781 period of the southern campaign. No verified replacement identity mapping is established. Archive rather than transfer these claims to namesakes."
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "delete",
+    "record_id": "iind_031",
+    "reason": "Wrong-person endpoint(s): current edge joins William Washington (ind_033) and John Eager Howard (ind_032), but retained narrative states: Captain James Campbell commanded the company in which Alexander McKay served per pension application W8427. McKay fought at Battle of Guilford Courthouse March 15 1781 under Campbell and Captain Pearl in General Rutherfords brigade. Campbell established on Allisons Creek Mecklenburg County from at least 1764. Adjacent county network confirmed at military unit level. No verified replacement identity mapping is established. Archive rather than transfer these claims to namesakes."
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "delete",
+    "record_id": "iind_032",
+    "reason": "Wrong-person endpoint(s): current edge joins Daniel Morgan (ind_031) and Duncan McNeill of the Bluff (ind_028), but retained narrative states: Robert McKay and William McKay both Rowan County NC soldiers same theater same period. Both present at Cowans Ford February 1 1781. Highland Scots surname cluster in Rowan County — likely kinsmen though direct relationship not confirmed in surviving documents. Verify against Rowan County deed books. No verified replacement identity mapping is established. Archive rather than transfer these claims to namesakes."
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "delete",
+    "record_id": "iind_033",
+    "reason": "Wrong-person endpoint(s): current edge joins John Eager Howard (ind_032) and Duncan McNeill of the Bluff (ind_028), but retained narrative states: Alexander McKay and William McKay both Rowan County NC Highland Scots soldiers. Alexander McKay married Jean Munroe — Munroe is another Highland Scots surname in the same community. Likely kinsmen though direct relationship not confirmed in surviving documents. No verified replacement identity mapping is established. Archive rather than transfer these claims to namesakes."
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_133",
+    "reason": "Replace speculative interpretation with explicit service evidence. Inspected Smith printed pp. 98, 101; underlying archival records not independently reverified.",
+    "changes": {
+      "relationship": "Commanded in service — Collins in Marion's ranks at Savannah, 1779",
+      "notes": "Smith p.98 explicitly identifies Jonathan Collins and Benjamin Munnerlyn within Marion's ranks at Savannah in 1779; note15 p.101 cites Collins S18771 and B. Munnerlyn W8479. Smith also reports Collins's imprisonment following Charleston, while explicitly noting the conflict with his claimed Blue Savannah service (p.101 n19). Imprisonment alone does not establish that British officers recognized a particular community network as a threat."
+    }
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_154",
+    "reason": "Wrong pension and misassigned exact service dates. Inspected Smith printed pp. 98, 101; underlying archival records not independently reverified.",
+    "changes": {
+      "source_ids": "SRC_SMITH_2021",
+      "relationship": "Commanded in service — Greaves commanded Munnerlyn near Charleston, 1780",
+      "notes": "Smith p.98 identifies Loftis Munnerlyn in Captain Joseph Greaves's company near Charleston in 1780. The dates 1 March–22 May in the same paragraph belong to John Tyler, not Loftis. Note17 (p.101) cites L. Munnerlyn A.A.5399 among the supporting records. No exact Loftis enlistment or discharge dates established here."
+    }
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_168",
+    "reason": "Wrong fixed 1780 date and unsupported duration/network claims. Inspected Smith printed pp. 95, 101; underlying archival records not independently reverified.",
+    "changes": {
+      "relationship": "Shared muster reported by Smith — date uncertain",
+      "notes": "Smith p.95 names Joseph Davis, Benjamin Davis, Francis Goddard, and Jonathan Collins among volunteers mustering at Port's Ferry, then marching via Dunham's Bluff to Charleston under Lieutenant Benjamin Munnerlyn and Captain Shadrach Simons. Smith places this in the Fort Sullivan narrative of 1776, not 1780. However, p.101 n6 explicitly questions whether the Davis family pension testimony confuses the timeframe; the shared muster is reported, but its exact date remains unresolved. Co-presence is not evidence of personal friendship."
+    }
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_169",
+    "reason": "Wrong fixed 1780 date and unsupported duration/network claims. Inspected Smith printed pp. 95, 101; underlying archival records not independently reverified.",
+    "changes": {
+      "relationship": "Shared muster reported by Smith; later co-signature claim retained",
+      "notes": "Smith p.95 names Joseph Davis, Benjamin Davis, Francis Goddard, and Jonathan Collins among volunteers mustering at Port's Ferry, then marching via Dunham's Bluff to Charleston under Lieutenant Benjamin Munnerlyn and Captain Shadrach Simons. Smith places this in the Fort Sullivan narrative of 1776, not 1780. However, p.101 n6 explicitly questions whether the Davis family pension testimony confuses the timeframe; the shared muster is reported, but its exact date remains unresolved. Co-presence is not evidence of personal friendship. Existing 1794 Georgetown District presentment co-signature is retained as an earlier database claim; that document was not rechecked in this audit."
+    }
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_170",
+    "reason": "Add explicit wartime connection currently missing from a civic-only edge. Inspected Smith printed pp. 73, 98, 101; underlying archival records not independently reverified.",
+    "changes": {
+      "relationship": "Shared wartime service; later co-signature claim",
+      "notes": "Smith p.73 reports Jonathan Collins joined Benjamin Munnerlyn at Port's Ferry to go to war. Smith p.98 places both within Marion's ranks at Savannah in 1779; p.101 n15 cites B. Munnerlyn W8479 and Collins S18771. These are explicit shared-service observations and do not by themselves establish friendship. An existing 1794 presentment co-signature claim is retained from the database but was not independently rechecked in this audit.",
+      "source_ids": "SRC_SMITH_2021|SRC_S18771"
+    }
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_174",
+    "reason": "Correct pension and distinguish retrospective locality evidence from exact battlefield mapping. Inspected Smith printed pp. 73, 90; underlying archival records not independently reverified.",
+    "changes": {
+      "source_ids": "SRC_SMITH_2021|SRC_S18136",
+      "relationship": "Served under Marion — Blue Savannah participant",
+      "notes": "Smith p.73 reports that Loftis Munnerlyn stated he was in the Battle of Blue Savannah, “near where this deponent lives.” Note70 on p.90 cites L. Munnerlyn Pension S18136. Smith relates the geographical reference to Munnerlyn's later home shown on Mills's Atlas. This is testimony about location, not a surveyed battle coordinate or fixed wartime property boundary."
+    }
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "delete",
+    "record_id": "iind_181",
+    "reason": "Wrong entity type: edge links Wemyss (ind_113) to Alexander McDonald (ind_008), while its own narrative describes Wemyss burning Indiantown Church (ch_008). The source row explicitly says this belongs in EVT_LINKS, not IND_IND. No person-to-person connection is supported by this row."
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_182",
+    "reason": "Replace ambiguous numbered/geographic-zone framing with explicit place. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, lines311–312. | Remove unsupported collapse/causation and retain dated negotiation evidence. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, lines311–312. | Append public source identifiers for the inspected narrative evidence used in this correction; retain earlier citations and distinguish secondary summary from exact deployment evidence.",
+    "changes": {
+      "relationship": "Opposing commanders — Marion and Ganey in the Pee Dee area",
+      "notes": "Francis Marion and Micajah Ganey led opposing militia forces in the Pee Dee area. James describes Peter Horry negotiating a neutrality agreement with Ganey's party, ratified June 17, 1781, and notes incomplete compliance requiring later enforcement. This agreement records a negotiated military relationship; later agreements should be recorded as separately dated events.",
+      "source_ids": "SRC_SMITH_2021|SRC_JAMES_1821"
+    }
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "delete",
+    "record_id": "iind_193",
+    "reason": "Remove erroneous Watson–Miscally guide relationship. Inspected Smith p.131 identifies Welbore Ellis Doyle, not John Tadwell Watson, as the officer guided by Hugh Miscally. Existing iind_194 retains the correctly identified Doyle–Miscally relationship; original row archived for restoration."
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_194",
+    "reason": "Direct uploaded source identifies Doyle, not Watson. Remove unsupported parallel Watson episode, exact raid date, and structural-exclusion causation.",
+    "changes": {
+      "notes": "Smith identifies Hugh Miscally as a Snow's Island community resident who guided Colonel Welbore Ellis Doyle during the March 1781 operation against Marion's base (p. 131, note 100). This documents a guiding relationship and local assistance to Doyle. It does not establish that Miscally was the only willing guide or that an absence of known kinship ties caused his decision."
+    }
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_215",
+    "reason": "Repair malformed existing relationship from its own retained notes; source citation retained, original not independently reverified. No battle-presence inference is authorized by this repair.",
+    "changes": {
+      "ind_id_a": "ind_003",
+      "ind_id_b": "ind_127",
+      "relationship": "Father-son"
+    }
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_216",
+    "reason": "Repair malformed existing relationship from its own retained notes; source citation retained, original not independently reverified. No battle-presence inference is authorized by this repair.",
+    "changes": {
+      "ind_id_a": "ind_003",
+      "ind_id_b": "ind_128",
+      "relationship": "Father-son"
+    }
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_217",
+    "reason": "Repair malformed existing relationship from its own retained notes; source citation retained, original not independently reverified. No battle-presence inference is authorized by this repair.",
+    "changes": {
+      "ind_id_a": "ind_003",
+      "ind_id_b": "ind_129",
+      "relationship": "Father-son"
+    }
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_218",
+    "reason": "Repair malformed existing relationship from its own retained notes; source citation retained, original not independently reverified. No battle-presence inference is authorized by this repair.",
+    "changes": {
+      "ind_id_a": "ind_127",
+      "ind_id_b": "ind_036",
+      "relationship": "Served under — Lieutenant in British Legion"
+    }
+  },
+  {
+    "entry_type": "SOURCES",
+    "operation": "update",
+    "record_id": "SRC_S18771",
+    "reason": "S18771 incorrectly described as Loftis Munnerlyn pension and a shared file. Inspected Smith printed pp. 90, 101; underlying archival records not independently reverified.",
+    "changes": {
+      "title": "Collins, Jonathan. Revolutionary War Pension Application S18771.",
+      "notes": "Identity corrected from Smith, printed pp.90 n71 and 101 nn15,19. The pension itself has not been inspected in this audit. Do not attach Loftis Munnerlyn or Thomas Grice to this file without original-record evidence."
+    }
+  },
+  {
+    "entry_type": "UNITS",
+    "operation": "update",
+    "record_id": "unit_ball_loyalists",
+    "reason": "Remove stale ID and church/kinship equivalence asserted before its evidence has been collected. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/ — chapters II–III.; https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapters II–III.",
+    "changes": {
+      "notes": "Loyalist militia commanded by Captain John Coming Ball at Black Mingo. James describes the force near Shepherd's Ferry and its retreat into the swamp after Marion's attack. He also reports that some opponents had served with Marion and later rejoined him, without identifying all of them. The officer's identity must be distinguished from earlier same-name parish records before adding family or church connections."
+    }
+  },
+  {
+    "entry_type": "UNITS",
+    "operation": "update",
+    "record_id": "unit_barfield_loyalists",
+    "reason": "Remove stale ID, dead-zone classification, and unsupported structural equivalence.",
+    "changes": {
+      "notes": "Loyalist militia associated with Major Jesse Barfield in the Pee Dee area. The Parker-derived Murphy's Defeat account reports a force of about ninety and an action near Jefferies Creek in November 1780. The commander's opponent and the reported casualties require further checking. The unit's specific membership and social ties remain research questions."
+    }
+  },
+  {
+    "entry_type": "UNITS",
+    "operation": "update",
+    "record_id": "unit_brandon_sc",
+    "reason": "Remove Zone 1 ambiguity without assigning SC backcountry to Pee Dee region.",
+    "changes": {
+      "notes": "The Cowpens reconstruction associates Brandon's command with the Fair Forest and Little River area of the South Carolina backcountry and identifies William Farr as a subordinate (Babits, 1998, pp. 75–76). The regiment label, strength, and deployment remain reconstruction details to verify against the cited pages. Individual church membership and kinship should be documented separately."
+    }
+  },
+  {
+    "entry_type": "UNITS",
+    "operation": "update",
+    "record_id": "unit_james_patriots",
+    "reason": "Repair stale ID and avoid deriving social-network mechanism from one officer house burning. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/ — chapters II–III.; https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapters II–III.",
+    "changes": {
+      "notes": "A militia detachment associated with Major John James during Marion's operations against Wemyss in September 1780. The Parker-derived battle account reports an attack on the British rear guard near Kingstree; the exact location and casualty totals remain provisional. James's memoir separately describes the burning of Major James's house during Wemyss's wider march."
+    }
+  },
+  {
+    "entry_type": "UNITS",
+    "operation": "update",
+    "record_id": "unit_marion_brigade",
+    "reason": "Remove Baptist-only and congregation=unit claims and repair stale subordinate references. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/ — chapters II–III.; https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapters II–III.",
+    "changes": {
+      "notes": "Francis Marion's militia brigade operated across the Pee Dee, Williamsburg, Georgetown, and Santee areas. Snow's Island served as a base during part of the campaign. Peter Horry, Hugh Horry, and Major John James were among the associated officers. Smith examines the importance of the surrounding community to Marion's operations. Brigade service is evidence of a military association; church, kinship, and property connections require separate documentation."
+    }
+  },
+  {
+    "entry_type": "UNITS",
+    "operation": "update",
+    "record_id": "unit_mccotry_riflemen",
+    "reason": "Remove unsupported church=riflemen identity, zone labels, and stale IDs. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/ — chapters II–III.; https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapters II–III.",
+    "changes": {
+      "notes": "A rifle company associated with Marion's brigade and identified as Captain William M'Cottry's in James's memoir. James describes its service at the lower bridge over Black River and during the pursuit toward Witherspoon's Ferry. Guide-derived records also associate the company with Mount Hope and McGill's Plantation. Membership in the company establishes a service association; links to people in church registers or property records require individual identification."
+    }
+  },
+  {
+    "entry_type": "UNITS",
+    "operation": "update",
+    "record_id": "unit_mcdowell_nc",
+    "reason": "Replace obsolete Zone 3/impermeability language with explicit geography and reconstruction attribution.",
+    "changes": {
+      "notes": "The Cowpens reconstruction attributes North Carolina skirmishers west of the road to McDowell. The existing Babits-derived notes associate the contingent with Surry, Wilkes, Burke, Lincoln, and Rutherford Counties (1998, pp. 72–75), in the North Carolina Piedmont and foothills. Recruiting areas describe the contingent's geographic associations; individual social ties require separate evidence."
+    }
+  },
+  {
+    "entry_type": "UNITS",
+    "operation": "update",
+    "record_id": "unit_wemyss_column",
+    "reason": "Distinguish reported destruction from claimed operational motive and universal network conclusion. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/ — chapters II–III.; https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapters II–III. | Append public source identifiers for the inspected narrative evidence used in this correction; retain earlier citations and distinguish secondary summary from exact deployment evidence.",
+    "changes": {
+      "notes": "British force under Major James Wemyss operating in Williamsburg in September 1780. James's memoir describes destruction of homes and provisions and the burning of Indiantown Presbyterian Church and Major John James's house. Specific acts belong to the wider campaign and should retain their individual dates, places, and source references where known.",
+      "source_ids": "SRC_PARKER_MARION|SRC_LIPSCOMB_NAMES_SC|SRC_JAMES_1821"
+    }
+  },
+  {
+    "entry_type": "UNIT_POSITIONS",
+    "operation": "update",
+    "record_id": "pos_cow_020",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage. | Remove numbered geographic label, preserve existing source attribution without adding person-level ties.",
+    "changes": {
+      "action": "Reconstructed skirmisher position west of road; associated in the existing Babits-derived notes with Surry, Wilkes, Burke, Lincoln, and Rutherford Counties, North Carolina."
+    }
+  },
+  {
+    "entry_type": "UNIT_POSITIONS",
+    "operation": "update",
+    "record_id": "pos_cow_021",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage. | Remove Zone 1 and inconsistent tactical right: a south-facing line has east on its left. Coordinates are not independently revised.",
+    "changes": {
+      "action": "Reconstructed militia-line position east of road; associated in the existing Babits-derived notes with the Fair Forest and Little River area, South Carolina."
+    }
+  }
+]

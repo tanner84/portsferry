@@ -6,7 +6,7 @@
  * timeline freezes; a phase-based battle timeline takes over. Unit
  * position pins animate between phases. The story panel shows the active
  * phase narrative, source confidence, and community network connections
- * (the men on the bridge are the same men from the church rolls).
+ * with dated, sourced church records where explicit links exist.
  *
  * Only one battle may be active at a time. Call PF.battle.enter(battle)
  * to activate; PF.battle.exit() to return to community mode.
@@ -85,10 +85,9 @@ PF.battle.enter = function (battle) {
   PF.network.clear();
 
   /* Centre map on battle */
-  const lat = PF.data._parseCoord(battle.lat);
-  const lng = PF.data._parseCoord(battle.lng);
-  if (lat !== null && lng !== null) {
-    PF.map.instance.setView([lat, lng], 14, { animate: true, duration: 0.7 });
+  const coordinates = PF.data.getBattleCoordinates(battle);
+  if (coordinates) {
+    PF.map.instance.setView([coordinates.lat, coordinates.lng], 14, { animate: true, duration: 0.7 });
   }
 
   /* Render phase 1 without animation */
@@ -159,7 +158,8 @@ PF.battle.setPhase = function (index, animate) {
 
   _updateBar();
 
-  if (animate !== false && prevPhase !== targetPhase) {
+  const sequence = PF.data.getBattleSequenceStatus(PF.battle._battle.battle_id);
+  if (animate !== false && prevPhase !== targetPhase && sequence.canAnimate) {
     _animateTransition(prevPhase, targetPhase, () => {
       PF.panels.showBattlePhase(PF.battle._battle, targetPhase);
     });
@@ -387,9 +387,9 @@ function _updateBar() {
 
   const confEl = document.getElementById('bb-confidence');
   if (confEl) {
-    const conf = battle.reconstruction_confidence || 'Medium';
-    confEl.textContent = conf + ' confidence';
-    confEl.className   = 'bb-confidence bb-conf-' + conf.toLowerCase();
+    const confidence = PF.data.getBattleConfidence(battle);
+    confEl.textContent = confidence.label;
+    confEl.className   = 'bb-confidence bb-conf-' + confidence.className;
   }
 
   /* Phase dot track — rebuild nodes */
@@ -398,8 +398,8 @@ function _updateBar() {
     track.innerHTML = phases.map((ph, i) => `
       <div class="bb-phase-node${i === idx ? ' active' : ''}"
            data-phase-idx="${i}" role="button" tabindex="0"
-           title="Phase ${ph.phaseIndex}: ${_esc(ph.phaseLabel)}">
-        <div class="bb-phase-dot">${ph.phaseIndex}</div>
+           title="${ph.phaseIndex === null ? '' : 'Phase ' + ph.phaseIndex + ': '}${_esc(ph.phaseLabel)}">
+        <div class="bb-phase-dot">${ph.phaseIndex === null ? '?' : ph.phaseIndex}</div>
       </div>`).join('');
 
     track.querySelectorAll('.bb-phase-node').forEach(node => {
@@ -412,7 +412,7 @@ function _updateBar() {
   /* Phase label in the right portion of row 2 */
   const labelEl = document.getElementById('bb-phase-label-float');
   if (labelEl) {
-    labelEl.textContent = `Phase ${phase.phaseIndex} of ${phases.length}  ·  ${phase.phaseLabel}`;
+    labelEl.textContent = (phase.phaseIndex === null ? '' : `Phase ${phase.phaseIndex} · `) + phase.phaseLabel;
   }
 
   /* Step button enable/disable */

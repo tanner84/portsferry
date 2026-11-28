@@ -1,0 +1,220 @@
+[
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_135",
+    "reason": "Link inspected Fanning 1861 edition; named officers explicitly appear in Hillsborough/Lindley narrative. Edition-specific pp.34–39 (PDF65–70); retrospective report, not new proof of kinship.",
+    "changes": {
+      "battles_present": "bat_011|bat_010",
+      "source_ids": "SRC_CSR_VOL15_ROBESON_LETTER_1781|SRC_CSR_VOL22_ALLEN_PENSION_1832|SRC_FANNING_NARRATIVE_1861"
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_142",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Approximate location: Cumberland County, North Carolina. Existing research notes cite an AO13/118 memorial filed in London on 21 September 1784 and describe this sequence: raised a company and was appointed captain in February 1776; captured at Moore’s Creek; exchanged in August 1778; accompanied Col. Campbell’s Georgia expedition in November 1778; served at Savannah and Charleston and in the Carolinas during 1780–1781; received a September 1780 warrant as captain of the North Carolina Highlanders; was captured again in South Carolina, lost baggage and money, and returned to Charleston in ill health; remained until the 1782 evacuation, then went to Jamaica before departing for London in June 1784. The Halifax Committee report, Colonial and State Records of North Carolina, vol. 10, p. 602, is cited for a company of 30 men in 1776. The notes identify the expedition’s Col. Campbell as Archibald Campbell, distinct from Farquard Campbell (ind_009). These are source-attributed service episodes, pending direct checking of the memorial. They support examining continued individual service after captivity. They do not demonstrate that the entire Barbecue congregation supplied the company, that the 1776 column was reconstituted unchanged, or that a shared surname explains enlistment. The Jamaica stay is a lead for further inquiry; a Caribbean trading relationship has not been established. Birth about 1748 is an estimate without primary-source confirmation."
+    }
+  },
+  {
+    "entry_type": "IND_CHURCH",
+    "operation": "delete",
+    "record_id": "ich_041",
+    "reason": "Wrong person: ind_065 is Rev. John MacLeod; retained note names Robert Wilson as Indiantown founding ruling elder. No Robert Wilson individual exists in snapshot. Do not transfer elder status to MacLeod."
+  },
+  {
+    "entry_type": "IND_CHURCH",
+    "operation": "delete",
+    "record_id": "ich_069",
+    "reason": "Dangling person ind_126 does not exist. Note describes minister MacLeod. The same church, role, 1770–1776 dates, and source_ids already exist on ich_032 for Rev. John MacLeod ind_065; preserve that valid row and archive this obsolete duplicate rather than creating a duplicate relationship."
+  },
+  {
+    "entry_type": "IND_CHURCH",
+    "operation": "delete",
+    "record_id": "ich_070",
+    "reason": "Dangling person ind_126 does not exist. Note describes minister MacLeod. The same church, role, 1770–1776 dates, and source_ids already exist on ich_033 for Rev. John MacLeod ind_065; preserve that valid row and archive this obsolete duplicate rather than creating a duplicate relationship."
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "delete",
+    "record_id": "iind_027",
+    "reason": "Wrong-person endpoint(s): current edge joins Duncan McNeill of the Bluff (ind_028) and Rev. James Campbell (ind_030), but retained narrative states: William McKay and Adam MacKay are brothers. Sons of unnamed Scottish immigrant parents who emigrated to NC approximately 1772-73. Adam residing Robeson County NC in 1816. No verified replacement identity mapping is established. Archive rather than transfer these claims to namesakes."
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "delete",
+    "record_id": "iind_028",
+    "reason": "Wrong-person endpoint(s): current edge joins Duncan McNeill of the Bluff (ind_028) and John McNeill of the Bluff (ind_029), but retained narrative states: William McKay and Hugh McKay are brothers. Hugh residing Richmond County NC at Laurel Hill in 1816. Hugh married daughter of Hugh McLean who was niece of Kenneth Campbell confirming McKay-McLean-Campbell kinship chain. No verified replacement identity mapping is established. Archive rather than transfer these claims to namesakes."
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "delete",
+    "record_id": "iind_029",
+    "reason": "Wrong-person endpoint(s): current edge joins Rev. James Campbell (ind_030) and Alexander McAlister (ind_006), but retained narrative states: Adam MacKay letter 1816 states sister Margaret and husband John Gordon are living up Shoe Heel where Angus McAllister formerly lived. McAlister and McKay families confirmed as residential neighbors in Robeson County NC post-war. Alexander McAlister ind_006 is Old Bluff founding contract signatory 1758 and Cumberland County militia Lieutenant Colonel 1775. McKay-McAlister residential adjacency in same community confirms network continued operating after the war consistent with Brannons reintegration argument. No verified replacement identity mapping is established. Archive rather than transfer these claims to namesakes."
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "delete",
+    "record_id": "iind_030",
+    "reason": "Wrong-person endpoint(s): current edge joins Daniel Morgan (ind_031) and John Eager Howard (ind_032), but retained narrative states: Robert McKay served as bondsman at marriage of Alexander McKay to Jean Munroe in Rowan County March 12 1779. Legal surety relationship between two Rowan County soldiers in the same theater at the same time. Both present in Zone 3 during the critical 1779-1781 period of the southern campaign. No verified replacement identity mapping is established. Archive rather than transfer these claims to namesakes."
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "delete",
+    "record_id": "iind_031",
+    "reason": "Wrong-person endpoint(s): current edge joins William Washington (ind_033) and John Eager Howard (ind_032), but retained narrative states: Captain James Campbell commanded the company in which Alexander McKay served per pension application W8427. McKay fought at Battle of Guilford Courthouse March 15 1781 under Campbell and Captain Pearl in General Rutherfords brigade. Campbell established on Allisons Creek Mecklenburg County from at least 1764. Adjacent county network confirmed at military unit level. No verified replacement identity mapping is established. Archive rather than transfer these claims to namesakes."
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "delete",
+    "record_id": "iind_032",
+    "reason": "Wrong-person endpoint(s): current edge joins Daniel Morgan (ind_031) and Duncan McNeill of the Bluff (ind_028), but retained narrative states: Robert McKay and William McKay both Rowan County NC soldiers same theater same period. Both present at Cowans Ford February 1 1781. Highland Scots surname cluster in Rowan County — likely kinsmen though direct relationship not confirmed in surviving documents. Verify against Rowan County deed books. No verified replacement identity mapping is established. Archive rather than transfer these claims to namesakes."
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "delete",
+    "record_id": "iind_033",
+    "reason": "Wrong-person endpoint(s): current edge joins John Eager Howard (ind_032) and Duncan McNeill of the Bluff (ind_028), but retained narrative states: Alexander McKay and William McKay both Rowan County NC Highland Scots soldiers. Alexander McKay married Jean Munroe — Munroe is another Highland Scots surname in the same community. Likely kinsmen though direct relationship not confirmed in surviving documents. No verified replacement identity mapping is established. Archive rather than transfer these claims to namesakes."
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_133",
+    "reason": "Replace speculative interpretation with explicit service evidence. Inspected Smith printed pp. 98, 101; underlying archival records not independently reverified.",
+    "changes": {
+      "relationship": "Commanded in service — Collins in Marion's ranks at Savannah, 1779",
+      "notes": "Smith p.98 explicitly identifies Jonathan Collins and Benjamin Munnerlyn within Marion's ranks at Savannah in 1779; note15 p.101 cites Collins S18771 and B. Munnerlyn W8479. Smith also reports Collins's imprisonment following Charleston, while explicitly noting the conflict with his claimed Blue Savannah service (p.101 n19). Imprisonment alone does not establish that British officers recognized a particular community network as a threat."
+    }
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_154",
+    "reason": "Wrong pension and misassigned exact service dates. Inspected Smith printed pp. 98, 101; underlying archival records not independently reverified.",
+    "changes": {
+      "source_ids": "SRC_SMITH_2021",
+      "relationship": "Commanded in service — Greaves commanded Munnerlyn near Charleston, 1780",
+      "notes": "Smith p.98 identifies Loftis Munnerlyn in Captain Joseph Greaves's company near Charleston in 1780. The dates 1 March–22 May in the same paragraph belong to John Tyler, not Loftis. Note17 (p.101) cites L. Munnerlyn A.A.5399 among the supporting records. No exact Loftis enlistment or discharge dates established here."
+    }
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_168",
+    "reason": "Wrong fixed 1780 date and unsupported duration/network claims. Inspected Smith printed pp. 95, 101; underlying archival records not independently reverified.",
+    "changes": {
+      "relationship": "Shared muster reported by Smith — date uncertain",
+      "notes": "Smith p.95 names Joseph Davis, Benjamin Davis, Francis Goddard, and Jonathan Collins among volunteers mustering at Port's Ferry, then marching via Dunham's Bluff to Charleston under Lieutenant Benjamin Munnerlyn and Captain Shadrach Simons. Smith places this in the Fort Sullivan narrative of 1776, not 1780. However, p.101 n6 explicitly questions whether the Davis family pension testimony confuses the timeframe; the shared muster is reported, but its exact date remains unresolved. Co-presence is not evidence of personal friendship."
+    }
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_169",
+    "reason": "Wrong fixed 1780 date and unsupported duration/network claims. Inspected Smith printed pp. 95, 101; underlying archival records not independently reverified.",
+    "changes": {
+      "relationship": "Shared muster reported by Smith; later co-signature claim retained",
+      "notes": "Smith p.95 names Joseph Davis, Benjamin Davis, Francis Goddard, and Jonathan Collins among volunteers mustering at Port's Ferry, then marching via Dunham's Bluff to Charleston under Lieutenant Benjamin Munnerlyn and Captain Shadrach Simons. Smith places this in the Fort Sullivan narrative of 1776, not 1780. However, p.101 n6 explicitly questions whether the Davis family pension testimony confuses the timeframe; the shared muster is reported, but its exact date remains unresolved. Co-presence is not evidence of personal friendship. Existing 1794 Georgetown District presentment co-signature is retained as an earlier database claim; that document was not rechecked in this audit."
+    }
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_170",
+    "reason": "Add explicit wartime connection currently missing from a civic-only edge. Inspected Smith printed pp. 73, 98, 101; underlying archival records not independently reverified.",
+    "changes": {
+      "relationship": "Shared wartime service; later co-signature claim",
+      "notes": "Smith p.73 reports Jonathan Collins joined Benjamin Munnerlyn at Port's Ferry to go to war. Smith p.98 places both within Marion's ranks at Savannah in 1779; p.101 n15 cites B. Munnerlyn W8479 and Collins S18771. These are explicit shared-service observations and do not by themselves establish friendship. An existing 1794 presentment co-signature claim is retained from the database but was not independently rechecked in this audit.",
+      "source_ids": "SRC_SMITH_2021|SRC_S18771"
+    }
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_174",
+    "reason": "Correct pension and distinguish retrospective locality evidence from exact battlefield mapping. Inspected Smith printed pp. 73, 90; underlying archival records not independently reverified.",
+    "changes": {
+      "source_ids": "SRC_SMITH_2021|SRC_S18136",
+      "relationship": "Served under Marion — Blue Savannah participant",
+      "notes": "Smith p.73 reports that Loftis Munnerlyn stated he was in the Battle of Blue Savannah, “near where this deponent lives.” Note70 on p.90 cites L. Munnerlyn Pension S18136. Smith relates the geographical reference to Munnerlyn's later home shown on Mills's Atlas. This is testimony about location, not a surveyed battle coordinate or fixed wartime property boundary."
+    }
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "delete",
+    "record_id": "iind_181",
+    "reason": "Wrong entity type: edge links Wemyss (ind_113) to Alexander McDonald (ind_008), while its own narrative describes Wemyss burning Indiantown Church (ch_008). The source row explicitly says this belongs in EVT_LINKS, not IND_IND. No person-to-person connection is supported by this row."
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_182",
+    "reason": "Replace ambiguous numbered/geographic-zone framing with explicit place. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, lines311–312. | Remove unsupported collapse/causation and retain dated negotiation evidence. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, lines311–312. | Append public source identifiers for the inspected narrative evidence used in this correction; retain earlier citations and distinguish secondary summary from exact deployment evidence.",
+    "changes": {
+      "relationship": "Opposing commanders — Marion and Ganey in the Pee Dee area",
+      "notes": "Francis Marion and Micajah Ganey led opposing militia forces in the Pee Dee area. James describes Peter Horry negotiating a neutrality agreement with Ganey's party, ratified June 17, 1781, and notes incomplete compliance requiring later enforcement. This agreement records a negotiated military relationship; later agreements should be recorded as separately dated events.",
+      "source_ids": "SRC_SMITH_2021|SRC_JAMES_1821"
+    }
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "delete",
+    "record_id": "iind_193",
+    "reason": "Remove erroneous Watson–Miscally guide relationship. Inspected Smith p.131 identifies Welbore Ellis Doyle, not John Tadwell Watson, as the officer guided by Hugh Miscally. Existing iind_194 retains the correctly identified Doyle–Miscally relationship; original row archived for restoration."
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_194",
+    "reason": "Direct uploaded source identifies Doyle, not Watson. Remove unsupported parallel Watson episode, exact raid date, and structural-exclusion causation.",
+    "changes": {
+      "notes": "Smith identifies Hugh Miscally as a Snow's Island community resident who guided Colonel Welbore Ellis Doyle during the March 1781 operation against Marion's base (p. 131, note 100). This documents a guiding relationship and local assistance to Doyle. It does not establish that Miscally was the only willing guide or that an absence of known kinship ties caused his decision."
+    }
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_215",
+    "reason": "Repair malformed existing relationship from its own retained notes; source citation retained, original not independently reverified. No battle-presence inference is authorized by this repair.",
+    "changes": {
+      "ind_id_a": "ind_003",
+      "ind_id_b": "ind_127",
+      "relationship": "Father-son"
+    }
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_216",
+    "reason": "Repair malformed existing relationship from its own retained notes; source citation retained, original not independently reverified. No battle-presence inference is authorized by this repair.",
+    "changes": {
+      "ind_id_a": "ind_003",
+      "ind_id_b": "ind_128",
+      "relationship": "Father-son"
+    }
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_217",
+    "reason": "Repair malformed existing relationship from its own retained notes; source citation retained, original not independently reverified. No battle-presence inference is authorized by this repair.",
+    "changes": {
+      "ind_id_a": "ind_003",
+      "ind_id_b": "ind_129",
+      "relationship": "Father-son"
+    }
+  },
+  {
+    "entry_type": "IND_IND",
+    "operation": "update",
+    "record_id": "iind_218",
+    "reason": "Repair malformed existing relationship from its own retained notes; source citation retained, original not independently reverified. No battle-presence inference is authorized by this repair.",
+    "changes": {
+      "ind_id_a": "ind_127",
+      "ind_id_b": "ind_036",
+      "relationship": "Served under — Lieutenant in British Legion"
+    }
+  }
+]

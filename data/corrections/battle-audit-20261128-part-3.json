@@ -1,0 +1,140 @@
+[
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_058",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Existing research notes identify him as commander of a South Carolina skirmisher battalion associated with the Spartanburg Regiment, son of Col. John Thomas Sr., and associated with men from Chester and Fairfield Districts. The retained citation is Babits pp. 73–76. Those details remain source-attributed; regional proximity does not itself establish a wider social relationship."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_062",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Recorded as a volunteer dragoon associated with Spartanburg District, South Carolina. Existing notes cite his memoir for participation in Washington’s cavalry charge and pursuit at Cowpens and cite Babits pp. 121–128. The notes also report a pension filing, which should be matched to its exact file before being used as independent corroboration. His named tactical account supports inclusion; residence alone does not establish a social tie."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_065",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Identity distinction: Rev. John MacLeod is not ind_002 Donald MacLeod, the officer recorded as leading the charge at Moore’s Creek. Existing notes identify Rev. MacLeod as pastor of Barbecue and Longstreet churches, Loyalist chaplain with the Moore’s Creek column, and a prisoner at Halifax after the battle. They describe Rev. James Campbell’s intercession, a later departure from Charleston for Scotland, and presumed loss at sea about 1776, citing McKenzie (1965), p. 16. The notes associate Allan and Flora MacDonald with his congregations. Graham (1956), pp. 108–109, is cited for Gaelic preaching and limited English among Cumberland County Highlanders in 1756. Language is relevant to communication and access, but these observations do not by themselves demonstrate that commanders could not obtain information or that a whole congregation shared one political allegiance."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_070",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Existing research notes associate Henry Connelly with Rutherford County, North Carolina, and identify him as a Continental soldier in Morgan’s Flying Army at Cowpens. They cite pension M804, roll 628, filed 15 August 1833, and Babits p. 248 n. 27 for placement among fourteen North Carolina Continentals in the advance force. The same notes state that Captain Yarborough’s unit remained at Salisbury in January 1781 because its men lacked shoes. This material requires direct comparison to distinguish Connelly’s service from that other unit’s movements. The current McDowell militia unit and battlefield position links remain under review. Pension residence, wartime residence, and recruiting origin are separate questions."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_071",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Existing research notes associate Joseph McJunkin with Union County, South Carolina, and record service as a militia major at Cowpens. They cite Saye, Memoirs of Major Joseph McJunkin, p. 36, and Babits nn. 71 and 87 for an account of militia deployment and service under Pickens. Named commanders and actions in that account can support specific service links. The Union County association alone does not establish other community relationships."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_078",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "affiliation_notes": "Recorded captain in Brandon’s Little River Regiment, South Carolina militia.",
+      "notes": "Existing research notes identify Sexton as a captain in Brandon’s Little River Regiment at Cowpens, cite pension M804, roll 994, filed 17 September 1833, and refer to Babits nn. 42 and 77. They list James Ewing, William Harris, James Dugan, and James Irby alongside him as junior captains. The Little River/Union District association is recorded geographic context. A shared command structure should not be expanded into kinship, church membership, or other social relationships without additional evidence."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_079",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "affiliation_notes": "Recorded captain in Brandon’s Little River Regiment, South Carolina militia.",
+      "notes": "Existing research notes identify Irby as a captain in Brandon’s Little River Regiment at Cowpens and cite Babits nn. 42 and 77, listing Sexton, Ewing, Harris, and Dugan alongside him. They associate the formation with Little River/Union District, South Carolina. The exact regiment attribution and page references should be checked against the book before additional service links are derived; no separate social relationship follows solely from the shared formation."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_080",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "affiliation_notes": "Recorded captain commanding a right-flank company in Brandon’s Little River Regiment.",
+      "notes": "Existing research notes identify Ewing as captain of a right-flank company in Brandon’s Little River Regiment at Cowpens and cite Babits nn. 42 and 77. They place the company on the Green River Road and associate the formation with Little River/Union District, South Carolina. The previous equivalence between tactical right and the eastern edge is not established: exact orientation and regiment attribution need comparison with the cited reconstruction. The command role is distinct from any separately evidenced social connection."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_093",
+    "reason": "Synchronize person battle index with explicit named participant records in the same ingest batch; no all-to-all social relationships inferred.",
+    "changes": {
+      "battles_present": "bat_blue_savannah"
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_095",
+    "reason": "Remove false shared-file claim and preserve source-reported chronological contradiction. Inspected Smith printed pp. 90, 98, 99, 101; underlying archival records not independently reverified.",
+    "changes": {
+      "notes": "[Approximate — Britton's Neck area, Williamsburg County SC] EXCEPTION to company commander floor — three-record appearance plus documented imprisonment. At Port's Ferry when British fleet arrived 1776. Captured after fall of Charleston; kept in prison in Charleston for 18 months (ca. 1780-1782). Pension S18771 belongs to Collins; Loftis Munnerlyn is cited as S18136. Smith p.98 places Collins in Marion's ranks at Savannah in 1779. Smith p.101 n19 explicitly flags a conflict between Collins's claimed 18-month imprisonment after Charleston and his claimed presence at Blue Savannah four months later. These claims require reconciliation. Married Elizabeth Dunnam — Dunnam-Collins kinship confirmed. Post-war: 1794 Georgetown District Presentment co-signer with Joseph Davis, Benjamin Davis, Francis Munnerlyn, Benjamin Munnerlyn, Moses King. COORDINATE CONFIDENCE: Approximate county-level."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_096",
+    "reason": "550 days migrated from adjacent Nathan Savage paragraph to George McCall. Inspected Smith printed pp. 97, 101; underlying archival records not independently reverified.",
+    "changes": {
+      "affiliation_notes": "Pension applicant; served at Seewee Bay under Captain Daniel Dubose; at Blue Savannah; escaped Charleston area day after fall.",
+      "exception_reason": "Pension applicant with multiple specific operational placements: Seewee Bay under Captain Dubose, Blue Savannah. Escaped Charleston day after fall. Cross-record appearance in pension and Smith narrative.",
+      "notes": "[Approximate — Lynches Creek area, Williamsburg County SC] EXCEPTION to company commander floor — pension applicant with multiple specific operational placements. Born 1760, Lynches Creek. Father Charles McCall had 250 acres on Muddy Creek 1764. Served at Seewee Bay under Captain Daniel Dubose. Smith p.97 assigns 550 total service days to Nathan Savage, not McCall. Blue Savannah engagement. Escaped Charleston day after the fall (13 May 1780). Confirmed at Indiantown receiving intelligence. Moved to Darlington District after war, moved to Georgia and then back to South Carolina. COORDINATE CONFIDENCE: Approximate county-level."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_102",
+    "reason": "Correct pension identity, remove John Tyler service dates, avoid surname-based kinship inference. Inspected Smith printed pp. 73, 90, 98, 101; underlying archival records not independently reverified. | Synchronize person battle index with explicit named participant records in the same ingest batch; no all-to-all social relationships inferred.",
+    "changes": {
+      "source_ids": "SRC_SMITH_2021|SRC_S18136",
+      "affiliation_notes": "Pension S18136; audited account A.A.5399. Served in Greaves's company near Charleston in 1780. Smith reports his Blue Savannah participation. Married Rachel Collins; her relationship to Jonathan Collins remains unverified.",
+      "notes": "[Approximate — Reedy Creek area, Marion County SC per Mills' Atlas] EXCEPTION — pension applicant. In Captain Joseph Greaves's company near Charleston in 1780; Smith does not assign Loftis the 1 March–22 May dates, which belong to John Tyler. Pension S18136 places Battle of Blue Savannah 'near where this deponent lives' — Reedy Creek on Mills' Atlas. This is Incidental geography evidence for Blue Savannah location. Post-war home shown on Mills' Atlas along Reedy Creek. James Ervin was his post-war attorney — Ervin-Munnerlyn professional network continuity. Married Rachel Collins (her relationship to Jonathan Collins is not established by the cited passage). COORDINATE CONFIDENCE: Approximate — Reedy Creek per Mills' Atlas description.",
+      "battles_present": "bat_blue_savannah"
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_103",
+    "reason": "The Port's Ferry marriage is a mistranscription; stored lifespan belongs to James II; A.A.430 belongs Bellune. Do not substitute another uncertain lifespan. Inspected Smith printed pp. 73, 98, 101; underlying archival records not independently reverified.",
+    "changes": {
+      "birth_year": "",
+      "death_year": "",
+      "affiliation_notes": "Smith p.73 reports that Benjamin married Ann Batchelor after the war and that Jonathan Collins joined Benjamin at Port's Ferry to go to war. Smith p.98 reports Benjamin in Marion's ranks at Savannah and wounded in the leg; n15 cites pension W8479. Identity and lifespan require comparison with the original pension and deeds.",
+      "exception_reason": "Pension W8479 cited by Smith; named wartime participant at Savannah, wounded in the leg. Existing petition and post-war presentment references require individual identity reconciliation.",
+      "notes": "Smith p.73 says Benjamin did not marry until after the war, when he married Ann Batchelor. The Port's Ferry passage describes Jonathan Collins joining Benjamin to go to war, not a marriage. The previously stored 1748–1818 lifespan belongs to James II in Smith's family list, not Benjamin. That list gives P. Benjamin ca.1750–1800, while the same page mentions an 1817 deed by Benjamin; these identities must be reconciled before setting dates. Smith p.98 places Benjamin with Jonathan Collins in Marion's ranks at Savannah and reports his leg wound. Note15 p.101 cites B. Munnerlyn Pension W8479. A.A.430 belongs to William Bellune in note17; do not attach it to Benjamin. Earlier database claims of a 1776 petition signature and 1794 presentment signature are retained as research leads, not independently reverified here."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_104",
+    "reason": "Bellune inherited John Tyler dates and audited-account uncertainty despite explicit source note. Inspected Smith printed pp. 98, 101; underlying archival records not independently reverified.",
+    "changes": {
+      "notes": "[Approximate — Britton's Neck / Port's Ferry area, Marion County SC] EXCEPTION — exceptional documentary density. NOTE: 'William Balloon' in legal documents = William Bellune (confirmed by Smith 2021). Confirmed in Greaves's company near Charleston (28 March–22 May 1780). Named heir in Frances Port's will — inherits property at Port's Ferry area. Named 'trusty friend' in Frances Port's will AND in Farwell Johnson's will — rare double will appearance documenting trusted community status. 1776, 1783, 1814 petition signer. 1808 appraisers document with Joseph Greaves, Benjamin Davis Sr., John Greaves Sr. Married Mary Bellune first; later married Elizabeth Britton (widow of Henry Britton) — Bellune-Britton kinship link. Witnessed deed for Daniel Britton. A.A.430 is attributed to Bellune by Smith p.101 n17; Loftis Munnerlyn is A.A.5399. COORDINATE CONFIDENCE: Approximate county-level."
+    }
+  }
+]

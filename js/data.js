@@ -277,12 +277,26 @@ PF.data.getNetworkNeighbors = function (ind_id) {
       acc.push({
         individual:   other,
         relationship: edge.relationship || '',
-        source_ids:   _parseList(edge.source_ids),
+        source_ids:   _parseSourceIds(edge.source_ids),
         edge,
       });
     }
     return acc;
   }, []);
+};
+
+/** Categorize the recorded label only; ambiguous or mixed ties stay unclassified. */
+PF.data.getRelationshipCategory = function (relationship) {
+  const label = String(relationship || '').trim().toLowerCase();
+  if (/^(military_opponent$|opposing (commanders|actors|action)\b)/.test(label)) return 'Opposing actors';
+  if (/\b(possible|probable|reported|inferred|contested|unresolved)\b/.test(label)) return 'Other recorded connections';
+  if (/\balso served\b/.test(label)) return 'Other recorded connections'; // mixed civic/service label
+  if (/^(military$|company comrade$|commander[\/-]subordinate\b|co-commanders\b|colonel commanded\b|captain commanded\b|commanded in service\b|served under\b|first lieutenant served under captain\b|captain\/second lieutenant\b|commander\/adjutant\b|continental chain of command\b|nominal command\b)/.test(label)) return 'Military service';
+  if (/^(intelligence (contact|relay)\b|coordination contact\b|supply contact\b|recruiting contact\b|operational\b|combined operations\b|british operational coordination\b|community (provisioner|scout)\/commander\b|commander\/community scout\b)/.test(label)) return 'Operational contacts';
+  if (/^(spouse$|kin$|kinship\b|neighbor$|legal$|marriage\b|property (surety|adjacency)\b|property_adjacent$|pastor_congregant$|geographic adjacency\b|session co-elder\b|vestry co-member\b|father[\/-]son\b|father[\/-]daughter\b|mother[\/-](son|daughter)\b|siblings?\b|brothers\b|sisters\b|son.in.law\b|daughter.in.law\b|father.in.law\b|half.siblings\b|uncle[\/-]nephew\b|co.brothers.in.law\b|ministry (partnership|succession)\b|congregant.minister\b|congregation adversary\b|community property network\b|property.community\b|named heir\b|parents named together\b|husband and wife\b|husband\s*\/\s*wife\b|son\s*\/\s*father\b|baptism.*sponsor\b|apprenticeship\b|binding recorded\b|apprentice.*master\b|executor of\b|provincial congress delegates\b|patriot committee co-members\b|cumberland county delegates\b|1794 (georgetown district )?presentment co.signers\b)/.test(label)
+    || /^friends?(?:[;,:—– -]|$)/.test(label)
+    || /(?:^|[—–]\s*)(father|mother|baptism sponsor) of\b/.test(label)) return 'Social and community connections';
+  return 'Other recorded connections';
 };
 
 /**
@@ -319,7 +333,7 @@ PF.data.getSourcesByZone = function (zone) {
 };
 
 /**
- * Unit members at Command/Company/Exception tier.
+ * People explicitly linked to a unit, regardless of rank or display tier.
  * @param {string} unit_id
  * @returns {Array}
  */
@@ -329,9 +343,8 @@ PF.data.getUnitMembers = function (unit_id) {
       .filter(row => row.unit_id === unit_id)
       .map(row => row.ind_id)
   );
-  const commandTiers = new Set(['Command', 'Company', 'Exception']);
   return (PF.data.raw.INDIVIDUALS || []).filter(
-    ind => indIds.has(ind.ind_id) && commandTiers.has(ind.tier)
+    ind => indIds.has(ind.ind_id)
   );
 };
 
@@ -365,6 +378,45 @@ PF.data.getUnitById = function (unit_id) {
 
 PF.data.getBattleById = function (battle_id) {
   return (PF.data.raw.BATTLES || []).find(r => r.battle_id === battle_id) || null;
+};
+
+/** Missing or malformed battle coordinates never become a map destination. */
+PF.data.getBattleCoordinates = function (battle) {
+  const values = [battle.lat, battle.lng];
+  if (values.some(value => value === null || value === undefined || String(value).trim() === '')) return null;
+  const [lat, lng] = values.map(Number);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+  return { lat, lng };
+};
+
+/** Resolve an event's battle without conflating same-day or unlocated events. */
+PF.data.getBattleForEvent = function (event) {
+  const battles = PF.data.raw.BATTLES || [];
+  const explicit = (PF.data.raw.EVT_LINKS || []).filter(link =>
+    link.evt_id === event.evt_id && String(link.linked_type || '').trim().toLowerCase() === 'battle');
+  if (explicit.length) {
+    const ids = new Set(explicit.map(link => link.linked_id));
+    // A dangling or conflicting explicit link needs review, not a guessed replacement.
+    return ids.size === 1 ? PF.data.getBattleById([...ids][0]) : null;
+  }
+
+  const normalizeName = value => String(value || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  const name = normalizeName(event.name);
+  const date = String(event.date || '').trim();
+  const exactNames = name ? battles.filter(battle => normalizeName(battle.name) === name &&
+    (!date || !battle.date || String(battle.date).trim() === date)) : [];
+  if (exactNames.length) return exactNames.length === 1 ? exactNames[0] : null;
+
+  // A full date plus a nearby valid location can resolve a differently named record.
+  const eventCoordinates = PF.data.getBattleCoordinates(event);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !eventCoordinates) return null;
+  const nearby = battles.filter(battle => {
+    if (String(battle.date || '').trim() !== date) return false;
+    const coordinates = PF.data.getBattleCoordinates(battle);
+    return coordinates && Math.abs(coordinates.lat - eventCoordinates.lat) < 0.01 &&
+      Math.abs(coordinates.lng - eventCoordinates.lng) < 0.01;
+  });
+  return nearby.length === 1 ? nearby[0] : null;
 };
 
 /**
@@ -412,11 +464,8 @@ PF.data.search = function (query) {
 
 /**
  * Cross-reference a unit's membership against IND_CHURCH and IND_PROPERTY
- * to surface the pre-war community networks that fed the unit.
- *
- * This is the dissertation argument made computable: the unit's officers
- * are the community network reorganized under military authority. The
- * overlap between congregation membership and unit membership is the evidence.
+ * to surface linked community records. An overlap alone does not establish
+ * when people knew one another or how a unit recruited its members.
  *
  * @param {string} unit_id
  * @returns {{
@@ -437,14 +486,15 @@ PF.data.getUnitCommunityOrigin = function (unit_id) {
     if (!memberIds.has(link.ind_id)) return;
     const ind = PF.data.getIndividualById(link.ind_id);
     if (!ind) return;
-    if (!churchMap[link.ch_id]) churchMap[link.ch_id] = [];
-    if (!churchMap[link.ch_id].some(m => m.ind_id === ind.ind_id)) {
-      churchMap[link.ch_id].push(ind);
+    if (!churchMap[link.ch_id]) churchMap[link.ch_id] = { members: [], records: [] };
+    churchMap[link.ch_id].records.push(link);
+    if (!churchMap[link.ch_id].members.some(m => m.ind_id === ind.ind_id)) {
+      churchMap[link.ch_id].members.push(ind);
     }
   });
 
   const churches = Object.entries(churchMap)
-    .map(([ch_id, members]) => ({ church: PF.data.getChurchById(ch_id), members }))
+    .map(([ch_id, group]) => ({ church: PF.data.getChurchById(ch_id), ...group }))
     .filter(({ church }) => !!church)
     .sort((a, b) => b.members.length - a.members.length);
 
@@ -455,7 +505,8 @@ PF.data.getUnitCommunityOrigin = function (unit_id) {
     const ind  = PF.data.getIndividualById(link.ind_id);
     const prop = (PF.data.raw.PROPERTIES || []).find(p => p.prop_id === link.prop_id);
     if (!ind || !prop) return;
-    if (!propMap[link.prop_id]) propMap[link.prop_id] = { property: prop, members: [] };
+    if (!propMap[link.prop_id]) propMap[link.prop_id] = { property: prop, members: [], records: [] };
+    propMap[link.prop_id].records.push(link);
     if (!propMap[link.prop_id].members.some(m => m.ind_id === ind.ind_id)) {
       propMap[link.prop_id].members.push(ind);
     }
@@ -605,18 +656,47 @@ PF.data.getBattlePhases = function (battle_id) {
 
   const phaseMap = {};
   positions.forEach(pos => {
-    const idx = parseInt(pos.phase_index) || 1;
-    if (!phaseMap[idx]) {
-      phaseMap[idx] = {
+    const idx = _battlePhaseIndex(pos);
+    const key = idx === null ? 'unsequenced' : String(idx);
+    if (!phaseMap[key]) {
+      phaseMap[key] = {
         phaseIndex: idx,
-        phaseLabel: pos.phase_label || `Phase ${idx}`,
+        phaseLabels: [],
         positions:  [],
       };
     }
-    phaseMap[idx].positions.push(pos);
+    const label = String(pos.phase_label || '').trim();
+    if (label && !phaseMap[key].phaseLabels.includes(label)) phaseMap[key].phaseLabels.push(label);
+    phaseMap[key].positions.push(pos);
   });
 
-  return Object.values(phaseMap).sort((a, b) => a.phaseIndex - b.phaseIndex);
+  return Object.values(phaseMap).map(phase => ({ ...phase,
+    phaseLabel: phase.phaseIndex === null ? 'Positions — sequence not recorded'
+      : phase.phaseLabels.length > 1 ? 'Conflicting recorded labels'
+        : phase.phaseLabels[0] || 'Label not recorded',
+  })).sort((a, b) => (a.phaseIndex ?? Infinity) - (b.phaseIndex ?? Infinity));
+};
+
+function _battlePhaseIndex(position) {
+  const index = Number(position.phase_index);
+  return Number.isInteger(index) && index > 0 ? index : null;
+}
+
+/** Detect sequencing gaps without altering or choosing between source rows. */
+PF.data.getBattleSequenceStatus = function (battle_id) {
+  const phases = PF.data.getBattlePhases(battle_id);
+  let missingMetadata = false, duplicateUnitPhases = false, conflictingLabels = false;
+  phases.forEach(phase => {
+    const unitIds = new Set();
+    if (phase.phaseLabels.length > 1) conflictingLabels = true;
+    phase.positions.forEach(position => {
+      if (_battlePhaseIndex(position) === null || !String(position.phase_label || '').trim()) missingMetadata = true;
+      if (position.unit_id && unitIds.has(position.unit_id)) duplicateUnitPhases = true;
+      unitIds.add(position.unit_id);
+    });
+  });
+  return { missingMetadata, duplicateUnitPhases, conflictingLabels,
+    canAnimate: phases.length > 0 && !missingMetadata && !duplicateUnitPhases && !conflictingLabels };
 };
 
 /**
@@ -636,9 +716,36 @@ PF.data.getBattleParticipants = function (battle_id, unit_id) {
 };
 
 /**
- * Cross-reference battle participants against IND_CHURCH to surface
- * the community network argument: the men at the battle are the same
- * men from the church rolls.
+ * Battle/campaign associations recorded for one person. Rows may describe
+ * recruitment, intelligence or command as well as battlefield participation.
+ */
+PF.data.getIndividualBattleAssociations = function (ind_id) {
+  if (!ind_id || !PF.data.getIndividualById(ind_id)) return [];
+  const associations = (PF.data.raw.BATTLE_PARTICIPANTS || [])
+    .filter(bp => bp.ind_id === ind_id)
+    .map(bp => ({ bp, battle: (PF.data.raw.BATTLES || []).find(b => b.battle_id === bp.battle_id) }))
+    .filter(({ battle }) => !!battle);
+  const representedBattles = new Set(associations.map(({ battle }) => battle.battle_id));
+  (PF.data.raw.BATTLES || []).forEach(battle => {
+    if (representedBattles.has(battle.battle_id)) return;
+    const commandFields = [['american_commander', 'American'], ['british_commander', 'British']]
+      .filter(([field]) => battle[field] === ind_id);
+    if (!commandFields.length) return;
+    associations.push({ battle, bp: {
+      battle_id: battle.battle_id,
+      ind_id,
+      role: commandFields.map(([, side]) => `Recorded ${side} commander`).join('; '),
+      association_basis: `Battle record’s ${commandFields.map(([, side]) => side).join(' and ')} commander field${commandFields.length > 1 ? 's' : ''}`,
+      source_ids: battle.source_ids || '',
+    } });
+  });
+  return associations.sort((a, b) => (a.battle.date || '').localeCompare(b.battle.date || ''));
+};
+
+/**
+ * Cross-reference battle/campaign associations against congregation records.
+ * Keep the dated, sourced relationship rows alongside unique people; a join
+ * does not prove prewar membership or presence at a particular battle phase.
  *
  * @param {string} battle_id
  * @param {string} [unit_id] — if provided, filter to one unit's participants
@@ -649,7 +756,7 @@ PF.data.getBattleCommunityOrigin = function (battle_id, unit_id) {
     .filter(bp => bp.battle_id === battle_id && (!unit_id || bp.unit_id === unit_id));
   const indIds = new Set(participants.map(bp => bp.ind_id));
 
-  if (indIds.size === 0) return { churches: [], participants: [] };
+  if (indIds.size === 0) return { churches: [], participants: [], linkedMembers: 0 };
 
   /* Church overlap */
   const churchMap = {};
@@ -657,18 +764,50 @@ PF.data.getBattleCommunityOrigin = function (battle_id, unit_id) {
     if (!indIds.has(link.ind_id)) return;
     const ind = PF.data.getIndividualById(link.ind_id);
     if (!ind) return;
-    if (!churchMap[link.ch_id]) churchMap[link.ch_id] = [];
-    if (!churchMap[link.ch_id].some(m => m.ind_id === ind.ind_id)) {
-      churchMap[link.ch_id].push(ind);
+    if (!churchMap[link.ch_id]) churchMap[link.ch_id] = { members: [], records: [] };
+    churchMap[link.ch_id].records.push(link);
+    if (!churchMap[link.ch_id].members.some(m => m.ind_id === ind.ind_id)) {
+      churchMap[link.ch_id].members.push(ind);
     }
   });
 
   const churches = Object.entries(churchMap)
-    .map(([ch_id, members]) => ({ church: PF.data.getChurchById(ch_id), members }))
+    .map(([ch_id, group]) => ({ church: PF.data.getChurchById(ch_id), ...group }))
     .filter(({ church }) => !!church)
     .sort((a, b) => b.members.length - a.members.length);
 
-  return { churches, participants };
+  const linkedIds = new Set(churches.flatMap(({ members }) => members.map(m => m.ind_id)));
+  const battle = (PF.data.raw.BATTLES || []).find(b => b.battle_id === battle_id);
+  return { churches, participants, linkedMembers: linkedIds.size, battleDate: battle ? battle.date : '' };
+};
+
+/** Treat import status separately from an assessed reconstruction confidence. */
+PF.data.getBattleConfidence = function (battle) {
+  const value = String(battle.reconstruction_confidence || '').trim();
+  const known = /^(high|medium|low|inferred)$/i.test(value);
+  return { label: known ? value + ' confidence' : 'Confidence not assessed',
+    className: known ? value.toLowerCase() : 'unknown' };
+};
+
+/* Inclusive bounds avoid treating a year-only date as January 1. */
+function _recordDateBounds(value) {
+  const match = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/.exec(String(value || '').trim());
+  if (!match) return null;
+  const year = Number(match[1]), month = Number(match[2] || 1), day = Number(match[3] || 1);
+  const start = new Date(Date.UTC(year, month - 1, day));
+  if (start.getUTCFullYear() !== year || start.getUTCMonth() !== month - 1 || start.getUTCDate() !== day) return null;
+  const end = match[3] ? start : new Date(Date.UTC(year, match[2] ? month : 12, 0));
+  return { min: start.getTime(), max: end.getTime() };
+}
+
+PF.data.getRecordTiming = function (record, referenceDate) {
+  const reference = _recordDateBounds(referenceDate);
+  const start = _recordDateBounds(record.date_from), end = _recordDateBounds(record.date_to);
+  if (!reference || (!start && !end) || (start && end && start.min > end.max)) return 'Timing relative to battle unresolved';
+  if (end && end.max < reference.min) return 'Recorded end precedes battle';
+  if (start && start.min > reference.max) return 'Recorded start follows battle';
+  if (start && start.max < reference.min) return 'Recorded start precedes battle';
+  return 'Timing relative to battle unresolved';
 };
 
 /* Expose parse helpers for use in other modules */

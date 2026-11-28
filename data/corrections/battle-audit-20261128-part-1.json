@@ -1,0 +1,110 @@
+[
+  {
+    "entry_type": "BATTLES",
+    "operation": "update",
+    "record_id": "bat_001",
+    "reason": "180 minutes is unsupported; NPS accounts differ between about 3 and about 30 minutes. A single exact duration would conceal that uncertainty. Checked sources: https://www.nps.gov/mocr/planyourvisit/park-brochure.htm; https://home.nps.gov/places/a-stunning-defeat-wayside-exhibit.htm | Remove absolute end of resistance and first battlefield victory claims; retain bounded campaign and political significance. Checked sources: https://www.nps.gov/mocr/planyourvisit/park-brochure.htm; https://home.nps.gov/articles/verifying-independence-archeology-moores-creek.htm | NPS reports sparse artifacts and earlier failures to identify the original bridge and earthworks; exact confirmation is overstated. Checked sources: https://home.nps.gov/articles/verifying-independence-archeology-moores-creek.htm | Distinguish immediate combat from later captures, preserve duration uncertainty, and remove exact archaeological validation of troop positions. Checked sources: https://www.nps.gov/mocr/planyourvisit/park-brochure.htm; https://home.nps.gov/places/a-stunning-defeat-wayside-exhibit.htm; https://home.nps.gov/articles/verifying-independence-archeology-moores-creek.htm",
+    "changes": {
+      "duration_mins": "",
+      "strategic_significance": "The Patriot victory disrupted the 1776 plan to unite North Carolina Loyalists with British forces arriving on the coast and helped strengthen support for the Halifax Resolves of April 12, 1776. It did not end Loyalist activity in North Carolina for the remainder of the war.",
+      "terrain_notes": "The creek, bridge, swampy approaches, and defensive position on the east bank shaped the engagement. Patriots removed bridge planks before the Loyalist crossing. Modern earthworks and the bridge are reconstructions. NPS archaeological work supports locating the engagement within the recognized battlefield area, but does not establish every reconstructed earthwork or mapped unit position exactly.",
+      "description": "Patriots under Richard Caswell and Alexander Lillington defeated a Loyalist column at Moores Creek Bridge on February 27, 1776. The defenders occupied the east bank after removing the bridge planks; Donald MacLeod was killed during the assault. Many Loyalists were captured during the defeat and subsequent pursuit. The principal fighting was brief: NPS accounts describe estimates ranging from about three to thirty minutes. Mapped unit positions are interpretive reconstructions from the cited historical accounts, not surveyed battle positions."
+    }
+  },
+  {
+    "entry_type": "BATTLES",
+    "operation": "update",
+    "record_id": "bat_002",
+    "reason": "The British Legion was not wholly destroyed; remove unverified quarter-of-force calculation and deterministic causal chain. Checked sources: https://www.nps.gov/cowp/learn/historyculture/british-units-at-the-cowpens.htm; https://www.nps.gov/cowp/learn/historyculture/the-battle-of-cowpens.htm | Remove terrain-as-proof of militia confinement; maintain source attribution without claiming page-level verification. Checked sources: https://www.nps.gov/cowp/learn/historyculture/the-battle-of-cowpens.htm | Populate missing description with a bounded battle summary and explicit reconstruction attribution. Checked sources: https://www.nps.gov/cowp/learn/historyculture/the-battle-of-cowpens.htm | Append public source identifiers for the inspected narrative evidence used in this correction; retain earlier citations and distinguish secondary summary from exact deployment evidence.",
+    "changes": {
+      "strategic_significance": "Morgan's victory inflicted severe losses on Tarleton's force, including much of its infantry and both fieldpieces. Tarleton and surviving cavalry escaped. Cowpens changed the balance of the southern campaign and was followed by Cornwallis's pursuit of the American forces toward North Carolina and Virginia.",
+      "terrain_notes": "The battlefield was open grazing ground with scattered trees, gentle rises, and the Green River Road. The terrain supported Morgan's successive infantry lines and placement of cavalry behind the main position. Displayed deployments are interpretive positions attributed to Babits (1998).",
+      "description": "On January 17, 1781, Daniel Morgan commanded Continental troops and militia against Banastre Tarleton at Cowpens. American infantry and cavalry combined to defeat the British attack and capture a large part of Tarleton's force. Tarleton escaped with surviving cavalry. The site's tactical reconstruction is attributed to Lawrence E. Babits, A Devil of a Whipping (1998).",
+      "source_ids": "src_babits_1998|SRC_NPS_COWPENS_HISTORY"
+    }
+  },
+  {
+    "entry_type": "BATTLES",
+    "operation": "update",
+    "record_id": "bat_003",
+    "reason": "Repair reused-ID error: field resolves to Joseph Hayes; battle narrative explicitly names Francis Marion. This corrects identity linkage, not independent verification of the battle account. | Remove cannon-abandonment claim; James places disposal of two fieldpieces later at Catfish Creek. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, Sampit passage and later Catfish Creek retreat (web lines 207–208, 231–232). | Existing significance contradicts Watson reaching Georgetown and overstates success. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, lines 207–208. | Remove unsupported bridge-level maneuvers and maintain distinction between account and coordinate precision. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, lines 205–208. | Correct episode conflation without inventing replacement casualties or horse anecdote. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, lines 207–208 and 231–232. | Append public source identifiers for the inspected narrative evidence used in this correction; retain earlier citations and distinguish secondary summary from exact deployment evidence.",
+    "changes": {
+      "american_commander": "ind_093",
+      "outcome": "Watson crossed the Sampit and continued toward Georgetown under Patriot pressure.",
+      "strategic_significance": "The action formed part of Marion's harassment of Watson's column during its movement toward Georgetown. Watson reached Georgetown; the engagement should not be described as preventing that concentration. The episode illustrates contested crossings and the limits of Patriot interdiction during the campaign.",
+      "terrain_notes": "The Sampit River crossing lay on Watson's route toward Georgetown. The bridge and surrounding wet ground constrained movement. Peter Horry's cavalry and riflemen operated ahead of the British column while Marion pressed its rear, according to James's retrospective narrative. Detailed firing positions require comparison with the Watson letter and the cited Parker guide.",
+      "description": "Smith describes Watson encountering a partly destroyed bridge and Marion's mounted riflemen at the Sampit. Watson sent light infantry across and used artillery against Marion's force approaching from the rear, allowing his column to proceed. Smith places Watson at Trapier's Plantation near Georgetown on March 21 and tentatively at Georgetown the next day (p. 131). James's narrative also places Watson at Georgetown after the crossing; his account of fieldpieces discarded in Catfish Creek belongs to a later retreat.",
+      "source_ids": "SRC_PARKER_MARION|SRC_WATSON_LETTER_1781|SRC_JAMES_1821|SRC_GREENE_PAPERS|SRC_SMITH_2021"
+    }
+  },
+  {
+    "entry_type": "BATTLES",
+    "operation": "update",
+    "record_id": "bat_004",
+    "reason": "Repair reused-ID error: field resolves to Joseph Hayes; battle narrative explicitly names Francis Marion. This corrects identity linkage, not independent verification of the battle account. | January raid and June evacuation are separate episodes. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, lines 141–143 and 305–306. | Prevent false successful conquest from January/June conflation. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, January raid and June approach. | Existing terrain omits amphibious component and implies all forces approached inland. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, line 141. | Separate two dated operations, preserve named participants and service cooperation. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, lines 141–143, 305–306.",
+    "changes": {
+      "american_commander": "ind_093",
+      "outcome": "Patriot raid captured Colonel Campbell; the British redoubt held and the raiders withdrew.",
+      "strategic_significance": "The raid combined Marion's militia and Henry Lee's troops in an attempt to surprise Georgetown. Capturing the commandant did not produce the capture of the redoubt or town. The British evacuation associated with Marion's June approach belongs to a separate event.",
+      "terrain_notes": "The operation combined water and land approaches. James describes Carnes and Rudolph descending the Pee Dee by boat and landing near Georgetown, while Marion and Lee approached overland. The town center coordinates are a general reference point, not the verified position of the redoubt or landing.",
+      "description": "On January 24, 1781, forces associated with Francis Marion and Henry Lee raided Georgetown. In James's account, Captains Carnes and Rudolph approached by water with a detachment while Marion and Lee moved by land. Carnes's party captured Colonel Campbell, but delay allowed the redoubt to prepare its defense; the raiders withdrew without taking it. James separately describes Marion approaching Georgetown on June 6 and the garrison evacuating that night."
+    }
+  },
+  {
+    "entry_type": "BATTLES",
+    "operation": "update",
+    "record_id": "bat_005",
+    "reason": "Delete accidental assertion Barfield died, old Zone 2 dead-zone language, and unsupported network equivalence. | Preserve reported engagement while exposing identity/casualty ambiguity and removing nonsensical duplicate captain.",
+    "changes": {
+      "strategic_significance": "The reported defeat of a Patriot detachment by Jesse Barfield's Loyalists shows continued Loyalist military activity in the Pee Dee area in November 1780. The commander's identity and reported casualties remain uncertain in the cited accounts.",
+      "description": "The Parker-derived account reports that Jesse Barfield commanded about ninety Loyalists near Jefferies Creek and defeated a Patriot force sent to contain them on November 8, 1780. The identity and reported death of the officer called Murphy or Murphey require caution: the existing source note also cites Moss listing Morris Murphy as a major in both 1780 and 1781 (p. 712). The mapped location is approximate."
+    }
+  },
+  {
+    "entry_type": "BATTLES",
+    "operation": "update",
+    "record_id": "bat_006",
+    "reason": "Repair reused-ID error: field resolves to Joseph Hayes; battle narrative explicitly names Francis Marion. This corrects identity linkage, not independent verification of the battle account. | Remove wrong commander ID: ind_059 is Benjamin Roebuck, while narrative names Revolutionary Captain John Coming Ball. No securely identified matching Revolutionary Ball record exists. Do not substitute older parish churchwarden ind_stjb_john_coming_ball_1762. | Replace unsupported structurally-identical networks and horse-name inference with an attributed, genuinely relevant service-history observation. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/ — chapter II, lines368–376; horse footnote lines424–430. | Correct swapped Waties/Horry commands, Waties rank/name, retain direct participation evidence with memoir attribution. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/ — chapter II, lines368–375; horse footnote 424–430. | Remove unsupported separate cavalry/infantry creek approaches and clarify source-described terrain. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/ — chapter II, lines369–373.",
+    "changes": {
+      "american_commander": "ind_093",
+      "british_commander": "",
+      "strategic_significance": "Black Mingo was a Patriot victory against a Loyalist force in the Williamsburg–Georgetown area. James reports that some of Marion's opponents had previously served alongside him and later rejoined him, suggesting changing wartime allegiances. His account does not identify all those men, so individual connections require further evidence.",
+      "description": "James describes Marion learning that Loyalists under Captain John Coming Ball were at Shepherd's Ferry on Black Mingo Creek. After Marion's men crossed a plank bridge near midnight, an alarm gun warned the camp. Captain Thomas Waties led the corps of supernumerary officers toward Dollard's house; Colonel Hugh Horry led two companies to the right, while a small cavalry body moved to the left. Horry's men initially fell back, then rallied with Captain John James's assistance; the Loyalists withdrew into the swamp after fire reached their flank. James reports Captain George Logan killed and Captain Henry Mouzon and Lieutenant Joseph Scott wounded. He also records that Marion's horse Ball was taken from Captain Ball at this action. Parker supplies the existing site coordinates and confidence ratings; they are not surveyed troop positions.",
+      "terrain_notes": "James places the Loyalist force on the south side of Black Mingo Creek near Shepherd's Ferry. Marion crossed by a boggy causeway and plank bridge about a mile above the ferry, then approached the road leading to Dollard's house. The first exchange occurred with Loyalists drawn up in a nearby field; the swamp lay behind them. Parker's separate tavern, bridge, and skirmish coordinates are modern interpretations of this geography."
+    }
+  },
+  {
+    "entry_type": "BATTLES",
+    "operation": "update",
+    "record_id": "bat_007",
+    "reason": "Repair reused-ID error: field resolves to Thomas Inman; battle narrative explicitly names Major James Wemyss. This corrects identity linkage, not independent verification of the battle account. | Separate documented destruction from dissertation causal claims; omit unverified Blue Savannah church. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/ — chapter II, lines365–367.; https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter II continuation, lines81–85. | Preserve Parker-derived lead and confidence while avoiding merging campaign destruction into an exactly located battle. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/ — chapter II, lines362–367.; https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter II continuation, lines81–85.",
+    "changes": {
+      "british_commander": "ind_113",
+      "strategic_significance": "Wemyss's September 1780 operations in Williamsburg combined military pursuit with destruction of homes, provisions, and other property. James specifically reports the burning of Indiantown Presbyterian Church and Major John James's house. These accounts connect military coercion with damage to local households and community institutions.",
+      "description": "The Parker-derived account places an action involving Major John James and Major James Wemyss near Kingstree around September 6, 1780, and reports an attack on the British rear guard. James's memoir separately describes Wemyss's destructive Williamsburg march and the burning of Indiantown Presbyterian Church and Major James's house. These acts belong to the wider operation and should be located and dated separately when the evidence allows. The mapped marker identifies a commemorative site; the skirmish location and reported casualties remain provisional."
+    }
+  },
+  {
+    "entry_type": "BATTLES",
+    "operation": "update",
+    "record_id": "bat_008",
+    "reason": "Repair reused-ID error: field resolves to Thomas Young; battle narrative explicitly names Hugh Horry. This corrects identity linkage, not independent verification of the battle account. | Remove internally contradictory impermeability and universal claims from a British crossing success. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, lines188–190. | Bound tactical interpretation to observed movement. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, line188. | Correct stale person reference and retain distinction between inspected James and uninspected Parker detail. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, lines183–195. | Append public source identifiers for the inspected narrative evidence used in this correction; retain earlier citations and distinguish secondary summary from exact deployment evidence.",
+    "changes": {
+      "american_commander": "ind_116",
+      "strategic_significance": "At Mount Hope, Watson's force overcame a defended crossing with artillery and continued its march. The episode shows how bridges, rifle fire, and fieldpieces shaped movement during the campaign, as well as the limits of Patriot efforts to block the British column.",
+      "terrain_notes": "James describes damaged bridges at Mount Hope and a defense led by Hugh Horry. Watson's fieldpieces and stronger column enabled the crossing. Modern mapped coordinates are approximate.",
+      "description": "After the encounter at Wyboo, Watson moved along the Santee corridor. James reports that he rebuilt bridges at Mount Hope and fought Hugh Horry's advance force, eventually forcing a passage with fieldpieces and the strength of his column. The Parker-derived account additionally identifies McCotry's riflemen and grapeshot. The next major defended crossing in James's narrative was the lower bridge over Black River; the exact chronology of these encounters requires comparison of the accounts.",
+      "source_ids": "SRC_PARKER_MARION|SRC_WATSON_LETTER_1781|SRC_JAMES_1821"
+    }
+  },
+  {
+    "entry_type": "BATTLES",
+    "operation": "update",
+    "record_id": "bat_009",
+    "reason": "Remove Zone 1 and proof-of-community-network assertions while retaining analytical usefulness. | Correct embedded Horry ID and distinguish related campaign events and source coverage. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, lines213–217.",
+    "changes": {
+      "strategic_significance": "The Parker-derived account describes scouts reporting British foragers and Marion directing a detachment to respond in the Pee Dee–Lynches River corridor. This is a useful lead for reconstructing an information-to-action sequence. Establishing the scouts' social relationships or a community-wide intelligence mechanism requires named participants and corroborating evidence.",
+      "description": "The Parker-derived account (p. 436, endnote 516) reports an attack on Doyle's foragers on March 26, 1781, after information reached Marion from scouts. It identifies Hugh Horry and McCotry's riflemen and reports nine killed and sixteen captured. The precise date, casualties, and McGill plantation identification remain provisional. James describes a subsequent pursuit of Doyle and fighting at Witherspoon's Ferry. The mapped coordinates identify a general area between the Pee Dee and Lynches River."
+    }
+  }
+]
