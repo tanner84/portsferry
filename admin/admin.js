@@ -88,7 +88,12 @@ function validateEntry(entry) {
   } else {
     const idField = PRIMARY_ID[entry.entry_type];
     if (Array.isArray(idField)) {
-      const missing = idField.filter(f => !entry[f]);
+      // A property connection can be documented without a known start date.
+      // Keep the blank date in its duplicate key; do not manufacture tenure.
+      const required = entry.entry_type === 'IND_PROPERTY'
+        ? idField.filter(f => f !== 'date_from')
+        : idField;
+      const missing = required.filter(f => !entry[f]);
       if (missing.length) errors.push(`Missing composite key field(s): ${missing.join(', ')}`);
     } else {
       // Auto-primary-ID sheets (e.g. IND_IND) have server-generated keys —

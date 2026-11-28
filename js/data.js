@@ -96,6 +96,12 @@ function _parseList(val) {
   return String(val).split('|').map(s => s.trim()).filter(Boolean);
 }
 
+/** Source references accept historical comma and pipe separators. */
+function _parseSourceIds(val) {
+  const values = Array.isArray(val) ? val : [val];
+  return [...new Set(values.flatMap(v => String(v || '').split(/[|,]/)).map(v => v.trim()).filter(Boolean))];
+}
+
 /** Parse a numeric coordinate; returns null if not a finite number. */
 function _parseCoord(val) {
   const n = parseFloat(val);
@@ -368,7 +374,7 @@ PF.data.getBattleById = function (battle_id) {
  */
 PF.data.getSourcesForEntity = function (row) {
   if (!row || !row.source_ids) return [];
-  return _parseList(row.source_ids)
+  return _parseSourceIds(row.source_ids)
     .map(id => PF.data.getSourceById(id))
     .filter(Boolean);
 };
@@ -571,9 +577,10 @@ PF.data.getIndividualProperties = function (ind_id) {
         acc.push({
           property,
           relationship: link.relationship || '',
+          role: link.role || '',
           date_from:    link.date_from   || '',
           date_to:      link.date_to     || '',
-          source_ids:   _parseList(link.source_ids),
+          source_ids:   _parseSourceIds(link.source_ids),
         });
       }
       return acc;

@@ -38,6 +38,7 @@ PF.panels.init = function () {
   _initFilterChips();
 
   _initPropertyFilters();
+  document.getElementById('browse-smith-maps')?.addEventListener('click', PF.panels.showSmithMaps);
 
   /* Initial render */
   _renderBrowser();
@@ -182,7 +183,7 @@ function _filteredProperties() {
   const type = document.getElementById('property-type').value;
   return (PF.data.raw.PROPERTIES || []).filter(p =>
     (!region || _propertyRegion(p) === region) && (!type || (p.type || 'Unspecified') === type) &&
-    (!query || [p.name, p.type, p.notes, _propertyRegion(p)].some(v => (v || '').toLowerCase().includes(query)))
+    (!query || [p.name, p.type, p.notes, p.county, _propertyRegion(p), ..._propertyPeople(p).map(({person}) => person.full_name)].some(v => (v || '').toLowerCase().includes(query)))
   ).sort((a,b) => (a.name || a.prop_id).localeCompare(b.name || b.prop_id));
 }
 
@@ -220,8 +221,11 @@ function _buildResultRow(entity, type) {
   let meta = '';
 
   if (type === 'property') {
+    dot = '<span class="property-inline-dot"></span>';
     name=h(entity.name);meta=h(entity.type||'Property');
-    if (PF.data._parseCoord(entity.lat) === null || PF.data._parseCoord(entity.lng) === null) meta += ' · Location pending';
+    if (!_propertyHasLocation(entity)) meta += ' · Location pending';
+    const imageCount = PF.sourceImages.forProperty(entity).length;
+    if (imageCount) meta += ` · ${imageCount} image${imageCount === 1 ? '' : 's'}`;
   } else if (type === 'church') {
     dot  = `<span class="dot dot-church"></span>`;
     name = h(entity.name || entity.ch_id);
@@ -258,11 +262,7 @@ function _openEntity(entity, type) {
 
   if (type === 'property') {
     PF.panels.showProperty(entity);
-    const lat = PF.data._parseCoord(entity.lat), lng = PF.data._parseCoord(entity.lng);
-    if (lat !== null && lng !== null) {
-      if (PF.panels._currentView !== 'property') PF.map.renderProperties([{property:entity}]);
-      PF.map.focusOn(lat,lng,14);
-    }
+    PF.map.openPropertyPopup(entity);
   } else if (type === 'church') {
     PF.panels.showChurch(entity);
   } else if (type === 'individual') {
@@ -962,7 +962,7 @@ PF.panels.showIndividual = function (ind) {
     </div>` : ''}
 
     ${parishLinks.length ? `<div class="story-section"><div class="story-section-label">St. James Santee parish records</div>${parishLinks.map(link => `<p class="story-prose"><strong>${h(link.role)} · ${h(link.date_from)}${link.date_to !== link.date_from ? ' to '+h(link.date_to) : ''}</strong><br>${h(link.notes)}</p>`).join('')}</div>` : ''}
-    ${ind.ind_id.startsWith('ind_sjs_') && ind.notes ? `<div class="story-section"><div class="story-section-label">Research notes</div><p class="story-prose">${h(ind.notes)}</p></div>` : ''}
+    ${ind.notes ? `<div class="story-section"><div class="story-section-label">Research notes</div><p class="story-prose">${h(ind.notes)}</p></div>` : ''}
     ${_buildPropertyHoldings(propLinks)}
 
     ${sources.length > 0 ? `
@@ -975,6 +975,7 @@ PF.panels.showIndividual = function (ind) {
   const journeyHtml = ind.ind_id === PF.journey?.personId
     ? '<div class="story-section"><p>Follow Quincy’s documented 1773 journey. Approximate locations and gaps are identified at each stop.</p><button class="story-action-btn" id="story-follow-quincy">Animate journey</button><button class="story-action-btn hidden" id="story-exit-journey">Exit journey</button><div id="journey-stop-slot"></div><p><a href="https://www.colonialsociety.org/node/2791" target="_blank" rel="noopener">Southern Journal (1773), manuscript pp. 41–42, 80–81</a></p></div>' : '';
   _showEntity(ind.full_name || 'Individual', journeyHtml + html);
+  _appendSourceFigures(document.getElementById('story-entity'), PF.sourceImages.forIndividual(ind), 'Related maps and plats');
   document.getElementById('story-follow-quincy')?.addEventListener('click',()=>{
     if(!PF.timeline.journey)PF.journey.toggle();
     PF.mob?.switchTab('map');
@@ -1015,13 +1016,11 @@ PF.panels.showIndividual = function (ind) {
     });
   });
 
-  /* Wire property row clicks — pan to marker and pulse it */
-  document.querySelectorAll('#story-entity .prop-holdings-list li[data-prop-id]').forEach(li => {
-    li.addEventListener('click', () => {
-      const lat = PF.data._parseCoord(li.dataset.propLat);
-      const lng = PF.data._parseCoord(li.dataset.propLng);
-      if (lat !== null && lng !== null) PF.map.focusOn(lat, lng, 14);
-      PF.map.pulseProperty(li.dataset.propId);
+  /* Unlocated properties still open their evidence record. */
+  document.querySelectorAll('#story-entity .prop-holdings-list button[data-prop-id]').forEach(button => {
+    button.addEventListener('click', () => {
+      const link = propLinks.find(row => row.property.prop_id === button.dataset.propId);
+      if (link) { PF.panels.showProperty(link.property, link.relationship); PF.map.openPropertyPopup(link.property, link.relationship); }
     });
   });
 
@@ -1144,39 +1143,17 @@ function _buildOrgContext(ind, lateralNeighbors) {
  * @returns {string} HTML
  */
 function _buildPropertyHoldings(propLinks) {
-  if (!propLinks || propLinks.length === 0) return '';
-
-  const rows = propLinks.map(({ property, relationship, date_from, date_to }) => {
-    const subParts = [];
-    if (property.type)    subParts.push(h(property.type));
-    if (property.acreage) subParts.push(h(property.acreage) + '\u00a0ac.');
-    const dateStr = date_from
-      ? (date_to ? `${h(date_from)}–${h(date_to)}` : `from ${h(date_from)}`)
-      : '';
-    if (dateStr) subParts.push(dateStr);
-    const subtext = subParts.join(' · ');
-
-    return `
-      <li data-prop-id="${h(property.prop_id)}"
-          data-prop-lat="${h(property.lat || '')}"
-          data-prop-lng="${h(property.lng || '')}"
-          role="button" tabindex="0">
-        <span style="width:8px;height:8px;background:#c8a86b;border:1px solid rgba(255,255,255,0.4);transform:rotate(45deg);flex-shrink:0;display:inline-block"></span>
-        <span style="flex:1;min-width:0">
-          <span style="display:block">${h(property.name || property.prop_id)}</span>
-          ${subtext ? `<span style="display:block;font-size:0.68rem;color:var(--text-muted);font-style:italic">${subtext}</span>` : ''}
-        </span>
-        <span class="conn-rel">${h(relationship)}</span>
-      </li>`;
-  }).join('');
-
-  return `
-    <div class="story-section">
-      <div class="story-section-label">Property holdings — ${propLinks.length}</div>
-      <ul class="conn-list prop-holdings-list">
-        ${rows}
-      </ul>
-    </div>`;
+  if (!propLinks?.length) return '';
+  return `<div class="story-section"><div class="story-section-label">Property connections — ${propLinks.length}</div>
+    <ul class="prop-holdings-list">${propLinks.map(link => {
+      const {property, relationship, role, date_from, date_to} = link;
+      const details = [property.type, Number(property.acreage) > 0 ? property.acreage + ' acres' : '',
+        date_from ? (date_to ? date_from + '–' + date_to : 'from ' + date_from) : date_to ? 'to ' + date_to : ''].filter(Boolean);
+      return `<li><button type="button" class="property-person-button" data-prop-id="${h(property.prop_id)}"><span class="property-inline-dot"></span>${h(property.name || property.prop_id)}</button>
+        <p class="property-connection-role">${h(relationship)}${role ? '<br>' + h(role) : ''}</p>
+        ${details.length ? `<p class="property-location-note">${h(details.join(' · '))}</p>` : ''}
+        ${PF.data.getSourcesForEntity(link).map(_srcCitation).join('')}</li>`;
+    }).join('')}</ul></div>`;
 }
 
 /* ================================================================
@@ -1498,51 +1475,73 @@ function _buildCommunityOrigin(unit, origin) {
  * @param {Object} property    — PROPERTIES row
  * @param {string} relationship — relationship type from IND_PROPERTY link
  */
+function _propertyPeople(property) {
+  return (PF.data.raw.IND_PROPERTY || []).filter(link => link.prop_id === property.prop_id)
+    .map(link => ({link, person: PF.data.getIndividualById(link.ind_id)})).filter(row => row.person);
+}
+function _propertyHasLocation(property) {
+  const valid = (value, limit) => value !== null && value !== undefined && String(value).trim() !== '' && Number.isFinite(Number(value)) && Math.abs(Number(value)) <= limit;
+  return valid(property.lat, 90) && valid(property.lng, 180);
+}
+function _propertyLocationLabel(property) {
+  return property.coordinate_confidence || property.location_accuracy || (_propertyHasLocation(property) ? 'Reference location; precision unspecified' : 'Location pending');
+}
+function _appendSourceFigures(container, figures, label) {
+  if (!figures.length || !container) return;
+  const section = document.createElement('section'); section.className = 'story-section';
+  const heading = document.createElement('h3'); heading.className = 'story-section-label'; heading.textContent = label;
+  section.append(heading, PF.sourceImages.gallery(figures)); container.append(section);
+}
 PF.panels.showProperty = function (property, relationship) {
   const sources = PF.data.getSourcesForEntity(property);
-
-  const dateStr = property.date_from
-    ? (property.date_to
-        ? `${h(property.date_from)}–${h(property.date_to)}`
-        : `from ${h(property.date_from)}`)
-    : '';
-
-  const html = `
-    <div class="story-section">
-      <div class="story-name">${h(property.name || property.prop_id)}</div>
-      <div class="story-role">
-        ${h(property.type || 'Property')}
-        ${relationship ? ` &nbsp;·&nbsp; <em>${h(relationship)}</em>` : ''}
-      </div>
-    </div>
-
-    <div class="story-section">
-      <div class="story-section-label">Details</div>
-      ${_dataRow('Region', h(_propertyRegion(property)))}
-      ${property.location_accuracy ? _dataRow('Location', h(property.location_accuracy)) : ''}
-      ${property.acreage  ? _dataRow('Acreage',    h(property.acreage))   : ''}
-      ${property.plat_ref ? _dataRow('Plat ref',   h(property.plat_ref))  : ''}
-      ${dateStr           ? _dataRow('Date range', dateStr)               : ''}
-    </div>
-
-    ${property.notes ? `
-    <div class="story-section">
-      <p class="story-prose">${h(property.notes)}</p>
-    </div>` : ''}
-
-    ${sources.length > 0 ? `
-    <div class="story-section">
-      <div class="story-section-label">Sources</div>
-      ${sources.map(src => _srcCitation(src)).join('')}
-    </div>` : ''}
-  `;
-
+  const people = _propertyPeople(property);
+  const dates = [property.date_from, property.date_to].filter(Boolean).join('–');
+  const html = `<div class="story-section"><div class="story-name">${h(property.name || property.prop_id)}</div>
+    <div class="story-role">${h(property.type || 'Property')}${relationship ? ' · ' + h(relationship) : ''}</div>
+    <p class="property-location-note">${h(_propertyLocationLabel(property))}</p>
+    ${_propertyHasLocation(property) ? '<button type="button" class="story-action-btn" id="property-show-map">Show on map</button>' : '<p class="property-location-note">This tract has not been located on the map. Its source images remain available below.</p>'}</div>
+    <div id="property-source-figures"></div>
+    <div class="story-section"><div class="story-section-label">Details</div>
+    ${_dataRow('Region', h(_propertyRegion(property)))}
+    ${property.county ? _dataRow('County', h(property.county)) : ''}
+    ${Number(property.acreage) > 0 ? _dataRow('Acreage', h(property.acreage)) : ''}
+    ${property.plat_ref ? _dataRow('Plat ref', h(property.plat_ref)) : ''}
+    ${dates ? _dataRow('Record dates', h(dates)) : ''}</div>
+    ${property.notes ? `<div class="story-section"><div class="story-section-label">Research notes</div><p class="story-prose">${h(property.notes)}</p></div>` : ''}
+    ${people.length ? `<div class="story-section"><div class="story-section-label">Associated people</div>${people.map(({link,person}) => `<p><button type="button" class="property-person-button" data-property-person="${h(person.ind_id)}">${h(person.full_name || person.ind_id)}</button></p><p class="property-connection-role">${h(link.relationship)}${link.role ? '<br>' + h(link.role) : ''}${link.date_from || link.date_to ? '<br>' + h([link.date_from,link.date_to].filter(Boolean).join('–')) : ''}</p>${PF.data.getSourcesForEntity(link).map(_srcCitation).join('')}`).join('')}</div>` : ''}
+    ${sources.length ? `<div class="story-section"><div class="story-section-label">Sources</div>${sources.map(_srcCitation).join('')}</div>` : ''}`;
+  _showEntity(property.name || 'Property', html);
+  _appendSourceFigures(document.getElementById('property-source-figures'), PF.sourceImages.forProperty(property), 'Maps and plats');
+  document.getElementById('property-show-map')?.addEventListener('click', () => {
+    PF.mob?.switchTab('map'); PF.map.openPropertyPopup(property, relationship);
+  });
+  document.querySelectorAll('[data-property-person]').forEach(button => button.addEventListener('click', () => {
+    const person = PF.data.getIndividualById(button.dataset.propertyPerson);
+    if (person) PF.panels.showIndividual(person);
+  }));
+};
+PF.panels.buildPropertyPopup = function (property, relationship) {
+  const content = document.createElement('div'); content.className = 'property-popup-content';
+  const title = document.createElement('h3'); title.textContent = property.name || property.prop_id;
+  const status = document.createElement('p'); status.className = 'property-location-note'; status.textContent = _propertyLocationLabel(property);
+  content.append(title, status);
   const figures = PF.sourceImages.forProperty(property);
-  const owners=(PF.data.raw.IND_PROPERTY||[]).filter(r=>r.prop_id===property.prop_id).map(r=>({link:r,person:PF.data.getIndividualById(r.ind_id)})).filter(r=>r.person);
-  const links=owners.map(({link,person})=>`<p><button data-property-person="${h(person.ind_id)}">${h(person.full_name)}</button><br>${h(link.relationship)}${link.date_from || link.date_to ? `<br><small>${h(link.date_from || '?')}–${h(link.date_to || '?')}</small>` : ''}</p>`).join('');
-  _showEntity(property.name || 'Property',html+`<div class="story-section">${figures.map((figure,index)=>`<button class="story-action-btn" data-source-image="${index}">${h(figure.title)}</button>`).join('')}</div><div class="story-section"><div class="story-section-label">Associated people</div>${links}</div>`);
-  document.querySelectorAll('[data-source-image]').forEach(button=>button.onclick=()=>PF.sourceImages.open(figures[Number(button.dataset.sourceImage)]));
-  document.querySelectorAll('[data-property-person]').forEach(button=>button.onclick=()=>PF.panels.showIndividual(PF.data.getIndividualById(button.dataset.propertyPerson)));
+  if (figures.length) {
+    content.append(PF.sourceImages.gallery(figures.slice(0, 1)));
+    const hint = document.createElement('p'); hint.className = 'property-location-note'; hint.textContent = `Select the image to enlarge. ${figures.length} source image${figures.length === 1 ? '' : 's'} in the property record.`; content.append(hint);
+  }
+  for (const {person} of _propertyPeople(property).slice(0, 3)) {
+    const personButton = document.createElement('button'); personButton.type = 'button'; personButton.className = 'property-person-button'; personButton.textContent = person.full_name || person.ind_id;
+    personButton.addEventListener('click', () => PF.panels.showIndividual(person)); content.append(personButton);
+  }
+  const record = document.createElement('button'); record.type = 'button'; record.className = 'story-action-btn'; record.textContent = 'Open property record';
+  record.addEventListener('click', () => PF.panels.showProperty(property, relationship)); content.append(record);
+  return content;
+};
+PF.panels.showSmithMaps = function () {
+  const figures = PF.sourceImages.allFigures();
+  _showEntity('Smith’s maps and plats', `<div class="story-section"><p class="story-prose">Browse ${figures.length} source images from Steven D. Smith’s study. Select any image to zoom and read its caption, attribution, and research qualifications. Property links appear where the evidence identifies a specific record.</p></div>`);
+  _appendSourceFigures(document.getElementById('story-entity'), figures, 'Source images');
 };
 
 /* ================================================================
@@ -1805,7 +1804,7 @@ PF.panels.showSource = function (src_id) {
   document.getElementById('source-tray-title').textContent = `Source · ${src.src_id}`;
 
   const digitized = src.digitized === 'Y';
-  const hasUrl    = src.url && src.url.trim().length > 0;
+  const hasUrl    = src.url && /^https?:\/\//i.test(src.url.trim()).length > 0;
 
   document.getElementById('source-tray-body').innerHTML = `
     <div class="src-doc-title">${h(src.title || 'Untitled')}</div>
@@ -1958,11 +1957,11 @@ function _dataRow(label, value) {
 }
 
 function _srcCitation(src) {
-  const viewLink = src.url && src.url.trim()
+  const viewLink = src.url && /^https?:\/\//i.test(src.url.trim())
     ? `<a href="${h(src.url.trim())}" target="_blank" rel="noopener noreferrer" class="src-view-link">View Source →</a>`
     : '';
   return `<div class="data-row">
-    <span class="src-ref" data-src-id="${h(src.src_id)}">[${h(src.src_id)}] ${h(src.title || '')}</span>${viewLink ? `<br>${viewLink}` : ''}
+    <button type="button" class="src-ref" data-src-id="${h(src.src_id)}">[${h(src.src_id)}] ${h(src.title || '')}</button>${viewLink ? `<br>${viewLink}` : ''}
   </div>`;
 }
 

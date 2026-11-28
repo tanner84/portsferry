@@ -57,7 +57,7 @@ function _initMobileNav() {
     await PF.basins.init();            // four operational basins — USGS WBD, off by default
 
     /* ── 2. Data ────────────────────────────────────────────── */
-    await PF.data.load();
+    await Promise.all([PF.data.load(), PF.sourceImages.init()]);
 
     if (PF.data.loadErrors.length > 0) {
       console.warn('[PF] Sheet load errors:', PF.data.loadErrors);
