@@ -1,8 +1,8 @@
 /**
- * network.js — IND_IND social network edge rendering
+ * network.js — IND_IND recorded relationship rendering
  * Ports Ferry Narrative GIS
  *
- * Draws polylines on the map for each social tie attached to the
+ * Draws polylines on the map for each recorded relationship attached to the
  * currently-selected individual, styled by relationship type.
  */
 
@@ -22,6 +22,10 @@ const EDGE_STYLES = {
   business:   { color: '#1f5f96', weight: 1.5, opacity: 0.55, dashArray: '6 3' },
   neighbor:   { color: '#555',    weight: 1,   opacity: 0.40, dashArray: '2 5' },
   witness:    { color: '#5a8060', weight: 1.2, opacity: 0.50, dashArray: '3 4' },
+  'Military service': { color: '#b03020', weight: 1.8, opacity: 0.65, dashArray: '5 3' },
+  'Operational contacts': { color: '#1f5f96', weight: 1.5, opacity: 0.65, dashArray: '6 3' },
+  'Opposing actors': { color: '#67488d', weight: 1.5, opacity: 0.65, dashArray: '2 5' },
+  'Social and community connections': { color: '#8a6b3a', weight: 1.5, opacity: 0.60, dashArray: null },
   _default:   { color: '#777',    weight: 1,   opacity: 0.35, dashArray: null },
 };
 
@@ -51,7 +55,8 @@ PF.network.renderForIndividual = function (ind_id) {
     if (nLat === null || nLng === null) return;
 
     const relKey = (relationship || '').toLowerCase().trim();
-    const style  = EDGE_STYLES[relKey] || EDGE_STYLES._default;
+    const category = PF.data.getRelationshipCategory(relationship);
+    const style  = EDGE_STYLES[relKey] || EDGE_STYLES[category] || EDGE_STYLES._default;
 
     const line = L.polyline(
       [[fLat, fLng], [nLat, nLng]],
@@ -66,6 +71,7 @@ PF.network.renderForIndividual = function (ind_id) {
 
     line.bindTooltip(
       `${_netEsc(focal.full_name || '?')} ↔ ${_netEsc(neighbor.full_name || '?')}` +
+      `<br>${_netEsc(category)}` +
       `<br><em>${_netEsc(relationship || 'connection')}</em>`,
       { sticky: true, className: 'pf-tooltip' }
     );

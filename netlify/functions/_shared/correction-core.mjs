@@ -37,7 +37,10 @@ export function correctionSchema() {
       unit_id: ['UNITS', 'unit_id'],
       evt_id: ['EVENTS', 'evt_id'],
       battle_id: ['BATTLES', 'battle_id'],
+      american_commander: ['INDIVIDUALS', 'ind_id'],
+      british_commander: ['INDIVIDUALS', 'ind_id'],
     },
+    optionalReferences: new Set(['american_commander', 'british_commander']),
     uniqueRelationships: {
       IND_CHURCH: ['ind_id', 'ch_id', 'date_from'],
       IND_UNIT: ['ind_id', 'unit_id', 'date_from'],
@@ -138,6 +141,7 @@ export function previewCorrections(operations, sheets) {
         const value = String(after[field] ?? '');
         const [targetSheetName, targetIdField] = schema.references[field];
         if (!value) {
+          if (schema.optionalReferences.has(field)) continue;
           errors.push(`${field} cannot be blank.`);
           continue;
         }

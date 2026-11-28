@@ -196,14 +196,21 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   /* Ingest tab */
-  $('load-stjames-btn').addEventListener('click', async () => {
+  async function loadResearchBatch(path) {
     try {
-      const response = await fetch('/data/imports/st-james-santee-1916.json', {cache:'no-store'});
+      const response = await fetch(path, {cache:'no-store'});
       if (!response.ok) throw new Error('Research batch could not be loaded.');
       $('ingest-textarea').value = JSON.stringify(await response.json(), null, 2);
       Object.keys(_sheetCache).forEach(key => delete _sheetCache[key]);
       await runValidation();
     } catch(error) { $('validate-status').textContent = error.message; }
+  }
+  $('load-stjames-btn').addEventListener('click', () => loadResearchBatch('/data/imports/st-james-santee-1916.json'));
+  $('load-battle-additions-btn').addEventListener('click', () => loadResearchBatch('/data/imports/battle-audit-20261128.json'));
+  $('load-battle-corrections-btn').addEventListener('click', () => {
+    const part = $('battle-correction-part').value;
+    if (!/^[1-6]$/.test(part)) return;
+    return loadResearchBatch(`/data/corrections/battle-audit-20261128-part-${part}.json`);
   });
   $('validate-btn').addEventListener('click', runValidation);
   $('clear-btn').addEventListener('click', clearIngest);

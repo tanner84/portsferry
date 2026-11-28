@@ -65,10 +65,22 @@
 ]'></textarea>
           <div class="card-actions">
             <button id="load-stjames-btn" class="btn-ghost">Load St. James Santee research</button>
+            <button id="load-battle-additions-btn" class="btn-ghost">Load battle audit additions</button>
+            <label for="battle-correction-part">Correction part</label>
+            <select id="battle-correction-part" aria-label="Battle audit correction part">
+              <option value="1">1 of 6</option>
+              <option value="2">2 of 6</option>
+              <option value="3">3 of 6</option>
+              <option value="4">4 of 6</option>
+              <option value="5">5 of 6</option>
+              <option value="6">6 of 6</option>
+            </select>
+            <button id="load-battle-corrections-btn" class="btn-ghost">Load selected corrections</button>
             <button id="validate-btn" class="btn-primary">Validate</button>
             <button id="clear-btn" class="btn-ghost">Clear</button>
             <span id="validate-status"></span>
           </div>
+          <p class="card-hint">Battle audit: add the new sources and records first, then preview and apply correction parts 1–6 in order. Each part has its own before-and-after preview and audit entry.</p>
         </div>
       </div>
 

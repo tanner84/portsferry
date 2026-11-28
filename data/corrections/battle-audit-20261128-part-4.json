@@ -1,0 +1,91 @@
+[
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_118",
+    "reason": "Synchronize person battle index with explicit named participant records in the same ingest batch; no all-to-all social relationships inferred.",
+    "changes": {
+      "battles_present": "bat_guilford_17810315"
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_121",
+    "reason": "Remove unsupported origin/composition details and network-failure conclusion; distinguish Watson from Doyle. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III. | Remove false Watson–Miscally guide episode, universal intelligence claims, and geographic-zone label. Preserve directly inspected operations. | Append public source identifiers for the inspected narrative evidence used in this correction; retain earlier citations and distinguish secondary summary from exact deployment evidence.",
+    "changes": {
+      "affiliation_notes": "British officer who led a column against Marion in March 1781. His correspondence with Saunders and Marion is cited for the campaign. Smith describes Watson's contested crossings and eventual movement toward Georgetown.",
+      "notes": "Watson commanded the British column pursued by Marion during the March 1781 campaign. Smith describes repeated contests over bridges and fords. At the Sampit crossing, Watson's light infantry engaged riflemen ahead while artillery checked Marion's approach from the rear, enabling the British column to cross. Smith places Watson at Trapier's Plantation on March 21 and tentatively at Georgetown the following day (p. 131). His correspondence provides evidence of British operations and his perspective on the campaign. The mapped Georgetown point is approximate and does not identify the campaign's starting location.",
+      "source_ids": "SRC_SMITH_2021|SRC_CLINTON_PAPERS|SRC_WATSON_LETTER_1781|SRC_JAMES_1821"
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_122",
+    "reason": "Replace unsupported exact March 15 date and distinguish this column from Watson. | Remove obsolete zone, only-successful-operation assertion, exact unverified date, and claims of social exclusion/network survival as proven mechanisms. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapter III, Doyle raid and subsequent pursuit. | Append public source identifiers for the inspected narrative evidence used in this correction; retain earlier citations and distinguish secondary summary from exact deployment evidence.",
+    "changes": {
+      "affiliation_notes": "British officer who led a separate operation against Marion's Snow's Island base in March 1781. Smith identifies Hugh Miscally as Doyle's local guide (p. 131, note 100).",
+      "notes": "Colonel Welbore Ellis Doyle led the British force that struck Marion's Snow's Island base while Marion was occupied with Watson. Smith names Hugh Miscally, a resident of the Snow's Island community, as Doyle's guide (p. 131, note 100). The episode documents local assistance to a British operation and the vulnerability of the base. Individual relationships, losses, supply destruction, and the exact chronology should be attributed to their specific accounts. The mapped location represents the general Snow's Island area.",
+      "source_ids": "SRC_SMITH_2021|SRC_JAMES_1821"
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_124",
+    "reason": "Remove unsupported Watson guiding claim and social-exclusion conclusion while retaining documented geographic association. | An analytical case label should not assert a predetermined causal conclusion. | Remove false Watson episode, unsupported exclusivity and church/petition absence, old zone wording, and proof-by-absence causation. Preserve genealogical leads as leads.",
+    "changes": {
+      "affiliation_notes": "Identified as a Loyalist and a landholder in the Muddy Creek–Snow's Island area. Smith describes him as a Snow's Island community resident and names him as Doyle's guide in March 1781 (p. 131, note 100).",
+      "exception_reason": "Included as a case for examining how local residence, documented family relationships, and wartime political action related. His guiding role is directly reported; its motives require separate evidence.",
+      "notes": "Smith identifies Hugh Miscally as a Snow's Island community resident who guided Colonel Welbore Ellis Doyle during the March 1781 operation against Marion's base (p. 131, note 100). Existing land and household notes associate the Miscally family with the Muddy Creek area and Mary Miscally with the 1790 Williamsburg census; those records should retain their individual citations and identity checks. A lack of known marriages in the available research does not establish a lack of all social relationships, and does not by itself explain his allegiance or guiding role. The mapped point is approximate."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_125",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Approximate location: Cumberland County, North Carolina. Existing notes cite Patent Book 18, p. 230, FILE746, for a 50-acre grant on Jumping Run including Roberts Great Meadow, dated 30 October 1765 and surveyed by William Lyon. Farquard Campbell FILE747 and Archibald McKay FILE751 are recorded with the same date and surveyor; physical adjacency requires comparison of their plats and boundaries. The Halifax Committee report, Colonial and State Records of North Carolina, vol. 10, pp. 602–603, is cited for recruiting Daniel Treadaway to the King’s standard and coercing James McEahon to disclose information associated with Capt. Folesom. The notes identify him as a Category 4 prisoner under suspicious circumstances, not a combatant in the Moore’s Creek column. His oath at Halifax on 13 August 1776 is cited to vol. 10, p. 743; that act does not establish his private motive or later allegiance. Existing notes also identify McNeill’s Millpond as a landmark in Archibald Smith deed 10/400 (1790) and an estate settlement about 1805. Surname and survey clustering alone do not prove ethnicity or a social relationship. The reported intelligence activity is a useful case for comparing political behavior with independently documented property and family ties."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_127",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "exception_reason": "Existing research notes cite a direct service connection to Banastre Tarleton (ind_036) and identify James as a son of Allan MacDonald in the Cross Creek Highland Scots community. This is a candidate link between family history and subsequent British Legion service. The archival citations should be checked directly; it is not described as the only such connection in the dissertation."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_129",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "exception_reason": "Existing notes identify him as Allan MacDonald’s son and report a January 1784 agency signature in Piece 122, followed by a report of death at sea in Piece 87 filed in February 1785. If both records concern this Alexander, they bound the reported death between those dates; identity and the documents should be checked directly."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_132",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage.",
+    "changes": {
+      "notes": "Approximate location: Cumberland County, North Carolina. Existing research notes cite the Halifax Committee report, Colonial and State Records of North Carolina, vol. 10, p. 595, for Alexander McKay as a Loyalist company commander leading 38 men in the Moore’s Creek column and classified as a Category 2 prisoner. August 1775 Provincial Congress records are cited for his Patriot Test and committee work with Farquard Campbell (ind_009) and Alexander McAlister (ind_006). Read those associations with their dates: earlier Patriot committee service and later Loyalist command are different episodes. Do not merge him with Archibald McKay (ind_019) or infer kinship from their surname. The earlier notes contradict themselves about whether Archibald signed the Patriot Test; that question remains unresolved here. Alexander’s earlier committee service gives grounds to investigate access to information, but it does not itself prove that he transmitted Patriot plans or intelligence to the Loyalists."
+    }
+  },
+  {
+    "entry_type": "INDIVIDUALS",
+    "operation": "update",
+    "record_id": "ind_134",
+    "reason": "Link inspected Fanning 1861 edition; named officers explicitly appear in Hillsborough/Lindley narrative. Edition-specific pp.34–39 (PDF65–70); retrospective report, not new proof of kinship. | Synchronize inspected event chronology and named regional geography; preserve source disagreement without retaining the incorrect preferred date.",
+    "changes": {
+      "source_ids": "SRC_FANNING_NARRATIVE_1790|SRC_CSR_VOL15_RAMSEY_LETTER_1781|SRC_CSR_VOL22_ALLEN_PENSION_1832|SRC_FANNING_NARRATIVE_1861",
+      "notes": "[Randolph County, North Carolina anchor; operational range across central North Carolina] David Fanning operated from Randolph County as his primary base but ranged from Cumberland County through the Piedmont to Guilford Courthouse corridor. SRC_FANNING_NARRATIVE_1790 already in database as source for ind_019 Archibald McKay — Fanning documents McKay joining his force. CSR Vol.15 p.577: John Ramsey July 26 1781 reports McNeil or Fanning with his men intends up the Country toward Chatham — Fanning and McNeill operating in the same theater, indistinguishable to Patriot observers. William Allen pension (AO invalied 30822) eyewitness at Hillsborough: saw Fanning personally wound Col. Lytle with a sword in the head during the September 12 1781 raid. September 13 1781: prisoner column at Lindley's Mill, Colonel Hector McNeill (ind_135) killed in the action. Prisoner route: Hillsborough — Lindley's Mill — Wilcox's Iron Works — Wilmington — ships — Charleston. COORDINATE: Randolph County NC anchor per operational record. Ranged widely — do not treat as a fixed location node. Preferred Hillsborough chronology is 12 September 1781; the previously recorded 4 September date is retained in the correction archive as a reading of the retrospective Allen account, not the event date. Fanning (1861), printed pp.34–36 (PDF65–67), dates Hillsborough to the 12th and the subsequent action to the next morning; its editor records a date variation on p.84.",
+      "exception_reason": "Command tier — principal Loyalist partisan commander in central North Carolina corridor 1781-1782. Narrative of his own operations (1790) is a primary source already in the database. Eyewitness pension evidence (Allen, ind not yet created) places him at Hillsborough September 12 1781 and the prisoner column at Lindley's Mill September 13 1781. Preferred Hillsborough chronology is 12 September 1781; the previously recorded 4 September date is retained in the correction archive as a reading of the retrospective Allen account, not the event date. Fanning (1861), printed pp.34–36 (PDF65–67), dates Hillsborough to the 12th and the subsequent action to the next morning; its editor records a date variation on p.84."
+    }
+  }
+]

@@ -133,7 +133,11 @@ The spreadsheet must have exactly these 14 sheet tabs (case-sensitive):
 
 **Affiliation values**: `Loyalist`, `Patriot`, `Unknown`
 
-**Evidence zones**: 1 = primary archival, 2 = primary published, 3 = secondary, 4 = inferred/oral
+**Source metadata**: `type` and `evidence_type` describe a source. The legacy
+numeric `zone` column has inconsistent historical uses and is retained for
+audit only; it must not be translated into a geographic region or an evidence
+ranking. Geographic regions use explicit names. The river-basin framework does
+not constrain campaign movements outside those regions.
 
 ---
 

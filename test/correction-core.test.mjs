@@ -97,6 +97,24 @@ test('referenced people and churches must exist', () => {
   assert.match(preview.items[0].errors.join(' '), /missing INDIVIDUALS record ind_999/);
 });
 
+test('battle commander corrections validate identities and permit an unresolved commander', () => {
+  const sheets = fixtures();
+  sheets.BATTLES = sheet(
+    ['battle_id', 'american_commander', 'british_commander'],
+    [{ battle_id: 'bat_006', american_commander: 'ind_065', british_commander: 'ind_066' }],
+  );
+  const correction = {
+    entry_type: 'BATTLES', operation: 'update', record_id: 'bat_006',
+    changes: { american_commander: 'ind_112', british_commander: '' },
+  };
+  assert.ok(requiredSheetNames([correction]).includes('INDIVIDUALS'));
+  assert.equal(previewCorrections([correction], sheets).valid, true);
+  correction.changes.american_commander = 'ind_missing';
+  const invalid = previewCorrections([correction], sheets);
+  assert.equal(invalid.valid, false);
+  assert.match(invalid.items[0].errors.join(' '), /missing INDIVIDUALS record ind_missing/);
+});
+
 test('stable IDs cannot be changed by a correction', () => {
   const bad = structuredClone(operations);
   bad[0].changes.link_id = 'ich_999';

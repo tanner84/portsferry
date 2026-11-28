@@ -1,0 +1,103 @@
+[
+  {
+    "entry_type": "SOURCES",
+    "operation": "update",
+    "record_id": "SRC_S18771",
+    "reason": "S18771 incorrectly described as Loftis Munnerlyn pension and a shared file. Inspected Smith printed pp. 90, 101; underlying archival records not independently reverified.",
+    "changes": {
+      "title": "Collins, Jonathan. Revolutionary War Pension Application S18771.",
+      "notes": "Identity corrected from Smith, printed pp.90 n71 and 101 nn15,19. The pension itself has not been inspected in this audit. Do not attach Loftis Munnerlyn or Thomas Grice to this file without original-record evidence."
+    }
+  },
+  {
+    "entry_type": "UNITS",
+    "operation": "update",
+    "record_id": "unit_ball_loyalists",
+    "reason": "Remove stale ID and church/kinship equivalence asserted before its evidence has been collected. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/ — chapters II–III.; https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapters II–III.",
+    "changes": {
+      "notes": "Loyalist militia commanded by Captain John Coming Ball at Black Mingo. James describes the force near Shepherd's Ferry and its retreat into the swamp after Marion's attack. He also reports that some opponents had served with Marion and later rejoined him, without identifying all of them. The officer's identity must be distinguished from earlier same-name parish records before adding family or church connections."
+    }
+  },
+  {
+    "entry_type": "UNITS",
+    "operation": "update",
+    "record_id": "unit_barfield_loyalists",
+    "reason": "Remove stale ID, dead-zone classification, and unsupported structural equivalence.",
+    "changes": {
+      "notes": "Loyalist militia associated with Major Jesse Barfield in the Pee Dee area. The Parker-derived Murphy's Defeat account reports a force of about ninety and an action near Jefferies Creek in November 1780. The commander's opponent and the reported casualties require further checking. The unit's specific membership and social ties remain research questions."
+    }
+  },
+  {
+    "entry_type": "UNITS",
+    "operation": "update",
+    "record_id": "unit_brandon_sc",
+    "reason": "Remove Zone 1 ambiguity without assigning SC backcountry to Pee Dee region.",
+    "changes": {
+      "notes": "The Cowpens reconstruction associates Brandon's command with the Fair Forest and Little River area of the South Carolina backcountry and identifies William Farr as a subordinate (Babits, 1998, pp. 75–76). The regiment label, strength, and deployment remain reconstruction details to verify against the cited pages. Individual church membership and kinship should be documented separately."
+    }
+  },
+  {
+    "entry_type": "UNITS",
+    "operation": "update",
+    "record_id": "unit_james_patriots",
+    "reason": "Repair stale ID and avoid deriving social-network mechanism from one officer house burning. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/ — chapters II–III.; https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapters II–III.",
+    "changes": {
+      "notes": "A militia detachment associated with Major John James during Marion's operations against Wemyss in September 1780. The Parker-derived battle account reports an attack on the British rear guard near Kingstree; the exact location and casualty totals remain provisional. James's memoir separately describes the burning of Major James's house during Wemyss's wider march."
+    }
+  },
+  {
+    "entry_type": "UNITS",
+    "operation": "update",
+    "record_id": "unit_marion_brigade",
+    "reason": "Remove Baptist-only and congregation=unit claims and repair stale subordinate references. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/ — chapters II–III.; https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapters II–III.",
+    "changes": {
+      "notes": "Francis Marion's militia brigade operated across the Pee Dee, Williamsburg, Georgetown, and Santee areas. Snow's Island served as a base during part of the campaign. Peter Horry, Hugh Horry, and Major John James were among the associated officers. Smith examines the importance of the surrounding community to Marion's operations. Brigade service is evidence of a military association; church, kinship, and property connections require separate documentation."
+    }
+  },
+  {
+    "entry_type": "UNITS",
+    "operation": "update",
+    "record_id": "unit_mccotry_riflemen",
+    "reason": "Remove unsupported church=riflemen identity, zone labels, and stale IDs. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/ — chapters II–III.; https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapters II–III.",
+    "changes": {
+      "notes": "A rifle company associated with Marion's brigade and identified as Captain William M'Cottry's in James's memoir. James describes its service at the lower bridge over Black River and during the pursuit toward Witherspoon's Ferry. Guide-derived records also associate the company with Mount Hope and McGill's Plantation. Membership in the company establishes a service association; links to people in church registers or property records require individual identification."
+    }
+  },
+  {
+    "entry_type": "UNITS",
+    "operation": "update",
+    "record_id": "unit_mcdowell_nc",
+    "reason": "Replace obsolete Zone 3/impermeability language with explicit geography and reconstruction attribution.",
+    "changes": {
+      "notes": "The Cowpens reconstruction attributes North Carolina skirmishers west of the road to McDowell. The existing Babits-derived notes associate the contingent with Surry, Wilkes, Burke, Lincoln, and Rutherford Counties (1998, pp. 72–75), in the North Carolina Piedmont and foothills. Recruiting areas describe the contingent's geographic associations; individual social ties require separate evidence."
+    }
+  },
+  {
+    "entry_type": "UNITS",
+    "operation": "update",
+    "record_id": "unit_wemyss_column",
+    "reason": "Distinguish reported destruction from claimed operational motive and universal network conclusion. Checked sources: https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/ — chapters II–III.; https://www.fulltextarchive.com/book/A-Sketch-of-the-Life-of-Brig-Gen-Francis/2/ — chapters II–III. | Append public source identifiers for the inspected narrative evidence used in this correction; retain earlier citations and distinguish secondary summary from exact deployment evidence.",
+    "changes": {
+      "notes": "British force under Major James Wemyss operating in Williamsburg in September 1780. James's memoir describes destruction of homes and provisions and the burning of Indiantown Presbyterian Church and Major John James's house. Specific acts belong to the wider campaign and should retain their individual dates, places, and source references where known.",
+      "source_ids": "SRC_PARKER_MARION|SRC_LIPSCOMB_NAMES_SC|SRC_JAMES_1821"
+    }
+  },
+  {
+    "entry_type": "UNIT_POSITIONS",
+    "operation": "update",
+    "record_id": "pos_cow_020",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage. | Remove numbered geographic label, preserve existing source attribution without adding person-level ties.",
+    "changes": {
+      "action": "Reconstructed skirmisher position west of road; associated in the existing Babits-derived notes with Surry, Wilkes, Burke, Lincoln, and Rutherford Counties, North Carolina."
+    }
+  },
+  {
+    "entry_type": "UNIT_POSITIONS",
+    "operation": "update",
+    "record_id": "pos_cow_021",
+    "reason": "Battle audit, 2026-11-28: replace obsolete numbered geography with named places and separate recorded service from unproven social or causal inference. Existing source references retained; this wording repair does not constitute independent verification of the underlying book or archival passage. | Remove Zone 1 and inconsistent tactical right: a south-facing line has east on its left. Coordinates are not independently revised.",
+    "changes": {
+      "action": "Reconstructed militia-line position east of road; associated in the existing Babits-derived notes with the Fair Forest and Little River area, South Carolina."
+    }
+  }
+]
