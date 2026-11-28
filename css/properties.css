@@ -1,0 +1,29 @@
+/* Reference dots stay legible at every map scale without suggesting parcel boundaries. */
+.pf-property-reference-marker { display: grid; place-items: center; background: transparent; border: 0; }
+.pf-property-reference-dot { display: block; width: 10px; height: 10px; border-radius: 50%; background: #c8a86b; border: 2px solid #fff; box-shadow: 0 0 0 1px #604a28, 0 1px 4px #0008; }
+.pf-property-reference-marker:focus-visible { outline: 3px solid #31688a; border-radius: 50%; }
+.property-inline-dot { display: inline-block; flex-shrink: 0; width: 9px; height: 9px; margin-right: .4rem; border-radius: 50%; background: #a47a35; }
+.property-location-note { color: #655a48; font-size: .78rem; line-height: 1.5; margin: .45rem 0; }
+.property-person-button { color: var(--accent); background: transparent; border: 0; text-align: left; padding: .45rem 0; font: inherit; text-decoration: underline; }
+.property-person-button:focus-visible, .src-ref:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.property-connection-role { font-size: .82rem; line-height: 1.5; color: var(--text-secondary); }
+.prop-holdings-list { list-style: none; padding: 0; }
+.prop-holdings-list > li { padding: .6rem 0; border-bottom: 1px solid var(--panel-border-soft); }
+.src-ref { border: 0; border-bottom: 1px dashed currentColor; padding: 0; background: transparent; text-align: left; font: inherit; line-height: inherit; }
+.pf-property-popup .leaflet-popup-content-wrapper, .pf-property-popup .leaflet-popup-tip { background: #f6f3ee; color: #252018; }
+.pf-property-popup .leaflet-popup-content { width: 278px !important; max-width: calc(100vw - 70px); max-height: 60vh; overflow-y: auto; margin: 18px; font-family: var(--font-sans); }
+.pf-property-popup h3 { font-family: var(--font-serif); font-size: 1.2rem; color: #252018; margin: 0 0 .4rem; }
+.pf-property-popup p { margin: .45rem 0; }
+.pf-property-popup .source-figure-gallery { display: block; margin: .6rem 0; }
+.pf-property-popup .source-figure-card { width: 100%; }
+.pf-property-popup .source-figure-thumbnail { height: 140px; }
+.pf-property-popup .source-figure-card-citation { display: none; }
+.pf-property-popup .source-figure-card-title { padding-bottom: .6rem; }
+.pf-property-popup .story-action-btn { display: block; width: 100%; min-height: 44px; background: #3d5a7a; color: #fff; border: 1px solid #3d5a7a; }
+.pf-property-popup .property-person-button { display: block; color: #3d5a7a; }
+.pf-property-popup a.leaflet-popup-close-button { color: #504940; }
+#browse-smith-maps { width: 100%; margin-top: .6rem; min-height: 36px; }
+
+.sr-property-item { display: grid; grid-template-columns: 12px minmax(0, 1fr); align-items: start; gap: .25rem .5rem; }
+.sr-property-item > .property-inline-dot { margin-top: .35rem; }
+.sr-property-item > .sr-item-meta { grid-column: 2; white-space: normal; text-align: left; line-height: 1.45; overflow-wrap: anywhere; }

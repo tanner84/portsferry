@@ -471,92 +471,122 @@ PF.map.clearAssembly = function () {
 };
 
 /* ================================================================
-   Property markers — layers.routes
-   Square div icons in amber/tan, rendered per selected individual.
+   Property reference dots — selected-person and Properties layers.
+   These points are references, not parcel boundaries or centroids.
    ================================================================ */
 
-const PROPERTY_COLOR = '#c8a86b';
+PF.map._propertyMarkersByLayer = new Map();
 
-/**
- * Render property markers for the currently-selected individual.
- * Each marker is a small rotated square (distinct from circle pins
- * and church diamonds). All go into layers.routes.
- *
- * @param {Array} propLinks — result of PF.data.getIndividualProperties()
- */
-PF.map.renderProperties = function (propLinks, layer = PF.map.layers.routes) {
-  layer.clearLayers();
-  PF.map._propertyMarkers = new Map();   // prop_id → marker
+/* Accept complete numeric coordinates only. Empty values must never
+   become zero and partial strings such as "33.8 north" are not points. */
+PF.map._propertyCoordinates = function (property) {
+  if (!property) return null;
+  const number = value => {
+    if (typeof value !== 'number' && typeof value !== 'string') return null;
+    if (typeof value === 'string' && !value.trim()) return null;
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : null;
+  };
+  const lat = number(property.lat), lng = number(property.lng);
+  if (lat === null || lng === null || lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+  return [lat, lng];
+};
 
-  propLinks.forEach(({ property, relationship, date_from, date_to }) => {
-    const lat = _parseCoord(property.lat);
-    const lng = _parseCoord(property.lng);
-    if (lat === null || lng === null) return;
+PF.map._visiblePropertyMarker = function (propId) {
+  for (const [layer, markers] of PF.map._propertyMarkersByLayer) {
+    const marker = markers.get(propId);
+    if (!marker) continue;
+    /* Other views may clear a group directly. Discard stale index entries. */
+    if (!layer.hasLayer(marker)) { markers.delete(propId); continue; }
+    if (PF.map.instance?.hasLayer(layer) && PF.map.instance.hasLayer(marker)) return marker;
+  }
+  return null;
+};
 
-    const size = 10;
-    const icon = L.divIcon({
-      className: '',
-      html: `<div style="
-        width:${size}px; height:${size}px;
-        background:${PROPERTY_COLOR};
-        border: 2px solid rgba(255,255,255,0.55);
-        transform: rotate(45deg);
-        box-shadow: 0 1px 5px rgba(0,0,0,0.55);
-        transition: filter 0.15s;
-      "></div>`,
-      iconSize:    [size, size],
-      iconAnchor:  [size / 2, size / 2],
-      popupAnchor: [0, -size / 2 - 2],
-    });
-
-    const acreageLine = property.acreage
-      ? `<br>${_mapEsc(property.acreage)} acres` : '';
-    const relLine = relationship
-      ? `<br><em>${_mapEsc(relationship)}</em>` : '';
-
-    const marker = L.marker([lat, lng], {
-      icon,
-      title: property.name || property.prop_id,
-      zIndexOffset: 200,
-    });
-
-    marker.bindTooltip(
-      `<strong>${_mapEsc(property.name || property.prop_id)}</strong>` +
-      (property.type ? `<br>${_mapEsc(property.type)}` : '') +
-      acreageLine +
-      relLine +
-      _basinTooltipLine(lat, lng),
-      { direction: 'top', offset: [0, -10], className: 'pf-tooltip' }
-    );
-
-    marker.on('click', () => PF.panels.showProperty(property, relationship));
-    layer.addLayer(marker);
-    PF.map._propertyMarkers.set(property.prop_id, marker);
+PF.map._bindPropertyPopup = function (marker, property, relationship) {
+  marker.bindPopup(() => PF.panels.buildPropertyPopup(property, relationship), {
+    className: 'pf-property-popup', maxWidth: 340, minWidth: 220,
   });
 };
 
-/**
- * Briefly pulse a property marker to help the user locate it after
- * clicking its row in the story panel.
- * @param {string} prop_id
- */
-PF.map.pulseProperty = function (prop_id) {
-  if (!PF.map._propertyMarkers) return;
-  const marker = PF.map._propertyMarkers.get(prop_id);
-  if (!marker) return;
-  const el = marker.getElement();
-  if (!el) return;
-  const inner = el.querySelector('div');
-  if (!inner) return;
-  inner.style.filter = 'brightness(2.2) drop-shadow(0 0 5px #c8a86b)';
-  setTimeout(() => { inner.style.filter = ''; }, 700);
+PF.map._createPropertyMarker = function (property, relationship, layer) {
+  const point = PF.map._propertyCoordinates(property);
+  if (!point) return null;
+  const icon = L.divIcon({
+    className: 'pf-property-reference-marker',
+    html: '<span class="pf-property-reference-dot" aria-hidden="true"></span>',
+    iconSize: [44, 44], iconAnchor: [22, 22], popupAnchor: [0, -8],
+  });
+  const marker = L.marker(point, {
+    icon, keyboard: true, title: property.name || property.prop_id,
+    zIndexOffset: 200,
+  });
+  marker.on('add', () => {
+    const element = marker.getElement();
+    if (element) {
+      element.setAttribute('aria-label', `${property.name || property.prop_id} — open property preview`);
+      element.setAttribute('role', 'button');
+    }
+  });
+  const acreageLine = property.acreage ? `<br>${_mapEsc(property.acreage)} acres` : '';
+  const relLine = relationship ? `<br><em>${_mapEsc(relationship)}</em>` : '';
+  marker.bindTooltip(
+    `<strong>${_mapEsc(property.name || property.prop_id)}</strong>` +
+    (property.type ? `<br>${_mapEsc(property.type)}` : '') + acreageLine + relLine +
+    _basinTooltipLine(point[0], point[1]),
+    { direction: 'top', offset: [0, -10], className: 'pf-tooltip' }
+  );
+  PF.map._bindPropertyPopup(marker, property, relationship);
+  layer.addLayer(marker);
+  let index = PF.map._propertyMarkersByLayer.get(layer);
+  if (!index) PF.map._propertyMarkersByLayer.set(layer, index = new Map());
+  index.set(property.prop_id, marker);
+  return marker;
 };
 
-/**
- * Remove all property markers from the map.
- */
+/** Render only the requested layer; keep the other property index intact. */
+PF.map.renderProperties = function (propLinks, layer = PF.map.layers.routes) {
+  layer.clearLayers();
+  PF.map._propertyMarkersByLayer.set(layer, new Map());
+  (propLinks || []).forEach(({ property, relationship }) => {
+    if (property) PF.map._createPropertyMarker(property, relationship, layer);
+  });
+};
+
+/** Open a geographic reference at the current zoom. Unlocated records
+    remain available in the property list and source-image viewer. */
+PF.map.openPropertyPopup = function (property, relationship) {
+  const point = PF.map._propertyCoordinates(property);
+  if (!point || !PF.map.instance) return false;
+  let marker = PF.map._visiblePropertyMarker(property.prop_id);
+  if (!marker) {
+    const layer = PF.map.layers.routes;
+    if (!layer) return false;
+    const indexed = PF.map._propertyMarkersByLayer.get(layer)?.get(property.prop_id);
+    if (indexed && layer.hasLayer(indexed)) marker = indexed;
+    if (!PF.map.instance.hasLayer(layer)) layer.addTo(PF.map.instance);
+    if (!marker) marker = PF.map._createPropertyMarker(property, relationship, layer);
+  }
+  PF.map._bindPropertyPopup(marker, property, relationship);
+  PF.map.instance.panTo(point, { animate: false });
+  marker.openPopup();
+  return true;
+};
+
+/** Briefly pulse a visible property reference dot. */
+PF.map.pulseProperty = function (propId) {
+  const marker = PF.map._visiblePropertyMarker(propId);
+  const dot = marker?.getElement()?.querySelector('.pf-property-reference-dot');
+  if (!dot) return;
+  dot.style.filter = 'brightness(2.2) drop-shadow(0 0 5px #c8a86b)';
+  setTimeout(() => { dot.style.filter = ''; }, 700);
+};
+
+/** Clear selected-person references without losing the Properties layer. */
 PF.map.clearProperties = function () {
-  PF.map.layers.routes.clearLayers();
+  const layer = PF.map.layers.routes;
+  layer.clearLayers();
+  PF.map._propertyMarkersByLayer.delete(layer);
 };
 
 /* ================================================================

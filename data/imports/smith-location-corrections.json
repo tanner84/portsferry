@@ -1,0 +1,62 @@
+[
+  {
+    "entry_type": "PROPERTIES",
+    "operation": "update",
+    "record_id": "PROP_SNOWS_ISLAND",
+    "reason": "Replace unsupported geographic placement with an explicitly qualified official named-island reference.",
+    "changes": {
+      "name": "Snow Island — general island reference",
+      "lat": "33.8274",
+      "lng": "-79.3439",
+      "county": "Florence",
+      "coordinate_confidence": "USGS named-island reference; not a camp location or parcel centroid",
+      "source_ids": "SRC_PARKER_MARION|SRC_USGS_GNIS_1226731",
+      "notes": "Primary partisan base for Marions Brigade 1780-1781. Island center coordinate. Parker GPS location. Georgetown District. [Coordinate review 2026-11-27; official reference rechecked 2026-11-28] Replaced former pin 33.62491,-79.94722, about 60 km from the USGS named-island point. The former claims 'Island center coordinate' and 'Parker GPS location' are superseded and not independently validated. Current display point is rounded from official USGS GNIS feature 1226731, EPSG:4326. It identifies Snow Island generally in modern Florence County; it is not the precise site of Marion's camp, an archaeological site, a surveyed holding, or an island/parcel centroid. The island's Revolutionary use and the exact location of camp activity remain distinct evidence questions."
+    },
+    "expected": {
+      "prop_id": "PROP_SNOWS_ISLAND",
+      "name": "Snows Island — Marions Camp",
+      "type": "Refuge",
+      "acreage": "0",
+      "plat_ref": "Bass; Parker",
+      "county": "Marion",
+      "colony_state": "SC",
+      "lat": "33.62491",
+      "lng": "-79.94722",
+      "coordinate_confidence": "Approximate",
+      "date_from": "1780",
+      "date_to": "1781",
+      "notes": "Primary partisan base for Marions Brigade 1780-1781. Island center coordinate. Parker GPS location. Georgetown District.",
+      "source_ids": "SRC_PARKER_MARION"
+    }
+  },
+  {
+    "entry_type": "PROPERTIES",
+    "operation": "update",
+    "record_id": "PROP_PORTS_FERRY",
+    "reason": "Withdraw the unsupported ferry point without substituting the roadside marker or inventing a historical landing.",
+    "changes": {
+      "lat": "",
+      "lng": "",
+      "coordinate_confidence": "Historical crossing unlocated; former pin withdrawn as geographically inconsistent",
+      "source_ids": "SRC_PARKER_MARION|SRC_FLORENCE_PLAN_2032_MARKERS",
+      "notes": "Ferry crossing on the Pee Dee River operated by Thomas Port. Primary crossing point for Marions Brigade operations in Georgetown District. Adjacent to Snows Island camp. Zone 1 core network infrastructure. Coordinate from land plat and family records. [Coordinate review 2026-11-27] Former pin 33.61285,-79.9823 withdrawn: it is about 57 km from the commemorative marker, while the official Florence County marker inventory places the ferry three miles northeast of that marker on the Pee Dee. The prior coordinate provenance 'Land plat and family records' has not been substantiated. Do not substitute the roadside marker at approximately 33.859717,-79.446950 as the crossing. Smith Figures 8.4 and 8.5 show general archaeological and landing context, including distinct east-bank sites; they have not yet supplied a reviewed geographic crossing point. Attach the source figures and retain the record as location pending until the historical landing or a clearly defined general reference is georeferenced."
+    },
+    "expected": {
+      "prop_id": "PROP_PORTS_FERRY",
+      "name": "Ports Ferry Crossing",
+      "type": "Ferry",
+      "acreage": "0",
+      "plat_ref": "Land plat and family records",
+      "county": "Marion",
+      "colony_state": "SC",
+      "lat": "33.61285",
+      "lng": "-79.9823",
+      "coordinate_confidence": "Approximate",
+      "date_from": "1780",
+      "date_to": "",
+      "notes": "Ferry crossing on the Pee Dee River operated by Thomas Port. Primary crossing point for Marions Brigade operations in Georgetown District. Adjacent to Snows Island camp. Zone 1 core network infrastructure. Coordinate from land plat and family records.",
+      "source_ids": "SRC_PARKER_MARION"
+    }
+  }
+]
