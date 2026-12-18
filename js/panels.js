@@ -1901,7 +1901,7 @@ PF.panels.resetStory = function () {
     PF.battle.exit(true);
   }
 
-  document.getElementById('story-title').textContent = 'Cross Creek, 1758–1783';
+  document.getElementById('story-title').textContent = 'Explore Port’s Ferry';
   document.getElementById('story-close').classList.add('hidden');
   document.getElementById('story-default').classList.remove('hidden');
   document.getElementById('story-entity').classList.add('hidden');
