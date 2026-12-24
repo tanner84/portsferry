@@ -930,9 +930,9 @@ PF.panels.updateIndividualMapStatus = function () {
 function _clearIndividualSelection() {
   const selectedId = PF.panels._selectedIndividualId;
   PF.panels._selectedIndividualId = null;
-  PF.network.clear();
-  PF.map.clearProperties();
-  PF.map.clearAssembly();
+  PF.network?.clear?.();
+  PF.map?.clearProperties?.();
+  PF.map?.clearAssembly?.();
   if (selectedId && ['individual','unit'].includes(PF.panels._currentView)) {
     PF.map.renderIndividuals(PF.data.getIndividualsByDate(PF.timeline.currentDate));
   }
