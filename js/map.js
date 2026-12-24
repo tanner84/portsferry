@@ -334,9 +334,13 @@ PF.map.renderIndividuals = function (individuals) {
   PF.map._individualMarkers = new Map();   // ind_id → marker
 
   const renderTiers = new Set(['Command', 'Company', 'Exception']);
+  const view = PF.panels?._currentView;
+  const selectedId = view === 'individual' ? PF.panels._selectedIndividualId : null;
+  const selectedNetwork = new Set(selectedId ? [selectedId, ...PF.data.getNetworkNeighbors(selectedId).map(n => n.individual.ind_id)] : []);
 
   individuals.forEach(ind => {
-    if (!renderTiers.has(ind.tier)) return;
+    if (['individual', 'unit'].includes(view) && !PF.panels.matchesAffiliation(ind.affiliation)) return;
+    if (!renderTiers.has(ind.tier) && !(ind.tier === 'Network' && selectedNetwork.has(ind.ind_id))) return;
 
     const lat = PF.data._parseCoord(ind.lat);
     const lng = PF.data._parseCoord(ind.lng);
@@ -345,6 +349,7 @@ PF.map.renderIndividuals = function (individuals) {
     const marker = L.marker([lat, lng], {
       icon:  PF.map.makeIndividualIcon(ind),
       title: ind.full_name || '',
+      zIndexOffset: ind.ind_id === selectedId ? 300 : 0,
     });
 
     marker.bindTooltip(
@@ -364,6 +369,9 @@ PF.map.renderIndividuals = function (individuals) {
     PF.map.layers.individuals.addLayer(marker);
     PF.map._individualMarkers.set(ind.ind_id, marker);
   });
+  PF.network.clear();
+  if (selectedId) PF.network.renderForIndividual(selectedId);
+  PF.panels?.updateIndividualMapStatus?.();
 };
 
 /**
@@ -513,7 +521,7 @@ PF.map._createPropertyMarker = function (property, relationship, layer) {
   const point = PF.map._propertyCoordinates(property);
   if (!point) return null;
   const icon = L.divIcon({
-    className: 'pf-property-reference-marker',
+    className: 'pf-property-reference-marker' + (layer === PF.map.layers.routes && PF.panels?._selectedIndividualId ? ' pf-property-preview-marker' : ''),
     html: '<span class="pf-property-reference-dot" aria-hidden="true"></span>',
     iconSize: [44, 44], iconAnchor: [22, 22], popupAnchor: [0, -8],
   });

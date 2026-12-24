@@ -42,24 +42,26 @@ PF.network.renderForIndividual = function (ind_id) {
   const focal = PF.data.getIndividualById(ind_id);
   if (!focal) return;
 
-  const fLat = PF.data._parseCoord(focal.lat);
-  const fLng = PF.data._parseCoord(focal.lng);
-  if (fLat === null || fLng === null) return;
+  const visiblePoint = id => {
+    const marker = PF.map._individualMarkers?.get(id);
+    return marker && PF.map.layers.individuals.hasLayer(marker) && PF.map.instance.hasLayer(marker) ? marker.getLatLng() : null;
+  };
+  const fPoint = visiblePoint(ind_id);
+  if (!fPoint) return;
 
   const neighbors = PF.data.getNetworkNeighbors(ind_id);
   if (neighbors.length === 0) return;
 
   neighbors.forEach(({ individual: neighbor, relationship }) => {
-    const nLat = PF.data._parseCoord(neighbor.lat);
-    const nLng = PF.data._parseCoord(neighbor.lng);
-    if (nLat === null || nLng === null) return;
+    const nPoint = visiblePoint(neighbor.ind_id);
+    if (!nPoint || (nPoint.lat === fPoint.lat && nPoint.lng === fPoint.lng)) return;
 
     const relKey = (relationship || '').toLowerCase().trim();
     const category = PF.data.getRelationshipCategory(relationship);
     const style  = EDGE_STYLES[relKey] || EDGE_STYLES[category] || EDGE_STYLES._default;
 
     const line = L.polyline(
-      [[fLat, fLng], [nLat, nLng]],
+      [[fPoint.lat, fPoint.lng], [nPoint.lat, nPoint.lng]],
       {
         color:     style.color,
         weight:    style.weight,

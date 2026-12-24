@@ -1,6 +1,7 @@
 /* Reference dots stay legible at every map scale without suggesting parcel boundaries. */
 .pf-property-reference-marker { display: grid; place-items: center; background: transparent; border: 0; }
 .pf-property-reference-dot { display: block; width: 10px; height: 10px; border-radius: 50%; background: #c8a86b; border: 2px solid #fff; box-shadow: 0 0 0 1px #604a28, 0 1px 4px #0008; }
+.pf-property-preview-marker .pf-property-reference-dot { width: 20px; height: 20px; background: transparent; border: 2px solid #c8a86b; box-shadow: 0 0 0 1px #604a28; }
 .pf-property-reference-marker:focus-visible { outline: 3px solid #31688a; border-radius: 50%; }
 .property-inline-dot { display: inline-block; flex-shrink: 0; width: 9px; height: 9px; margin-right: .4rem; border-radius: 50%; background: #a47a35; }
 .property-location-note { color: #655a48; font-size: .78rem; line-height: 1.5; margin: .45rem 0; }

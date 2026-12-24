@@ -87,6 +87,8 @@ PF.battle.enter = function (battle) {
   /* Centre map on battle */
   const coordinates = PF.data.getBattleCoordinates(battle);
   if (coordinates) {
+    PF.battle._priorBase = PF.map._activeBase;
+    PF.map.setBaseLayer('osm'); // Mouzon is a regional, not battlefield-scale, fit.
     PF.map.instance.setView([coordinates.lat, coordinates.lng], 14, { animate: true, duration: 0.7 });
   }
 
@@ -128,6 +130,9 @@ PF.battle.exit = function (silent) {
 
   document.getElementById('battle-bar').classList.add('hidden');
   document.getElementById('timeline-bar').classList.remove('hidden');
+
+  if (PF.battle._priorBase) PF.map.setBaseLayer(PF.battle._priorBase);
+  PF.battle._priorBase = null;
 
   /* Restore community layers */
   PF.map.renderIndividuals(PF.data.getIndividualsByDate(PF.timeline.currentDate));
