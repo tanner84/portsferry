@@ -181,3 +181,12 @@ test('page loads the local Mouzon layer before map initialization', async () => 
   assert.match(mapSource, /mouzonLayer\.addTo\(PF\.map\.instance\)/);
   assert.doesNotMatch(`${html}\n${mapSource}`, /MapWarper|Rumsey/);
 });
+
+test('historical map disclaimer uses the approved copy and is scoped to the Mouzon base', async () => {
+  const page = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const css = await readFile(new URL('../css/style.css', import.meta.url), 'utf8');
+  assert.match(page, /<aside id="historical-map-note" role="note"><strong>Historical maps are not survey-accurate\.<\/strong> Locations are reconstructed from available sources and may differ from modern geography\. Approximate locations and cartographic adjustments are identified in individual records\.<\/aside>/);
+  assert.match(css, /#historical-map-note\s*\{\s*display: none;/);
+  assert.match(css, /#map\.pf-base-mouzon \+ #historical-map-note \{ display: block; \}/);
+  assert.match(css, /max-width: min\(420px, calc\(100% - 4rem\)\)/);
+});
