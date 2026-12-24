@@ -1543,12 +1543,15 @@ function _appendSourceFigures(container, figures, label) {
 }
 PF.panels.showProperty = function (property, relationship) {
   _clearIndividualSelection();
+  const ferry = property.prop_id === 'PROP_PORTS_FERRY';
+  if (ferry) PF.map.focusFerryLocality(property);
   const sources = PF.data.getSourcesForEntity(property);
   const people = _propertyPeople(property);
   const dates = [property.date_from, property.date_to].filter(Boolean).join('–');
   const html = `<div class="story-section"><div class="story-name">${h(property.name || property.prop_id)}</div>
     <div class="story-role">${h(property.type || 'Property')}${relationship ? ' · ' + h(relationship) : ''}</div>
     <p class="property-location-note">${h(_propertyLocationLabel(property))}</p>
+    ${ferry ? '<p class="property-location-note">The dashed modern-map ring shows a 2 km context radius, not an exact ferry landing or parcel. Mouzon’s 1775 map is regionally aligned; its river drawing may be displaced from modern coordinates. Choose Modern map to compare the locality.</p>' : ''}
     ${_propertyHasLocation(property) ? '<button type="button" class="story-action-btn" id="property-show-map">Show on map</button>' : '<p class="property-location-note">This tract has not been located on the map. Its source images remain available below.</p>'}</div>
     <div id="property-source-figures"></div>
     <div class="story-section"><div class="story-section-label">Details</div>
@@ -1575,12 +1578,20 @@ PF.panels.buildPropertyPopup = function (property, relationship) {
   const title = document.createElement('h3'); title.textContent = property.name || property.prop_id;
   const status = document.createElement('p'); status.className = 'property-location-note'; status.textContent = _propertyLocationLabel(property);
   content.append(title, status);
+  if (property.prop_id === 'PROP_PORTS_FERRY') {
+    const context = document.createElement('p'); context.className = 'property-location-note';
+    context.textContent = 'The dashed modern-map ring shows a 2 km context radius, not an exact ferry landing or parcel. Mouzon’s 1775 map is regionally aligned; its river drawing may be displaced from modern coordinates. Choose Modern map to compare the locality.';
+    content.append(context);
+  }
   const figures = PF.sourceImages.forProperty(property);
   if (figures.length) {
     content.append(PF.sourceImages.gallery(figures.slice(0, 1)));
     const hint = document.createElement('p'); hint.className = 'property-location-note'; hint.textContent = `Select the image to enlarge. ${figures.length} source image${figures.length === 1 ? '' : 's'} in the property record.`; content.append(hint);
   }
-  for (const {person} of _propertyPeople(property).slice(0, 3)) {
+  // Only preview links are deduplicated by exact ID; the full property
+  // record above still lists every sourced relationship and role.
+  const previewPeople = [...new Map(_propertyPeople(property).map(row => [row.person.ind_id, row])).values()];
+  for (const {person} of previewPeople.slice(0, 3)) {
     const personButton = document.createElement('button'); personButton.type = 'button'; personButton.className = 'property-person-button'; personButton.textContent = person.full_name || person.ind_id;
     personButton.addEventListener('click', () => PF.panels.showIndividual(person)); content.append(personButton);
   }
