@@ -894,7 +894,8 @@ PF.panels.updateIndividualMapStatus = function () {
   const status = document.getElementById('individual-map-status');
   const id = PF.panels._selectedIndividualId;
   if (!status || !id) return;
-  const dated = PF.data.getIndividualsByDate(PF.timeline.currentDate).find(person => person.ind_id === id);
+  const datedPeople = new Map(PF.data.getIndividualsByDate(PF.timeline.currentDate).map(person => [person.ind_id, person]));
+  const dated = datedPeople.get(id);
   const year = PF.timeline.currentDate.getFullYear();
   const record = PF.data.getIndividualById(id);
   const marker = PF.map._individualMarkers?.get(id);
@@ -905,6 +906,25 @@ PF.panels.updateIndividualMapStatus = function () {
       : !marker || !PF.map.layers.individuals.hasLayer(marker)
         ? 'No mappable location for this person in ' + year + '.'
         : 'Person shown for ' + year + '. Gold rings are linked property references, not proof of presence.';
+  const visible = personId => {
+    const m = PF.map._individualMarkers?.get(personId);
+    return !!(m && PF.map.layers.individuals.hasLayer(m) && PF.map.instance.hasLayer(m));
+  };
+  const reason = personId => {
+    const person = datedPeople.get(personId);
+    if (!person) return 'outside recorded timeline span';
+    if (!PF.panels.matchesAffiliation(person.affiliation)) return 'excluded by affiliation filter';
+    if (PF.data._parseCoord(person.lat) === null || PF.data._parseCoord(person.lng) === null) return 'no mappable location';
+    return 'person marker not currently displayed';
+  };
+  document.querySelectorAll('[data-relationship-map-status]').forEach(el => {
+    const neighborId = el.dataset.relationshipMapStatus;
+    el.textContent = !visible(id) ? 'No map line: selected person — ' + reason(id) + '.'
+      : !visible(neighborId) ? 'No map line: related person — ' + reason(neighborId) + '.'
+      : PF.map._individualMarkers.get(id).getLatLng().lat === PF.map._individualMarkers.get(neighborId).getLatLng().lat && PF.map._individualMarkers.get(id).getLatLng().lng === PF.map._individualMarkers.get(neighborId).getLatLng().lng
+        ? 'No map line: both people share the same mapped reference point.'
+        : 'Mapped relationship (not a travel route).';
+  });
 };
 
 function _clearIndividualSelection() {
@@ -912,6 +932,7 @@ function _clearIndividualSelection() {
   PF.panels._selectedIndividualId = null;
   PF.network.clear();
   PF.map.clearProperties();
+  PF.map.clearAssembly();
   if (selectedId && ['individual','unit'].includes(PF.panels._currentView)) {
     PF.map.renderIndividuals(PF.data.getIndividualsByDate(PF.timeline.currentDate));
   }
@@ -922,6 +943,7 @@ function _clearIndividualSelection() {
 }
 
 PF.panels.showIndividual = function (ind) {
+  PF.map.clearAssembly();
   if (PF.map._churchHighlight) {
     PF.map.instance.removeLayer(PF.map._churchHighlight);
     PF.map._churchHighlight = null;
@@ -1065,6 +1087,7 @@ function _buildRecordedConnections(neighbors) {
       <li class="recorded-connection">
         <button type="button" class="property-person-button" data-ind-id="${h(individual.ind_id)}">${h(individual.full_name || 'Unknown')}</button>
         <span class="conn-rel">${h(relationship || 'Relationship not specified')}</span>
+        ${PF.panels._selectedIndividualId ? `<p class="property-location-note" data-relationship-map-status="${h(individual.ind_id)}"></p>` : ''}
         ${edge.notes ? `<details><summary>Relationship notes</summary><p class="story-prose">${h(edge.notes)}</p></details>` : ''}
         ${PF.data.getSourcesForEntity(edge).map(_srcCitation).join('')}
       </li>`;
