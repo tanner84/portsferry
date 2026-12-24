@@ -18,3 +18,49 @@ test('battle phase switches to modern base and restores previous choice', () => 
   const results = new Function(before+section+after)();
   for (const [label, pass] of results) assert.ok(pass, label);
 });
+
+test('battle browse red Xs survive actual timeline year/day scrubbing without moving the map', () => {
+  const fixture = `
+const noop=()=>{};
+const document={getElementById:()=>({classList:{add:noop,remove:noop},addEventListener:noop,textContent:''}),querySelectorAll:()=>[]};
+const group=()=>({items:new Set(),clearLayers(){this.items.clear()},addLayer(m){this.items.add(m);return this},addTo(){return this}});
+const layer=()=>({addTo(){return this},on:noop});
+const instance={createPane:()=>({style:{}}),fitBounds(){throw Error('timeline may not refit')}};
+const L={tileLayer:layer,map:()=>instance,layerGroup:group,control:{zoom:layer,layers:layer},divIcon:o=>o,
+  marker:(point,opts)=>({point,opts,addTo(g){g.addLayer(this);return this},bindTooltip(){return this},on(){return this}})};
+const window={PF:{}};const PF=window.PF;
+`;
+  const assertions = `
+PF.mouzon={createLayer:layer};
+PF.data={loaded:true,raw:{BATTLES:[
+  {battle_id:'a',name:'1775 battle',date:'1775-11-19',lat:'34.1',lng:'-82.0'},
+  {battle_id:'b',name:'1776 battle',date:'1776-02-27',lat:'34.8',lng:'-78.1'},
+  {battle_id:'u',name:'Unknown location',date:'1776',lat:'',lng:''}
+]}, getIndividualsByDate:()=>[],getMappableChurches:()=>[],
+ getBattleCoordinates:b=>b.lat && b.lng ? {lat:Number(b.lat),lng:Number(b.lng)} : null};
+PF.movement={iso:d=>d.toISOString().slice(0,10)};
+PF.battle={_active:false};PF.panels._currentView='battle';PF.panels.onDateChange=noop;
+PF.map.init();
+PF.map.renderChurches=noop;
+PF.map.renderIndividuals=()=>PF.map.layers.individuals.clearLayers();
+const titles=()=>[...PF.map.layers.individuals.items].map(m=>m.opts.title);
+PF.panels._renderBattleMarkers();
+const initial=titles();
+PF.timeline.setYear(1776);
+const afterYear=titles();
+PF.timeline.resolution='day';PF.timeline.setDate(new Date(1776,4,1));
+const afterDay=titles();
+const date=PF.timeline.currentDate.toISOString().slice(0,10);
+PF.battle._active=true;PF.timeline.setYear(1777);
+const duringBattle=titles();
+PF.battle._active=false;PF.panels._currentView='church';PF.timeline.setYear(1778);
+return {initial,afterYear,afterDay,date,duringBattle,church:titles()};
+`;
+  const r=new Function(fixture+['js/map.js','js/panels.js','js/timeline.js'].map(read).join('\n')+assertions)();
+  assert.deepEqual(r.initial,['1775 battle','1776 battle']);
+  assert.deepEqual(r.afterYear,r.initial);
+  assert.deepEqual(r.afterDay,r.initial);
+  assert.equal(r.date,'1776-05-01');
+  assert.deepEqual(r.duringBattle,[]);
+  assert.deepEqual(r.church,[]);
+});

@@ -163,6 +163,12 @@ PF.map.init = function () {
     if (view !== 'individual') {
       PF.map.layers.individuals.clearLayers();
     }
+    // Battle browse markers share the individuals group. A timeline tick
+    // clears that group twice; restore the existing battle-site view without
+    // fitting the map again or disturbing a selected animated battle.
+    if (!inBattle && view === 'battle') {
+      PF.panels._renderBattleMarkers();
+    }
     if (!inBattle && view !== 'individual' && view !== 'property') {
       PF.map.renderChurches(PF.data.getMappableChurches(), date);
     }
