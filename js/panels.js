@@ -101,6 +101,8 @@ function _chipMatchesAffil(aff) {
   return false;
 }
 
+PF.panels.matchesAffiliation = _chipMatchesAffil;
+
 function _applyChipFiltersToMap() {
   /* Re-render map markers filtered to active chips, or restore all */
   const view = PF.panels._currentView || 'church';
@@ -268,8 +270,9 @@ function _openEntity(entity, type) {
   } else if (type === 'individual') {
     PF.panels.showIndividual(entity);
     PF.network.renderForIndividual(entity.ind_id);
-    const lat = PF.data._parseCoord(entity.lat);
-    const lng = PF.data._parseCoord(entity.lng);
+    const active = PF.data.getIndividualsByDate(PF.timeline.currentDate).find(ind => ind.ind_id === entity.ind_id);
+    const lat = PF.data._parseCoord(active?.lat);
+    const lng = PF.data._parseCoord(active?.lng);
     if (lat !== null && lng !== null) PF.map.focusOn(lat, lng, 12);
   } else if (type === 'unit') {
     PF.panels.showUnit(entity);
@@ -769,6 +772,11 @@ PF.panels._onSearch = function (query) {
    ================================================================ */
 PF.panels.setView = function (view) {
   PF.panels._currentView = view;
+  PF.panels._selectedIndividualId = null;
+  if (PF.map._churchHighlight) {
+    PF.map.instance.removeLayer(PF.map._churchHighlight);
+    PF.map._churchHighlight = null;
+  }
   PF.network.clear();
   PF.map.clearProperties();
   PF.map.layers.properties.clearLayers();
@@ -882,7 +890,43 @@ PF.panels._fitBattles = function () {
 /* ================================================================
    Story panel — INDIVIDUAL
    ================================================================ */
+PF.panels.updateIndividualMapStatus = function () {
+  const status = document.getElementById('individual-map-status');
+  const id = PF.panels._selectedIndividualId;
+  if (!status || !id) return;
+  const dated = PF.data.getIndividualsByDate(PF.timeline.currentDate).find(person => person.ind_id === id);
+  const year = PF.timeline.currentDate.getFullYear();
+  const record = PF.data.getIndividualById(id);
+  const marker = PF.map._individualMarkers?.get(id);
+  status.textContent = !dated
+    ? 'Not mapped in ' + year + ' (recorded timeline span ' + (record?.date_from || '?') + '–' + (record?.date_to || '?') + '). Property references are historical, not proof of presence.'
+    : !PF.panels.matchesAffiliation(dated.affiliation)
+      ? 'Hidden by the current affiliation filter.'
+      : !marker || !PF.map.layers.individuals.hasLayer(marker)
+        ? 'No mappable location for this person in ' + year + '.'
+        : 'Person shown for ' + year + '. Gold rings are linked property references, not proof of presence.';
+};
+
+function _clearIndividualSelection() {
+  const selectedId = PF.panels._selectedIndividualId;
+  PF.panels._selectedIndividualId = null;
+  PF.network.clear();
+  PF.map.clearProperties();
+  if (selectedId && ['individual','unit'].includes(PF.panels._currentView)) {
+    PF.map.renderIndividuals(PF.data.getIndividualsByDate(PF.timeline.currentDate));
+  }
+  if (PF.map._churchHighlight) {
+    PF.map.instance.removeLayer(PF.map._churchHighlight);
+    PF.map._churchHighlight = null;
+  }
+}
+
 PF.panels.showIndividual = function (ind) {
+  if (PF.map._churchHighlight) {
+    PF.map.instance.removeLayer(PF.map._churchHighlight);
+    PF.map._churchHighlight = null;
+  }
+  PF.panels._selectedIndividualId = PF.panels._currentView === 'individual' ? ind.ind_id : null;
   _setActive('browser-tob', `[data-ind-id="${ind.ind_id}"]`);
 
   const sources  = PF.data.getSourcesForEntity(ind);
@@ -903,6 +947,7 @@ PF.panels.showIndividual = function (ind) {
       <div class="story-role">
         ${h(ind.tier || '')}${ind.rank ? ' · ' + h(ind.rank) : ''}
       </div>
+      ${PF.panels._selectedIndividualId ? '<p class="property-location-note" id="individual-map-status"></p>' : ''}
     </div>
 
     <div class="story-section">
@@ -1005,7 +1050,8 @@ PF.panels.showIndividual = function (ind) {
     });
   });
 
-  /* Render property markers for this individual */
+  /* Refresh selected Network pin, then render property references. */
+  if (PF.panels._selectedIndividualId) PF.map.renderIndividuals(PF.data.getIndividualsByDate(PF.timeline.currentDate));
   PF.map.clearProperties();
   if (propLinks.length > 0) PF.map.renderProperties(propLinks);
 };
@@ -1172,6 +1218,7 @@ function _buildPropertyHoldings(propLinks) {
    Story panel — CHURCH
    ================================================================ */
 PF.panels.showChurch = function (ch) {
+  _clearIndividualSelection();
   _setActive('church-list', `[data-ch-id="${ch.ch_id}"]`);
 
   const lat     = PF.data._parseCoord(ch.lat);
@@ -1276,6 +1323,7 @@ PF.panels.showChurch = function (ch) {
    Story panel — EVENT
    ================================================================ */
 PF.panels.showEvent = function (evt) {
+  _clearIndividualSelection();
   const lat = PF.data._parseCoord(evt.lat);
   const lng = PF.data._parseCoord(evt.lng);
   if (lat !== null && lng !== null) PF.map.focusOn(lat, lng, 12);
@@ -1307,6 +1355,7 @@ PF.panels.showEvent = function (evt) {
    Story panel — UNIT
    ================================================================ */
 PF.panels.showUnit = function (unit) {
+  _clearIndividualSelection();
   const affCls  = PF.map.affiliationClass(unit.affiliation);
   const members = PF.data.getUnitMembers(unit.unit_id);
   const sources = PF.data.getSourcesForEntity(unit);
@@ -1470,6 +1519,7 @@ function _appendSourceFigures(container, figures, label) {
   section.append(heading, PF.sourceImages.gallery(figures)); container.append(section);
 }
 PF.panels.showProperty = function (property, relationship) {
+  _clearIndividualSelection();
   const sources = PF.data.getSourcesForEntity(property);
   const people = _propertyPeople(property);
   const dates = [property.date_from, property.date_to].filter(Boolean).join('–');
@@ -1528,6 +1578,7 @@ PF.panels.showSmithMaps = function () {
    fall back to a basic info panel.
    ================================================================ */
 PF.panels.showBattle = function (battle) {
+  _clearIndividualSelection();
   /* Enter Battle Mode if position data exists */
   if (PF.battle && typeof PF.battle.enter === 'function') {
     const entered = PF.battle.enter(battle);
@@ -1907,6 +1958,7 @@ PF.panels.resetStory = function () {
   document.getElementById('story-entity').classList.add('hidden');
   document.getElementById('source-tray').classList.add('hidden');
 
+  PF.panels._selectedIndividualId = null;
   PF.network.clear();
   PF.map.clearAssembly();
   PF.map.clearProperties();
