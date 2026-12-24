@@ -28,3 +28,11 @@
 .sr-property-item { display: grid; grid-template-columns: 12px minmax(0, 1fr); align-items: start; gap: .25rem .5rem; }
 .sr-property-item > .property-inline-dot { margin-top: .35rem; }
 .sr-property-item > .sr-item-meta { grid-column: 2; white-space: normal; text-align: left; line-height: 1.45; overflow-wrap: anywhere; }
+
+/* This is an approximate crossing locality, rather than a surveyed landing. */
+.pf-ferry-locality-marker .pf-property-reference-dot {
+  width: 20px; height: 20px; background: transparent;
+  border: 2px dashed #8b5b1e; box-shadow: 0 0 0 1px #fff;
+}
+/* Avoid suggesting that a modern metric radius measures Mouzon's drawing. */
+.pf-base-mouzon .pf-ferry-context-ring { display: none; }

@@ -86,3 +86,33 @@ test('location status rejects absent, malformed, or out-of-range coordinates', (
   ctx.property = { lat: '33.8', lng: '-79.3' };
   assert.equal(vm.runInContext('_propertyHasLocation(property)', ctx), true);
 });
+
+test('ferry preview deduplicates exact people while full property panel retains each role and source', () => {
+  const {PF, ctx} = environment();
+  const nodes=[];
+  ctx.document = {
+    createElement(tag) { const n={tag,children:[],textContent:'',listeners:{},append(...items){this.children.push(...items)},addEventListener(e,f){this.listeners[e]=f}};nodes.push(n);return n; },
+    getElementById:()=>null, querySelectorAll:()=>[]
+  };
+  const prop = {prop_id:'PROP_PORTS_FERRY',name:'Port’s Ferry',lat:'33.88',lng:'-79.40',coordinate_confidence:'Approximate ~1–2 km',region:'Pee Dee'};
+  PF.data.raw={PROPERTIES:[prop],INDIVIDUALS:[{ind_id:'frances',full_name:'Frances Port'},{ind_id:'mary',full_name:'Mary Port Snow'}],
+    IND_PROPERTY:[{prop_id:prop.prop_id,ind_id:'frances',relationship:'Legal ferry franchise',role:'1778 right',source_ids:'S1'},
+      {prop_id:prop.prop_id,ind_id:'frances',relationship:'Landholder',role:'1811 will',source_ids:'S2'},
+      {prop_id:prop.prop_id,ind_id:'mary',relationship:'Devisee',source_ids:'S2'}],
+    SOURCES:[{src_id:'S1',title:'1778 charter'},{src_id:'S2',title:'1811 will'}]};
+  PF.sourceImages={forProperty:()=>[]};
+  let focused; PF.map={focusFerryLocality(p){focused=p;}};
+  ctx.capture=(title,html)=>{ctx.capturedHtml=html};
+  vm.runInContext('_showEntity = capture',ctx);
+  const popup = PF.panels.buildPropertyPopup(prop);
+  assert.equal(popup.children.filter(n=>n.textContent==='Frances Port').length,1);
+  assert.equal(popup.children.filter(n=>n.textContent==='Mary Port Snow').length,1);
+  assert.match(popup.children.map(n=>n.textContent).join(' '), /2 km context radius.*not an exact ferry landing.*displaced/);
+  PF.panels.showProperty(prop);
+  assert.equal(focused,prop);
+  assert.match(ctx.capturedHtml,/Legal ferry franchise/);
+  assert.match(ctx.capturedHtml,/Landholder/);
+  assert.match(ctx.capturedHtml,/1778 charter/);
+  assert.match(ctx.capturedHtml,/1811 will/);
+  assert.equal(PF.data.raw.IND_PROPERTY.length,3);
+});

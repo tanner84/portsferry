@@ -163,6 +163,12 @@ PF.map.init = function () {
     if (view !== 'individual') {
       PF.map.layers.individuals.clearLayers();
     }
+    // Battle browse markers share the individuals group. A timeline tick
+    // clears that group twice; restore the existing battle-site view without
+    // fitting the map again or disturbing a selected animated battle.
+    if (!inBattle && view === 'battle') {
+      PF.panels._renderBattleMarkers();
+    }
     if (!inBattle && view !== 'individual' && view !== 'property') {
       PF.map.renderChurches(PF.data.getMappableChurches(), date);
     }
@@ -500,6 +506,20 @@ PF.map._propertyCoordinates = function (property) {
   return [lat, lng];
 };
 
+/* Port's Ferry is a source-derived 1–2 km locality, not a surveyed point.
+   Keep the source WGS84 coordinate and the schematic Mouzon raster separate. */
+PF.map.isFerryLocality = property => property?.prop_id === 'PROP_PORTS_FERRY';
+
+PF.map.focusFerryLocality = function (property) {
+  if (!PF.map.isFerryLocality(property)) return false;
+  const point = PF.map._propertyCoordinates(property);
+  const map = PF.map.instance;
+  if (!point || !map) return false;
+  if (PF.map._activeBase !== 'osm') PF.map.setBaseLayer('osm');
+  if (map.getZoom() < 12) map.setView(point, 12, { animate: false });
+  return true;
+};
+
 PF.map._visiblePropertyMarker = function (propId) {
   for (const [layer, markers] of PF.map._propertyMarkersByLayer) {
     const marker = markers.get(propId);
@@ -520,8 +540,12 @@ PF.map._bindPropertyPopup = function (marker, property, relationship) {
 PF.map._createPropertyMarker = function (property, relationship, layer) {
   const point = PF.map._propertyCoordinates(property);
   if (!point) return null;
+  const ferry = PF.map.isFerryLocality(property);
+  const prior = PF.map._propertyMarkersByLayer.get(layer)?.get(property.prop_id);
+  // Multiple sourced roles must not render the same locality circle twice.
+  if (ferry && prior && layer.hasLayer(prior)) return prior;
   const icon = L.divIcon({
-    className: 'pf-property-reference-marker' + (layer === PF.map.layers.routes && PF.panels?._selectedIndividualId ? ' pf-property-preview-marker' : ''),
+    className: 'pf-property-reference-marker' + (ferry ? ' pf-ferry-locality-marker' : '') + (layer === PF.map.layers.routes && PF.panels?._selectedIndividualId ? ' pf-property-preview-marker' : ''),
     html: '<span class="pf-property-reference-dot" aria-hidden="true"></span>',
     iconSize: [44, 44], iconAnchor: [22, 22], popupAnchor: [0, -8],
   });
@@ -532,7 +556,7 @@ PF.map._createPropertyMarker = function (property, relationship, layer) {
   marker.on('add', () => {
     const element = marker.getElement();
     if (element) {
-      element.setAttribute('aria-label', `${property.name || property.prop_id} — open property preview`);
+      element.setAttribute('aria-label', `${property.name || property.prop_id} — ${ferry ? 'approximate locality — ' : ''}open property preview`);
       element.setAttribute('role', 'button');
     }
   });
@@ -541,10 +565,21 @@ PF.map._createPropertyMarker = function (property, relationship, layer) {
   marker.bindTooltip(
     `<strong>${_mapEsc(property.name || property.prop_id)}</strong>` +
     (property.type ? `<br>${_mapEsc(property.type)}` : '') + acreageLine + relLine +
+    (ferry ? '<br>Approximate 2 km context; not a surveyed crossing. Mouzon may be displaced.' : '') +
     _basinTooltipLine(point[0], point[1]),
     { direction: 'top', offset: [0, -10], className: 'pf-tooltip' }
   );
   PF.map._bindPropertyPopup(marker, property, relationship);
+  if (ferry) {
+    layer.addLayer(L.circle(point, {
+      radius: 2000, color: '#8b5b1e', weight: 2, dashArray: '6 5',
+      fillColor: '#c8a86b', fillOpacity: 0.12, interactive: false,
+      className: 'pf-ferry-context-ring',
+    }));
+    // Leaflet emits popupopen on the source marker for mouse, keyboard,
+    // and programmatically opened previews. A manual base toggle remains valid.
+    marker.on('popupopen', () => PF.map.focusFerryLocality(property));
+  }
   layer.addLayer(marker);
   let index = PF.map._propertyMarkersByLayer.get(layer);
   if (!index) PF.map._propertyMarkersByLayer.set(layer, index = new Map());
@@ -566,6 +601,7 @@ PF.map.renderProperties = function (propLinks, layer = PF.map.layers.routes) {
 PF.map.openPropertyPopup = function (property, relationship) {
   const point = PF.map._propertyCoordinates(property);
   if (!point || !PF.map.instance) return false;
+  PF.map.focusFerryLocality(property);
   let marker = PF.map._visiblePropertyMarker(property.prop_id);
   if (!marker) {
     const layer = PF.map.layers.routes;
