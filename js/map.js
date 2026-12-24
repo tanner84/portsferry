@@ -336,10 +336,11 @@ PF.map.renderIndividuals = function (individuals) {
   const renderTiers = new Set(['Command', 'Company', 'Exception']);
   const view = PF.panels?._currentView;
   const selectedId = view === 'individual' ? PF.panels._selectedIndividualId : null;
+  const selectedNetwork = new Set(selectedId ? [selectedId, ...PF.data.getNetworkNeighbors(selectedId).map(n => n.individual.ind_id)] : []);
 
   individuals.forEach(ind => {
     if (['individual', 'unit'].includes(view) && !PF.panels.matchesAffiliation(ind.affiliation)) return;
-    if (!renderTiers.has(ind.tier) && !(ind.tier === 'Network' && ind.ind_id === selectedId)) return;
+    if (!renderTiers.has(ind.tier) && !(ind.tier === 'Network' && selectedNetwork.has(ind.ind_id))) return;
 
     const lat = PF.data._parseCoord(ind.lat);
     const lng = PF.data._parseCoord(ind.lng);
