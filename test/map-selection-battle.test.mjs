@@ -64,3 +64,54 @@ return {initial,afterYear,afterDay,date,duringBattle,church:titles()};
   assert.deepEqual(r.duringBattle,[]);
   assert.deepEqual(r.church,[]);
 });
+
+test('day May 1 1776 → Cowpens phase → BACK restores red Xs, ordinary browse state, and prior base', () => {
+  const fixture = `
+const noop=()=>{};
+const elements=new Map();
+const document={getElementById(id){
+  if(!elements.has(id)) elements.set(id,{events:{},hidden:false,classList:{add(c){if(c==='hidden')elements.get(id).hidden=true},remove(c){if(c==='hidden')elements.get(id).hidden=false}},addEventListener(e,f){this.events[e]=f}});
+  return elements.get(id);
+}};
+const group=()=>({items:[],clearLayers(){this.items=[]},addLayer(m){this.items.push(m);return this},addTo(){return this}});
+const L={layerGroup:group,divIcon:o=>o,marker:(point,opts)=>({point,opts,addTo(g){g.addLayer(this);return this},bindTooltip(){return this},on(){return this}})};
+const date=new Date(1776,4,1), cow={battle_id:'cowpens',name:'Battle of Cowpens',date:'1781-01-17',lat:'35.13',lng:'-81.81'};
+const battles=[cow,{battle_id:'other',name:'Another battle',lat:'34.1',lng:'-82.0'},{battle_id:'unlocated',name:'Unlocated',lat:'',lng:''}];
+let ordinaryRestores=0,fits=0,storyResets=0,phaseStories=0,postAnimation;
+const window={PF:{}};const PF=window.PF;
+const setTimeout=()=>0, clearTimeout=noop;
+`;
+  const assertions = `
+PF.timeline={currentDate:date,resolution:'day',pause:noop};
+PF.map={_activeBase:'mouzon',setBaseLayer(b){this._activeBase=b},instance:{setView:noop,fitBounds(){fits++;}},
+ layers:{individuals:group(),assembly:group()},
+ renderIndividuals(){ordinaryRestores++;this.layers.individuals.addLayer({opts:{title:'colored community pin'}});},
+ renderChurches:noop,focusOn:noop};
+PF.data={raw:{BATTLES:battles},getBattlePhases:()=>[{positions:[{unit_id:'phase unit'}]},{positions:[{unit_id:'phase unit moved'}]}],
+ getBattleCoordinates:b=>b.lat&&b.lng?{lat:Number(b.lat),lng:Number(b.lng)}:null,
+ _parseCoord:v=>v===''?null:Number(v), getIndividualsByDate:()=>[],getMappableChurches:()=>[],getBattleSequenceStatus:()=>({canAnimate:true})};
+PF.network={clear:noop};PF.panels._currentView='battle';PF.panels.resetStory=()=>{storyResets++};PF.panels.showBattlePhase=()=>{phaseStories++};
+_renderPhase=phase=>{PF.battle._layer.clearLayers();phase.positions.forEach(p=>PF.battle._layer.addLayer({opts:{title:p.unit_id}}))};
+_updateBar=noop;_showWeatherPopup=noop;_dismissWeatherPopup=noop;
+_animateTransition=(from,to,done)=>{postAnimation=done};
+PF.battle.init();PF.panels._renderBattleMarkers();
+const titles=()=>PF.map.layers.individuals.items.map(m=>m.opts.title);
+const before=titles();
+PF.battle.enter(cow);
+const during={redXs:titles(),phasePins:PF.battle._layer.items.length,base:PF.map._activeBase,hidden:elements.get('timeline-bar').hidden};
+PF.battle.setPhase(1,true);
+document.getElementById('bb-back-btn').events.click();
+const after={redXs:titles(),phasePins:PF.battle._layer.items.length,base:PF.map._activeBase,date:PF.timeline.currentDate.toISOString().slice(0,10),resolution:PF.timeline.resolution,hidden:elements.get('timeline-bar').hidden,ordinaryRestores,fits,storyResets,phaseStories};
+postAnimation();
+const storiesAfterCallback=phaseStories;
+PF.panels._currentView='individual';PF.battle.enter(cow);document.getElementById('bb-back-btn').events.click();
+return {before,during,after,storiesAfterCallback,ordinaryRestores,normalTitles:titles()};
+`;
+  const r=new Function(fixture + read('js/panels.js')+'\n'+read('js/battle.js')+assertions)();
+  assert.deepEqual(r.before,['Battle of Cowpens','Another battle']);
+  assert.deepEqual(r.during,{redXs:[],phasePins:1,base:'osm',hidden:true});
+  assert.deepEqual(r.after,{redXs:r.before,phasePins:0,base:'mouzon',date:'1776-05-01',resolution:'day',hidden:false,ordinaryRestores:0,fits:1,storyResets:1,phaseStories:1});
+  assert.equal(r.storiesAfterCallback,1);
+  assert.equal(r.ordinaryRestores,1);
+  assert.deepEqual(r.normalTitles,['colored community pin']);
+});

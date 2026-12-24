@@ -134,8 +134,17 @@ PF.battle.exit = function (silent) {
   if (PF.battle._priorBase) PF.map.setBaseLayer(PF.battle._priorBase);
   PF.battle._priorBase = null;
 
-  /* Restore community layers */
-  PF.map.renderIndividuals(PF.data.getIndividualsByDate(PF.timeline.currentDate));
+  /* Restore the browse view beneath the phase overlay. Red-X anchors
+     share the individuals layer; ordinary person pins would remove them. */
+  if (PF.panels._currentView === 'battle') {
+    PF.map.layers.individuals.clearLayers();
+    PF.map._individualMarkers = new Map();
+    PF.panels._renderBattleMarkers();
+    // BACK returns to all sites; a silent switch chooses its own viewport.
+    if (!silent) PF.panels._fitBattles();
+  } else {
+    PF.map.renderIndividuals(PF.data.getIndividualsByDate(PF.timeline.currentDate));
+  }
   PF.map.renderChurches(PF.data.getMappableChurches());
 
   if (!silent) PF.panels.resetStory();
@@ -165,8 +174,11 @@ PF.battle.setPhase = function (index, animate) {
 
   const sequence = PF.data.getBattleSequenceStatus(PF.battle._battle.battle_id);
   if (animate !== false && prevPhase !== targetPhase && sequence.canAnimate) {
+    const selectedBattle = PF.battle._battle;
     _animateTransition(prevPhase, targetPhase, () => {
-      PF.panels.showBattlePhase(PF.battle._battle, targetPhase);
+      // A delayed animation must not reopen the phase after BACK.
+      if (!PF.battle._active || PF.battle._battle !== selectedBattle || PF.battle._phases !== phases || PF.battle._phaseIndex !== index) return;
+      PF.panels.showBattlePhase(selectedBattle, targetPhase);
     });
   } else {
     _renderPhase(targetPhase);
