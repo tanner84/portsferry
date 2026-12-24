@@ -54,7 +54,7 @@ PF.network.renderForIndividual = function (ind_id) {
 
   neighbors.forEach(({ individual: neighbor, relationship }) => {
     const nPoint = visiblePoint(neighbor.ind_id);
-    if (!nPoint) return;
+    if (!nPoint || (nPoint.lat === fPoint.lat && nPoint.lng === fPoint.lng)) return;
 
     const relKey = (relationship || '').toLowerCase().trim();
     const category = PF.data.getRelationshipCategory(relationship);
