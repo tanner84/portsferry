@@ -1,0 +1,2043 @@
+{
+  "status": "PASS source-specific geographic comparison test; HISTORICAL GEOGRAPHIC ACCURACY HOLD",
+  "source": {
+    "agency": "National Park Service Division of Publications",
+    "title": "Cowpens National Battlefield park map (1997 edition per UT filename; PDF created 1998-08-14)",
+    "url": "https://maps-prod.lib.utexas.edu/maps/national_parks/cowpens_park97.pdf",
+    "sha256": "f79368b01808df4f0f1545dbbc1f895df5c7fd6eba290d481ca154c7bcb21a47",
+    "render_px": [
+      2000,
+      1736
+    ],
+    "status": "source map actual PDF visually inspected. Government brochure interpretive recreation, not field survey. Distinct source from Moncure/Babits; cannot transfer its locations."
+  },
+  "control_manifest": "registration-control.json",
+  "transform": {
+    "method": "2D similarity from 3 modern controls; three withheld road checks; source map geometry visually generalized",
+    "fit_residual_m": [
+      28,
+      18.5,
+      10
+    ],
+    "holdout_residual_m": [
+      23.5,
+      16.9,
+      2.2
+    ]
+  },
+  "method": "Segment exact printed blue/red outline ink in map render, take convex hull around each unambiguous outline, manually read nearest label/leader. Project ONLY that printed symbol hull/centroid through existing map-specific modern visual fit, round internal UTM for QA, report coarse WGS84 MGRS cells only. Repeated same labels are multiple graphic marks, not necessarily unique units. Separate source from Moncure/Babits.",
+  "warning": "Residuals quantify modern brochure alignment alone; historical reconstruction uncertainty is not known. 100 m center cells may straddle adjacent labels and are not claims of historical 100 m accuracy. Prefer 1 km public-level discussion; 100 m is private source-comparison precision. No historical exact polygon or positions, no personal locations. Do not mix with other maps or infer actual formation footprint.",
+  "trace_count": 16,
+  "patriot_graphics": 8,
+  "british_graphics": 8,
+  "traces": [
+    {
+      "trace_id": "P01",
+      "side": "Patriot",
+      "source_label": "Washington's Cavalry",
+      "graphic_group_label": "Washington cavalry diagram group",
+      "kind": "printed outlined unit graphic",
+      "source_pixel_polygon": [
+        [
+          617,
+          481
+        ],
+        [
+          616,
+          482
+        ],
+        [
+          586,
+          500
+        ],
+        [
+          584,
+          501
+        ],
+        [
+          582,
+          499
+        ],
+        [
+          579,
+          494
+        ],
+        [
+          578,
+          492
+        ],
+        [
+          578,
+          491
+        ],
+        [
+          608,
+          473
+        ],
+        [
+          610,
+          472
+        ],
+        [
+          611,
+          472
+        ],
+        [
+          612,
+          473
+        ],
+        [
+          614,
+          476
+        ]
+      ],
+      "source_pixel_centroid": [
+        597.29,
+        486.33
+      ],
+      "approx_transformed_utm_polygon_m": [
+        [
+          425819,
+          3888536
+        ],
+        [
+          425817,
+          3888535
+        ],
+        [
+          425770,
+          3888516
+        ],
+        [
+          425767,
+          3888515
+        ],
+        [
+          425765,
+          3888518
+        ],
+        [
+          425762,
+          3888526
+        ],
+        [
+          425761,
+          3888529
+        ],
+        [
+          425761,
+          3888531
+        ],
+        [
+          425808,
+          3888550
+        ],
+        [
+          425811,
+          3888551
+        ],
+        [
+          425812,
+          3888550
+        ],
+        [
+          425813,
+          3888549
+        ],
+        [
+          425816,
+          3888544
+        ]
+      ],
+      "approx_transformed_graphic_center_utm_m": [
+        425790,
+        3888533
+      ],
+      "center_1km_cell": "17S MU 25 88",
+      "center_100m_cell": "17S MU 257 885",
+      "intersecting_graphic_100m_cells": [
+        "17S MU 257 885",
+        "17S MU 258 885"
+      ],
+      "uncertainty_class": "NPS brochure interpreted graphic geotransfer only; manual map alignment; not verified 1781 location",
+      "historical_geographic_position": null,
+      "person_ids": []
+    },
+    {
+      "trace_id": "P02",
+      "side": "Patriot",
+      "source_label": "Howard's Continentals",
+      "graphic_group_label": "Howard diagram group",
+      "kind": "printed outlined unit graphic",
+      "source_pixel_polygon": [
+        [
+          634,
+          554
+        ],
+        [
+          635,
+          552
+        ],
+        [
+          655,
+          522
+        ],
+        [
+          656,
+          522
+        ],
+        [
+          658,
+          523
+        ],
+        [
+          664,
+          527
+        ],
+        [
+          665,
+          528
+        ],
+        [
+          664,
+          530
+        ],
+        [
+          644,
+          560
+        ],
+        [
+          643,
+          560
+        ],
+        [
+          641,
+          559
+        ],
+        [
+          635,
+          555
+        ]
+      ],
+      "source_pixel_centroid": [
+        649.5,
+        541.0
+      ],
+      "approx_transformed_utm_polygon_m": [
+        [
+          425827,
+          3888429
+        ],
+        [
+          425829,
+          3888431
+        ],
+        [
+          425864,
+          3888470
+        ],
+        [
+          425865,
+          3888469
+        ],
+        [
+          425868,
+          3888468
+        ],
+        [
+          425876,
+          3888461
+        ],
+        [
+          425877,
+          3888459
+        ],
+        [
+          425875,
+          3888456
+        ],
+        [
+          425840,
+          3888418
+        ],
+        [
+          425839,
+          3888418
+        ],
+        [
+          425836,
+          3888420
+        ],
+        [
+          425828,
+          3888427
+        ]
+      ],
+      "approx_transformed_graphic_center_utm_m": [
+        425852,
+        3888444
+      ],
+      "center_1km_cell": "17S MU 25 88",
+      "center_100m_cell": "17S MU 258 884",
+      "intersecting_graphic_100m_cells": [
+        "17S MU 258 884"
+      ],
+      "uncertainty_class": "NPS brochure interpreted graphic geotransfer only; manual map alignment; not verified 1781 location",
+      "historical_geographic_position": null,
+      "person_ids": []
+    },
+    {
+      "trace_id": "P03",
+      "side": "Patriot",
+      "source_label": "Howard's Continentals",
+      "graphic_group_label": "Howard diagram group",
+      "kind": "printed outlined unit graphic",
+      "source_pixel_polygon": [
+        [
+          616,
+          601
+        ],
+        [
+          607,
+          595
+        ],
+        [
+          608,
+          593
+        ],
+        [
+          628,
+          563
+        ],
+        [
+          629,
+          563
+        ],
+        [
+          631,
+          564
+        ],
+        [
+          637,
+          568
+        ],
+        [
+          638,
+          569
+        ],
+        [
+          618,
+          599
+        ]
+      ],
+      "source_pixel_centroid": [
+        622.64,
+        581.49
+      ],
+      "approx_transformed_utm_polygon_m": [
+        [
+          425791,
+          3888366
+        ],
+        [
+          425780,
+          3888376
+        ],
+        [
+          425781,
+          3888379
+        ],
+        [
+          425816,
+          3888417
+        ],
+        [
+          425818,
+          3888417
+        ],
+        [
+          425821,
+          3888415
+        ],
+        [
+          425828,
+          3888408
+        ],
+        [
+          425829,
+          3888406
+        ],
+        [
+          425794,
+          3888368
+        ]
+      ],
+      "approx_transformed_graphic_center_utm_m": [
+        425805,
+        3888392
+      ],
+      "center_1km_cell": "17S MU 25 88",
+      "center_100m_cell": "17S MU 258 883",
+      "intersecting_graphic_100m_cells": [
+        "17S MU 257 883",
+        "17S MU 258 883",
+        "17S MU 258 884"
+      ],
+      "uncertainty_class": "NPS brochure interpreted graphic geotransfer only; manual map alignment; not verified 1781 location",
+      "historical_geographic_position": null,
+      "person_ids": []
+    },
+    {
+      "trace_id": "P04",
+      "side": "Patriot",
+      "source_label": "Howard's Continentals",
+      "graphic_group_label": "Howard diagram group",
+      "kind": "printed outlined unit graphic",
+      "source_pixel_polygon": [
+        [
+          573,
+          651
+        ],
+        [
+          574,
+          649
+        ],
+        [
+          594,
+          619
+        ],
+        [
+          596,
+          620
+        ],
+        [
+          602,
+          624
+        ],
+        [
+          603,
+          625
+        ],
+        [
+          603,
+          626
+        ],
+        [
+          602,
+          628
+        ],
+        [
+          584,
+          655
+        ],
+        [
+          582,
+          657
+        ],
+        [
+          574,
+          652
+        ]
+      ],
+      "source_pixel_centroid": [
+        588.71,
+        637.33
+      ],
+      "approx_transformed_utm_polygon_m": [
+        [
+          425719,
+          3888304
+        ],
+        [
+          425721,
+          3888306
+        ],
+        [
+          425756,
+          3888345
+        ],
+        [
+          425758,
+          3888343
+        ],
+        [
+          425766,
+          3888336
+        ],
+        [
+          425767,
+          3888334
+        ],
+        [
+          425767,
+          3888333
+        ],
+        [
+          425765,
+          3888330
+        ],
+        [
+          425734,
+          3888296
+        ],
+        [
+          425730,
+          3888293
+        ],
+        [
+          425720,
+          3888302
+        ]
+      ],
+      "approx_transformed_graphic_center_utm_m": [
+        425744,
+        3888320
+      ],
+      "center_1km_cell": "17S MU 25 88",
+      "center_100m_cell": "17S MU 257 883",
+      "intersecting_graphic_100m_cells": [
+        "17S MU 257 882",
+        "17S MU 257 883"
+      ],
+      "uncertainty_class": "NPS brochure interpreted graphic geotransfer only; manual map alignment; not verified 1781 location",
+      "historical_geographic_position": null,
+      "person_ids": []
+    },
+    {
+      "trace_id": "P05",
+      "side": "Patriot",
+      "source_label": "Pickens' Militia",
+      "graphic_group_label": "Pickens diagram group",
+      "kind": "printed outlined unit graphic",
+      "source_pixel_polygon": [
+        [
+          703,
+          563
+        ],
+        [
+          703,
+          564
+        ],
+        [
+          683,
+          594
+        ],
+        [
+          682,
+          595
+        ],
+        [
+          680,
+          594
+        ],
+        [
+          674,
+          590
+        ],
+        [
+          673,
+          589
+        ],
+        [
+          673,
+          588
+        ],
+        [
+          693,
+          558
+        ],
+        [
+          694,
+          557
+        ],
+        [
+          695,
+          557
+        ],
+        [
+          701,
+          561
+        ]
+      ],
+      "source_pixel_centroid": [
+        688.16,
+        575.76
+      ],
+      "approx_transformed_utm_polygon_m": [
+        [
+          425923,
+          3888401
+        ],
+        [
+          425923,
+          3888399
+        ],
+        [
+          425888,
+          3888361
+        ],
+        [
+          425886,
+          3888360
+        ],
+        [
+          425884,
+          3888362
+        ],
+        [
+          425876,
+          3888369
+        ],
+        [
+          425875,
+          3888370
+        ],
+        [
+          425875,
+          3888372
+        ],
+        [
+          425910,
+          3888410
+        ],
+        [
+          425912,
+          3888411
+        ],
+        [
+          425913,
+          3888411
+        ],
+        [
+          425921,
+          3888404
+        ]
+      ],
+      "approx_transformed_graphic_center_utm_m": [
+        425899,
+        3888386
+      ],
+      "center_1km_cell": "17S MU 25 88",
+      "center_100m_cell": "17S MU 258 883",
+      "intersecting_graphic_100m_cells": [
+        "17S MU 258 883",
+        "17S MU 259 883",
+        "17S MU 259 884"
+      ],
+      "uncertainty_class": "NPS brochure interpreted graphic geotransfer only; manual map alignment; not verified 1781 location",
+      "historical_geographic_position": null,
+      "person_ids": []
+    },
+    {
+      "trace_id": "P06",
+      "side": "Patriot",
+      "source_label": "Pickens' Militia",
+      "graphic_group_label": "Pickens diagram group",
+      "kind": "printed outlined unit graphic",
+      "source_pixel_polygon": [
+        [
+          656,
+          636
+        ],
+        [
+          650,
+          632
+        ],
+        [
+          648,
+          630
+        ],
+        [
+          648,
+          629
+        ],
+        [
+          649,
+          627
+        ],
+        [
+          667,
+          600
+        ],
+        [
+          669,
+          598
+        ],
+        [
+          670,
+          598
+        ],
+        [
+          676,
+          602
+        ],
+        [
+          678,
+          604
+        ],
+        [
+          677,
+          606
+        ],
+        [
+          657,
+          636
+        ]
+      ],
+      "source_pixel_centroid": [
+        662.77,
+        616.88
+      ],
+      "approx_transformed_utm_polygon_m": [
+        [
+          425840,
+          3888307
+        ],
+        [
+          425833,
+          3888314
+        ],
+        [
+          425830,
+          3888317
+        ],
+        [
+          425831,
+          3888319
+        ],
+        [
+          425832,
+          3888321
+        ],
+        [
+          425864,
+          3888356
+        ],
+        [
+          425867,
+          3888358
+        ],
+        [
+          425869,
+          3888358
+        ],
+        [
+          425876,
+          3888351
+        ],
+        [
+          425879,
+          3888348
+        ],
+        [
+          425877,
+          3888345
+        ],
+        [
+          425842,
+          3888307
+        ]
+      ],
+      "approx_transformed_graphic_center_utm_m": [
+        425854,
+        3888333
+      ],
+      "center_1km_cell": "17S MU 25 88",
+      "center_100m_cell": "17S MU 258 883",
+      "intersecting_graphic_100m_cells": [
+        "17S MU 258 883"
+      ],
+      "uncertainty_class": "NPS brochure interpreted graphic geotransfer only; manual map alignment; not verified 1781 location",
+      "historical_geographic_position": null,
+      "person_ids": []
+    },
+    {
+      "trace_id": "P07",
+      "side": "Patriot",
+      "source_label": "Pickens' Militia",
+      "graphic_group_label": "Pickens diagram group",
+      "kind": "printed outlined unit graphic",
+      "source_pixel_polygon": [
+        [
+          614,
+          684
+        ],
+        [
+          615,
+          682
+        ],
+        [
+          635,
+          652
+        ],
+        [
+          639,
+          654
+        ],
+        [
+          643,
+          657
+        ],
+        [
+          644,
+          658
+        ],
+        [
+          644,
+          660
+        ],
+        [
+          624,
+          690
+        ],
+        [
+          622,
+          690
+        ],
+        [
+          616,
+          686
+        ]
+      ],
+      "source_pixel_centroid": [
+        629.42,
+        671.78
+      ],
+      "approx_transformed_utm_polygon_m": [
+        [
+          425770,
+          3888248
+        ],
+        [
+          425772,
+          3888251
+        ],
+        [
+          425807,
+          3888289
+        ],
+        [
+          425812,
+          3888285
+        ],
+        [
+          425817,
+          3888280
+        ],
+        [
+          425819,
+          3888278
+        ],
+        [
+          425818,
+          3888276
+        ],
+        [
+          425783,
+          3888237
+        ],
+        [
+          425780,
+          3888238
+        ],
+        [
+          425773,
+          3888245
+        ]
+      ],
+      "approx_transformed_graphic_center_utm_m": [
+        425795,
+        3888262
+      ],
+      "center_1km_cell": "17S MU 25 88",
+      "center_100m_cell": "17S MU 257 882",
+      "intersecting_graphic_100m_cells": [
+        "17S MU 257 882",
+        "17S MU 258 882"
+      ],
+      "uncertainty_class": "NPS brochure interpreted graphic geotransfer only; manual map alignment; not verified 1781 location",
+      "historical_geographic_position": null,
+      "person_ids": []
+    },
+    {
+      "trace_id": "P08",
+      "side": "Patriot",
+      "source_label": "Pickens' Militia",
+      "graphic_group_label": "Pickens diagram group",
+      "kind": "printed outlined unit graphic",
+      "source_pixel_polygon": [
+        [
+          589,
+          722
+        ],
+        [
+          589,
+          721
+        ],
+        [
+          609,
+          691
+        ],
+        [
+          610,
+          690
+        ],
+        [
+          611,
+          690
+        ],
+        [
+          613,
+          691
+        ],
+        [
+          619,
+          695
+        ],
+        [
+          620,
+          696
+        ],
+        [
+          600,
+          726
+        ],
+        [
+          598,
+          728
+        ]
+      ],
+      "source_pixel_centroid": [
+        604.36,
+        708.72
+      ],
+      "approx_transformed_utm_polygon_m": [
+        [
+          425726,
+          3888199
+        ],
+        [
+          425726,
+          3888201
+        ],
+        [
+          425761,
+          3888239
+        ],
+        [
+          425763,
+          3888240
+        ],
+        [
+          425765,
+          3888240
+        ],
+        [
+          425767,
+          3888238
+        ],
+        [
+          425775,
+          3888231
+        ],
+        [
+          425776,
+          3888230
+        ],
+        [
+          425741,
+          3888191
+        ],
+        [
+          425738,
+          3888189
+        ]
+      ],
+      "approx_transformed_graphic_center_utm_m": [
+        425751,
+        3888215
+      ],
+      "center_1km_cell": "17S MU 25 88",
+      "center_100m_cell": "17S MU 257 882",
+      "intersecting_graphic_100m_cells": [
+        "17S MU 257 881",
+        "17S MU 257 882"
+      ],
+      "uncertainty_class": "NPS brochure interpreted graphic geotransfer only; manual map alignment; not verified 1781 location",
+      "historical_geographic_position": null,
+      "person_ids": []
+    },
+    {
+      "trace_id": "B01",
+      "side": "British",
+      "source_label": "Dragoons",
+      "graphic_group_label": "Dragoons, upper mark (exact formation unidentified)",
+      "kind": "printed outlined unit graphic",
+      "source_pixel_polygon": [
+        [
+          932,
+          682
+        ],
+        [
+          926,
+          680
+        ],
+        [
+          924,
+          679
+        ],
+        [
+          923,
+          678
+        ],
+        [
+          924,
+          675
+        ],
+        [
+          929,
+          661
+        ],
+        [
+          930,
+          660
+        ],
+        [
+          932,
+          660
+        ],
+        [
+          938,
+          662
+        ],
+        [
+          940,
+          663
+        ],
+        [
+          940,
+          665
+        ],
+        [
+          938,
+          671
+        ],
+        [
+          934,
+          682
+        ]
+      ],
+      "source_pixel_centroid": [
+        931.76,
+        670.95
+      ],
+      "approx_transformed_utm_polygon_m": [
+        [
+          426223,
+          3888181
+        ],
+        [
+          426215,
+          3888185
+        ],
+        [
+          426213,
+          3888187
+        ],
+        [
+          426211,
+          3888189
+        ],
+        [
+          426214,
+          3888193
+        ],
+        [
+          426224,
+          3888212
+        ],
+        [
+          426225,
+          3888213
+        ],
+        [
+          426228,
+          3888213
+        ],
+        [
+          426236,
+          3888208
+        ],
+        [
+          426239,
+          3888207
+        ],
+        [
+          426238,
+          3888204
+        ],
+        [
+          426234,
+          3888196
+        ],
+        [
+          426226,
+          3888181
+        ]
+      ],
+      "approx_transformed_graphic_center_utm_m": [
+        426225,
+        3888197
+      ],
+      "center_1km_cell": "17S MU 26 88",
+      "center_100m_cell": "17S MU 262 881",
+      "intersecting_graphic_100m_cells": [
+        "17S MU 262 881",
+        "17S MU 262 882"
+      ],
+      "uncertainty_class": "NPS brochure interpreted graphic geotransfer only; manual map alignment; not verified 1781 location",
+      "historical_geographic_position": null,
+      "person_ids": []
+    },
+    {
+      "trace_id": "B02",
+      "side": "British",
+      "source_label": "Light infantry",
+      "graphic_group_label": "Light infantry, upper mark (exact formation unidentified)",
+      "kind": "printed outlined unit graphic",
+      "source_pixel_polygon": [
+        [
+          929,
+          685
+        ],
+        [
+          933,
+          687
+        ],
+        [
+          933,
+          688
+        ],
+        [
+          932,
+          691
+        ],
+        [
+          923,
+          716
+        ],
+        [
+          921,
+          721
+        ],
+        [
+          920,
+          723
+        ],
+        [
+          919,
+          723
+        ],
+        [
+          913,
+          721
+        ],
+        [
+          911,
+          720
+        ],
+        [
+          910,
+          719
+        ],
+        [
+          910,
+          718
+        ],
+        [
+          914,
+          706
+        ],
+        [
+          919,
+          692
+        ],
+        [
+          922,
+          684
+        ],
+        [
+          923,
+          683
+        ]
+      ],
+      "source_pixel_centroid": [
+        921.37,
+        703.03
+      ],
+      "approx_transformed_utm_polygon_m": [
+        [
+          426218,
+          3888178
+        ],
+        [
+          426224,
+          3888174
+        ],
+        [
+          426223,
+          3888173
+        ],
+        [
+          426221,
+          3888169
+        ],
+        [
+          426203,
+          3888135
+        ],
+        [
+          426199,
+          3888128
+        ],
+        [
+          426197,
+          3888126
+        ],
+        [
+          426196,
+          3888126
+        ],
+        [
+          426188,
+          3888130
+        ],
+        [
+          426185,
+          3888132
+        ],
+        [
+          426184,
+          3888133
+        ],
+        [
+          426184,
+          3888135
+        ],
+        [
+          426192,
+          3888151
+        ],
+        [
+          426203,
+          3888170
+        ],
+        [
+          426209,
+          3888181
+        ],
+        [
+          426210,
+          3888182
+        ]
+      ],
+      "approx_transformed_graphic_center_utm_m": [
+        426204,
+        3888154
+      ],
+      "center_1km_cell": "17S MU 26 88",
+      "center_100m_cell": "17S MU 262 881",
+      "intersecting_graphic_100m_cells": [
+        "17S MU 261 881",
+        "17S MU 262 881"
+      ],
+      "uncertainty_class": "NPS brochure interpreted graphic geotransfer only; manual map alignment; not verified 1781 location",
+      "historical_geographic_position": null,
+      "person_ids": []
+    },
+    {
+      "trace_id": "B03",
+      "side": "British",
+      "source_label": "Infantry",
+      "graphic_group_label": "Infantry, upper mark (exact formation unidentified)",
+      "kind": "printed outlined unit graphic",
+      "source_pixel_polygon": [
+        [
+          908,
+          725
+        ],
+        [
+          909,
+          723
+        ],
+        [
+          915,
+          725
+        ],
+        [
+          919,
+          727
+        ],
+        [
+          919,
+          729
+        ],
+        [
+          913,
+          746
+        ],
+        [
+          912,
+          746
+        ],
+        [
+          903,
+          743
+        ],
+        [
+          902,
+          742
+        ],
+        [
+          904,
+          736
+        ]
+      ],
+      "source_pixel_centroid": [
+        910.71,
+        734.74
+      ],
+      "approx_transformed_utm_polygon_m": [
+        [
+          426180,
+          3888125
+        ],
+        [
+          426182,
+          3888128
+        ],
+        [
+          426190,
+          3888124
+        ],
+        [
+          426195,
+          3888120
+        ],
+        [
+          426195,
+          3888117
+        ],
+        [
+          426182,
+          3888094
+        ],
+        [
+          426181,
+          3888095
+        ],
+        [
+          426169,
+          3888101
+        ],
+        [
+          426168,
+          3888102
+        ],
+        [
+          426172,
+          3888111
+        ]
+      ],
+      "approx_transformed_graphic_center_utm_m": [
+        426182,
+        3888111
+      ],
+      "center_1km_cell": "17S MU 26 88",
+      "center_100m_cell": "17S MU 261 881",
+      "intersecting_graphic_100m_cells": [
+        "17S MU 261 880",
+        "17S MU 261 881"
+      ],
+      "uncertainty_class": "NPS brochure interpreted graphic geotransfer only; manual map alignment; not verified 1781 location",
+      "historical_geographic_position": null,
+      "person_ids": []
+    },
+    {
+      "trace_id": "B04",
+      "side": "British",
+      "source_label": "Infantry",
+      "graphic_group_label": "Infantry, lower group mark A (exact formation unidentified)",
+      "kind": "printed outlined unit graphic",
+      "source_pixel_polygon": [
+        [
+          885,
+          790
+        ],
+        [
+          885,
+          789
+        ],
+        [
+          889,
+          777
+        ],
+        [
+          891,
+          772
+        ],
+        [
+          892,
+          771
+        ],
+        [
+          894,
+          771
+        ],
+        [
+          897,
+          772
+        ],
+        [
+          902,
+          774
+        ],
+        [
+          902,
+          775
+        ],
+        [
+          897,
+          790
+        ],
+        [
+          896,
+          792
+        ],
+        [
+          895,
+          793
+        ],
+        [
+          894,
+          793
+        ]
+      ],
+      "source_pixel_centroid": [
+        893.52,
+        782.01
+      ],
+      "approx_transformed_utm_polygon_m": [
+        [
+          426133,
+          3888038
+        ],
+        [
+          426133,
+          3888039
+        ],
+        [
+          426141,
+          3888055
+        ],
+        [
+          426145,
+          3888062
+        ],
+        [
+          426147,
+          3888063
+        ],
+        [
+          426150,
+          3888063
+        ],
+        [
+          426154,
+          3888061
+        ],
+        [
+          426161,
+          3888057
+        ],
+        [
+          426160,
+          3888055
+        ],
+        [
+          426150,
+          3888035
+        ],
+        [
+          426148,
+          3888033
+        ],
+        [
+          426146,
+          3888031
+        ],
+        [
+          426145,
+          3888032
+        ]
+      ],
+      "approx_transformed_graphic_center_utm_m": [
+        426147,
+        3888047
+      ],
+      "center_1km_cell": "17S MU 26 88",
+      "center_100m_cell": "17S MU 261 880",
+      "intersecting_graphic_100m_cells": [
+        "17S MU 261 880"
+      ],
+      "uncertainty_class": "NPS brochure interpreted graphic geotransfer only; manual map alignment; not verified 1781 location",
+      "historical_geographic_position": null,
+      "person_ids": []
+    },
+    {
+      "trace_id": "B05",
+      "side": "British",
+      "source_label": "Infantry",
+      "graphic_group_label": "Infantry, lower group mark B (exact formation unidentified)",
+      "kind": "printed outlined unit graphic",
+      "source_pixel_polygon": [
+        [
+          866,
+          844
+        ],
+        [
+          866,
+          842
+        ],
+        [
+          867,
+          839
+        ],
+        [
+          877,
+          811
+        ],
+        [
+          878,
+          809
+        ],
+        [
+          879,
+          808
+        ],
+        [
+          880,
+          808
+        ],
+        [
+          886,
+          810
+        ],
+        [
+          888,
+          811
+        ],
+        [
+          889,
+          812
+        ],
+        [
+          886,
+          821
+        ],
+        [
+          881,
+          835
+        ],
+        [
+          877,
+          846
+        ],
+        [
+          876,
+          848
+        ],
+        [
+          870,
+          846
+        ]
+      ],
+      "source_pixel_centroid": [
+        877.34,
+        827.66
+      ],
+      "approx_transformed_utm_polygon_m": [
+        [
+          426094,
+          3887965
+        ],
+        [
+          426094,
+          3887968
+        ],
+        [
+          426097,
+          3887972
+        ],
+        [
+          426117,
+          3888010
+        ],
+        [
+          426119,
+          3888012
+        ],
+        [
+          426120,
+          3888013
+        ],
+        [
+          426122,
+          3888013
+        ],
+        [
+          426130,
+          3888009
+        ],
+        [
+          426133,
+          3888007
+        ],
+        [
+          426134,
+          3888006
+        ],
+        [
+          426128,
+          3887993
+        ],
+        [
+          426117,
+          3887975
+        ],
+        [
+          426109,
+          3887960
+        ],
+        [
+          426107,
+          3887957
+        ],
+        [
+          426099,
+          3887961
+        ]
+      ],
+      "approx_transformed_graphic_center_utm_m": [
+        426114,
+        3887986
+      ],
+      "center_1km_cell": "17S MU 26 87",
+      "center_100m_cell": "17S MU 261 879",
+      "intersecting_graphic_100m_cells": [
+        "17S MU 260 879",
+        "17S MU 261 879",
+        "17S MU 261 880"
+      ],
+      "uncertainty_class": "NPS brochure interpreted graphic geotransfer only; manual map alignment; not verified 1781 location",
+      "historical_geographic_position": null,
+      "person_ids": []
+    },
+    {
+      "trace_id": "B06",
+      "side": "British",
+      "source_label": "Dragoons",
+      "graphic_group_label": "Dragoons, lower-left mark (exact formation unidentified)",
+      "kind": "printed outlined unit graphic",
+      "source_pixel_polygon": [
+        [
+          858,
+          865
+        ],
+        [
+          859,
+          862
+        ],
+        [
+          864,
+          848
+        ],
+        [
+          873,
+          851
+        ],
+        [
+          875,
+          852
+        ],
+        [
+          873,
+          858
+        ],
+        [
+          869,
+          869
+        ],
+        [
+          868,
+          871
+        ],
+        [
+          867,
+          871
+        ],
+        [
+          864,
+          870
+        ],
+        [
+          859,
+          868
+        ],
+        [
+          858,
+          867
+        ]
+      ],
+      "source_pixel_centroid": [
+        866.18,
+        859.6
+      ],
+      "approx_transformed_utm_polygon_m": [
+        [
+          426078,
+          3887937
+        ],
+        [
+          426080,
+          3887941
+        ],
+        [
+          426090,
+          3887960
+        ],
+        [
+          426102,
+          3887954
+        ],
+        [
+          426105,
+          3887952
+        ],
+        [
+          426101,
+          3887944
+        ],
+        [
+          426093,
+          3887929
+        ],
+        [
+          426091,
+          3887926
+        ],
+        [
+          426090,
+          3887926
+        ],
+        [
+          426085,
+          3887928
+        ],
+        [
+          426079,
+          3887932
+        ],
+        [
+          426078,
+          3887934
+        ]
+      ],
+      "approx_transformed_graphic_center_utm_m": [
+        426091,
+        3887943
+      ],
+      "center_1km_cell": "17S MU 26 87",
+      "center_100m_cell": "17S MU 260 879",
+      "intersecting_graphic_100m_cells": [
+        "17S MU 260 879",
+        "17S MU 261 879"
+      ],
+      "uncertainty_class": "NPS brochure interpreted graphic geotransfer only; manual map alignment; not verified 1781 location",
+      "historical_geographic_position": null,
+      "person_ids": []
+    },
+    {
+      "trace_id": "B07",
+      "side": "British",
+      "source_label": "Highlanders",
+      "graphic_group_label": "Highlanders mark (exact formation unidentified)",
+      "kind": "printed outlined unit graphic",
+      "source_pixel_polygon": [
+        [
+          961,
+          882
+        ],
+        [
+          961,
+          881
+        ],
+        [
+          965,
+          867
+        ],
+        [
+          970,
+          850
+        ],
+        [
+          971,
+          847
+        ],
+        [
+          972,
+          845
+        ],
+        [
+          974,
+          845
+        ],
+        [
+          981,
+          847
+        ],
+        [
+          982,
+          848
+        ],
+        [
+          982,
+          851
+        ],
+        [
+          980,
+          858
+        ],
+        [
+          975,
+          875
+        ],
+        [
+          972,
+          885
+        ],
+        [
+          968,
+          884
+        ]
+      ],
+      "source_pixel_centroid": [
+        971.8,
+        864.82
+      ],
+      "approx_transformed_utm_polygon_m": [
+        [
+          426221,
+          3887890
+        ],
+        [
+          426221,
+          3887892
+        ],
+        [
+          426230,
+          3887911
+        ],
+        [
+          426241,
+          3887934
+        ],
+        [
+          426243,
+          3887938
+        ],
+        [
+          426245,
+          3887940
+        ],
+        [
+          426248,
+          3887940
+        ],
+        [
+          426257,
+          3887936
+        ],
+        [
+          426258,
+          3887934
+        ],
+        [
+          426258,
+          3887930
+        ],
+        [
+          426253,
+          3887920
+        ],
+        [
+          426242,
+          3887897
+        ],
+        [
+          426236,
+          3887884
+        ],
+        [
+          426231,
+          3887886
+        ]
+      ],
+      "approx_transformed_graphic_center_utm_m": [
+        426240,
+        3887912
+      ],
+      "center_1km_cell": "17S MU 26 87",
+      "center_100m_cell": "17S MU 262 879",
+      "intersecting_graphic_100m_cells": [
+        "17S MU 262 878",
+        "17S MU 262 879"
+      ],
+      "uncertainty_class": "NPS brochure interpreted graphic geotransfer only; manual map alignment; not verified 1781 location",
+      "historical_geographic_position": null,
+      "person_ids": []
+    },
+    {
+      "trace_id": "B08",
+      "side": "British",
+      "source_label": "Dragoons",
+      "graphic_group_label": "Dragoons, lower-right mark (exact formation unidentified)",
+      "kind": "printed outlined unit graphic",
+      "source_pixel_polygon": [
+        [
+          1018,
+          856
+        ],
+        [
+          1023,
+          831
+        ],
+        [
+          1025,
+          823
+        ],
+        [
+          1026,
+          823
+        ],
+        [
+          1036,
+          825
+        ],
+        [
+          1036,
+          826
+        ],
+        [
+          1029,
+          861
+        ],
+        [
+          1028,
+          863
+        ],
+        [
+          1026,
+          863
+        ],
+        [
+          1021,
+          862
+        ],
+        [
+          1018,
+          861
+        ]
+      ],
+      "source_pixel_centroid": [
+        1026.57,
+        843.05
+      ],
+      "approx_transformed_utm_polygon_m": [
+        [
+          426308,
+          3887915
+        ],
+        [
+          426320,
+          3887949
+        ],
+        [
+          426325,
+          3887960
+        ],
+        [
+          426326,
+          3887960
+        ],
+        [
+          426340,
+          3887955
+        ],
+        [
+          426340,
+          3887954
+        ],
+        [
+          426322,
+          3887905
+        ],
+        [
+          426321,
+          3887903
+        ],
+        [
+          426318,
+          3887903
+        ],
+        [
+          426311,
+          3887906
+        ],
+        [
+          426307,
+          3887908
+        ]
+      ],
+      "approx_transformed_graphic_center_utm_m": [
+        426323,
+        3887931
+      ],
+      "center_1km_cell": "17S MU 26 87",
+      "center_100m_cell": "17S MU 263 879",
+      "intersecting_graphic_100m_cells": [
+        "17S MU 263 879"
+      ],
+      "uncertainty_class": "NPS brochure interpreted graphic geotransfer only; manual map alignment; not verified 1781 location",
+      "historical_geographic_position": null,
+      "person_ids": []
+    }
+  ],
+  "excluded": [
+    {
+      "source_label": "Skirmishers / Carolinians / Georgians",
+      "status": "HOLD individual point transfer; dotted graphic area only",
+      "reason": "Printed dots depict two group bands; no named people, no troop count or exact positions."
+    },
+    {
+      "source_label": "Artillery",
+      "status": "HOLD polygon transfer",
+      "reason": "Two small stroke annotations, partially adjacent to/obscured by modern exhibit symbols and infantry figures; no exact gun marks or count inferred."
+    },
+    {
+      "source_label": "Morgan's camp",
+      "status": "HOLD location transfer",
+      "reason": "Text label near walking trail; no verified historical footprint; no place inferred from text anchor."
+    }
+  ]
+}

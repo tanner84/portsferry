@@ -1,0 +1,215 @@
+{
+  "status": "PASS modern terrain; CONDITIONAL VISUAL PASS broad NPS 1997 interpretive map comparison only; HOLD exact historic geography and transfer of Moncure/Babits frames",
+  "sources": {
+    "park_brochure": {
+      "agency": "National Park Service Division of Publications",
+      "title": "Cowpens National Battlefield park map (1997 edition per UT filename; PDF created 1998-08-14)",
+      "url": "https://maps-prod.lib.utexas.edu/maps/national_parks/cowpens_park97.pdf",
+      "sha256": "f79368b01808df4f0f1545dbbc1f895df5c7fd6eba290d481ca154c7bcb21a47",
+      "render_px": [
+        2000,
+        1736
+      ],
+      "status": "source map actual PDF visually inspected. Government brochure interpretive recreation, not field survey. Distinct source from Moncure/Babits; cannot transfer its locations."
+    },
+    "modern_naip": {
+      "date": "2023-04-09",
+      "resolution_m": 2,
+      "sha256": "ef18a92813148804a6e20bdd0e79bca43c63da953228789fd586c891e6628854",
+      "crs": "EPSG:26917",
+      "shape_px": [
+        1250,
+        1250
+      ],
+      "bounds_m": [
+        425000,
+        3886600,
+        427500,
+        3889100
+      ]
+    },
+    "modern_dem": {
+      "date": "2024-12-05 through 2025-02-19",
+      "crs": "EPSG:26917",
+      "bounds_m": [
+        425000,
+        3886600,
+        427500,
+        3889100
+      ],
+      "native_resolution_m": 1,
+      "view_sample_m": 25,
+      "vertical_crs": "NAVD88 meters per source project; crop not encoded"
+    },
+    "historic_road_caveat": {
+      "source": "Bearss 1974 NPS Historic Grounds and Resource Study figs 2\u20136/13 and printed pp101,119\u2013120",
+      "url": "https://irma.nps.gov/DataStore/FileSource/Get/2188259?filename=COWP1_063_001.pdf",
+      "summary": "Intersection changes 1826\u20131845, SC11 realigned early 1930s, portions of older road obliterated in 1950s. Current roadway/trails cannot be exact 1781 trace."
+    }
+  },
+  "fit_method": {
+    "name": "2D similarity least squares (map render pixels to NAIP pixels)",
+    "formula_naip_px": "x=a*map_x-b*map_y+c; y=b*map_x+a*map_y+d",
+    "a": 0.7119377024009135,
+    "b": 0.10919925354760807,
+    "c": 22.62944262268779,
+    "d": -127.97592093784701,
+    "pixel_scale": 0.7202636802416504,
+    "rotation_deg_image": 8.720246146190437,
+    "controls": [
+      {
+        "feature": "Thicketty Mountain viewpoint round parking-loop center",
+        "map_px": [
+          992,
+          609
+        ],
+        "naip_px": [
+          649,
+          418
+        ],
+        "predicted_naip_px": [
+          662.37,
+          413.92
+        ],
+        "residual_m": 28.0
+      },
+      {
+        "feature": "Robert Scruggs parking-loop center",
+        "map_px": [
+          1280,
+          779
+        ],
+        "naip_px": [
+          858,
+          565
+        ],
+        "predicted_naip_px": [
+          848.84,
+          566.4
+        ],
+        "residual_m": 18.5
+      },
+      {
+        "feature": "Visitor Center building approximate center",
+        "map_px": [
+          376,
+          536
+        ],
+        "naip_px": [
+          236,
+          292
+        ],
+        "predicted_naip_px": [
+          231.79,
+          294.68
+        ],
+        "residual_m": 10.0
+      }
+    ],
+    "holdouts": [
+      {
+        "feature": "Thicketty parking access/Auto Loop Road junction",
+        "map_px": [
+          1041,
+          534
+        ],
+        "naip_px": [
+          716,
+          371
+        ],
+        "predicted_naip_px": [
+          705.44,
+          365.88
+        ],
+        "residual_m": 23.5
+      },
+      {
+        "feature": "Robert Scruggs parking access/Auto Loop Road junction",
+        "map_px": [
+          1297,
+          674
+        ],
+        "naip_px": [
+          864,
+          493
+        ],
+        "predicted_naip_px": [
+          872.41,
+          493.5
+        ],
+        "residual_m": 16.9
+      },
+      {
+        "feature": "Green River Road trace/Auto Loop Road east crossing",
+        "map_px": [
+          1426,
+          780
+        ],
+        "naip_px": [
+          953,
+          582
+        ],
+        "predicted_naip_px": [
+          952.68,
+          583.05
+        ],
+        "residual_m": 2.2
+      }
+    ],
+    "limitation": "Manual image feature center selection; holdout locations excluded from fit but belong to same preserved modern road network. Residuals describe visual fit ONLY. Source printed north arrow appears noticeably skewed from true projected grid north after fit, supporting schematic generalization. No affine overfit. No measured cadastral control or rigorous uncertainty surface."
+  },
+  "broad_comparison_locus": {
+    "nps_map_render_px_rect": [
+      [
+        550,
+        450
+      ],
+      [
+        1070,
+        450
+      ],
+      [
+        1070,
+        910
+      ],
+      [
+        550,
+        910
+      ]
+    ],
+    "projected_utm_polygon_m": [
+      [
+        425730,
+        3888595
+      ],
+      [
+        426471,
+        3888482
+      ],
+      [
+        426370,
+        3887827
+      ],
+      [
+        425630,
+        3887940
+      ]
+    ],
+    "status": "DISPLAY_CONTEXT_ONLY",
+    "meaning": "Rough rectangle enclosing NPS interpretive formation graphics, not the historical battlefield boundary, actual deployment, or a claim of exact unit positions. Use, if needed, solely as a broad camera framing reference, not a geographic coordinate assignment."
+  },
+  "uncertainty_classes": {
+    "M0": "Modern source coordinate; source date and datum exact; not historic feature",
+    "M1": "NPS brochure interpretive map visual fit, tens-of-meters manual residual; not historic position accuracy; no exact routes/times",
+    "H1": "Broad historic corridor or area supported by cited sources; uncertainty unquantified; no surveyed troop locations",
+    "H2": "Source-relative formation diagram graphics; geographic transform null; scene-native visual proxy only",
+    "H3": "Named person roster association or contextual testimony; geographic position null"
+  },
+  "v20_release_gate": {
+    "modern_camera": "PASS",
+    "integrated_scene_source_relative": "PASS if continuous label and no geographic unit/person coordinates",
+    "moncure_babits_registration": "HOLD",
+    "historical_person_positions": "HOLD",
+    "next": "Separate source-specific registration using dated plats and later park GIS; verify independent geographic features (not troop positions); report fit residuals, provenance and historical location uncertainty separately."
+  }
+}

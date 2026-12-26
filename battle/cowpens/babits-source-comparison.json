@@ -1,0 +1,154 @@
+{
+  "status": "HOLD geographic transfer and combined overlay. Author-specific documentary comparison only.",
+  "source": "Babits, Lawrence E. A Devil of a Whipping: The Battle of Cowpens (1998), Map10 printed p85/pdf5 and Map12 printed p91/pdf11, user-provided scan; linked edition catalog (not scan) https://iucat.iu.edu/iun/4615366 SHA256 3c5bb6a56908fcef4319358ce67979aa54f75cceec84ebd77eecb7eaf5b666b8",
+  "method": "Separate orientation and physical scale measured from each scanned figure. Single translation via shared militia group graphic centroid intentionally compares author diagrams, does not establish geographic control. Independent British generic infantry or forward screen aggregate withheld; differences expected as source states are not same phase. No actual historical location, no person positions, no cross-figure calibration. Do not deploy this transform on other maps.",
+  "features": "Map10/12 have similar nearly vertical Green River Road central trace and contour loops with no labeled elevations/modern features; p96/p102/p116/p118 include road fork and smaller frame, p108 different zoom. Need match identified period road intersections to dated plat or NPS georeferenced historic trace and corroborate with DEM before source-specific geographic transfer. Moncure earlier map compass/scale differs materially.",
+  "experiments": [
+    {
+      "map": 10,
+      "printed": 85,
+      "pdf": 5,
+      "scale_bar_px": [
+        60,
+        313
+      ],
+      "arrow_from": [
+        675,
+        805
+      ],
+      "arrow_to": [
+        783,
+        704
+      ],
+      "patriot": [
+        "Roebuck",
+        "Thomas",
+        "Brandon"
+      ],
+      "british": [
+        "7th Regiment A",
+        "7th Regiment B",
+        "Unlabeled forward eastern bar A",
+        "Unlabeled forward eastern bar B"
+      ],
+      "screen": [
+        "McDowell",
+        "Hammond"
+      ],
+      "note": "Map10 opening interpreted row incomplete: Hayes shown advanced separate, so centroid approximate.",
+      "north_img_rotation_deg": -46.918280325146824,
+      "scale_m_pixel": 0.481897233201581,
+      "graphic_anchor": {
+        "source_px": [
+          366.3333333333333,
+          186.0
+        ],
+        "NPS_collective_Pickens_graphic_utm": [
+          425824.75,
+          3888299.0
+        ]
+      },
+      "display_offset_utm": [
+        425638.70329426916,
+        3888231.2852259097
+      ],
+      "british_holdout": {
+        "source_graphic_centroid_px": [
+          403.75,
+          649.0
+        ],
+        "display_prediction_utm": [
+          426000.0271844161,
+          3888159.7704986674
+        ],
+        "NPS_generic_infantry_graphic_utm": [
+          426161.75,
+          3888074.5
+        ],
+        "graphic_residual_m": 182.82594734713055
+      },
+      "historical_geography": null,
+      "status": "HOLD geographic overlay; source graphic comparison diagnostics only",
+      "screen_holdout": {
+        "source_centroid_px": [
+          377.5,
+          531.5
+        ],
+        "prediction_utm": [
+          425950.03058811167,
+          3888189.2070997343
+        ],
+        "NPS_group_dot_centroid_utm": [
+          425982.48816561437,
+          3888165.6979829366
+        ],
+        "residual_m": 40.07708709415302
+      }
+    },
+    {
+      "map": 12,
+      "printed": 91,
+      "pdf": 11,
+      "scale_bar_px": [
+        479,
+        733
+      ],
+      "arrow_from": [
+        649,
+        621
+      ],
+      "arrow_to": [
+        758,
+        517
+      ],
+      "patriot": [
+        "Roebuck",
+        "Thomas",
+        "Hayes",
+        "Brandon",
+        "Hammond"
+      ],
+      "british": [
+        "7th Regiment A",
+        "7th Regiment B",
+        "Legion Infantry",
+        "Light Infantry"
+      ],
+      "screen": [],
+      "note": "Map12 describes militia-line firefight, not same phase as NPS brochure. Do not attach NPS position to source unit.",
+      "north_img_rotation_deg": -46.34472438870233,
+      "scale_m_pixel": 0.48,
+      "graphic_anchor": {
+        "source_px": [
+          439.2,
+          186.2
+        ],
+        "NPS_collective_Pickens_graphic_utm": [
+          425824.75,
+          3888299.0
+        ]
+      },
+      "display_offset_utm": [
+        425614.5558578354,
+        3888208.171161894
+      ],
+      "british_holdout": {
+        "source_graphic_centroid_px": [
+          419.0,
+          268.5
+        ],
+        "display_prediction_utm": [
+          425846.63806773204,
+          3888264.7145668985
+        ],
+        "NPS_generic_infantry_graphic_utm": [
+          426161.75,
+          3888074.5
+        ],
+        "graphic_residual_m": 368.07215504306055
+      },
+      "historical_geography": null,
+      "status": "HOLD geographic overlay; source graphic comparison diagnostics only"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "status": "PASS comparative graphic display ONLY; HOLD historical geographic transfer",
+  "method": "Fixed rotation from Moncure map8 printed north arrow; positive uniform similarity least squares to NPS brochure interpretive source graphic groups (not geographic controls). No personnel; no survey; no assertion of equivalent historical phases. British composite is a label-granularity approximate comparison, not individual unit matching. NPS geotransfer modern visual fit itself has tens-of-meters residuals.",
+  "source_raw_frame_px": [
+    590,
+    917
+  ],
+  "input_scene_pct_inverse": {
+    "x": "590*(.10+(xPct-12)*.45/75)",
+    "y": "917*(.12+(yPct-8)*.77/79)"
+  },
+  "theta_img_down_deg": -51.40435272638414,
+  "scale_m_per_source_raw_px": 1.06197739565088,
+  "matrix_to_utm": [
+    [
+      0.6624829760545594,
+      0.8300074067809997,
+      425407.2282519706
+    ],
+    [
+      0.8300074067809997,
+      -0.6624829760545594,
+      3888423.645621888
+    ]
+  ],
+  "controls": [
+    {
+      "group": "Washington",
+      "moncure_raw_px": [
+        313.29,
+        143.969
+      ],
+      "nps_brochure_graphic_centroid_utm": [
+        425790.0,
+        3888533.0
+      ],
+      "display_pred_utm": [
+        425734.27287988557,
+        3888588.3016307787
+      ],
+      "graphic_residual_m": 78.5097591579062
+    },
+    {
+      "group": "Howard",
+      "moncure_raw_px": [
+        169.92,
+        417.235
+      ],
+      "nps_brochure_graphic_centroid_utm": [
+        425800.3333333333,
+        3888385.3333333335
+      ],
+      "display_pred_utm": [
+        425866.1054996301,
+        3888288.269395934
+      ],
+      "graphic_residual_m": 117.249246491705
+    },
+    {
+      "group": "Pickens",
+      "moncure_raw_px": [
+        165.79000000000002,
+        480.50800000000004
+      ],
+      "nps_brochure_graphic_centroid_utm": [
+        425824.75,
+        3888299.0
+      ],
+      "display_pred_utm": [
+        425915.88650358823,
+        3888242.92418
+      ],
+      "graphic_residual_m": 107.0063543671614
+    },
+    {
+      "group": "British infantry composite",
+      "moncure_raw_px": [
+        198.82999999999998,
+        628.4506666666667
+      ],
+      "nps_brochure_graphic_centroid_utm": [
+        426161.75,
+        3888074.5
+      ],
+      "display_pred_utm": [
+        426060.5684502293,
+        3888172.338126621
+      ],
+      "graphic_residual_m": 140.7480196476961
+    }
+  ],
+  "holdout": {
+    "group": "Skirmishers collective (source dot band, not individuals)",
+    "moncure_raw_px": [
+      176.41,
+      524.524
+    ],
+    "nps_brochure_graphic_centroid_utm": [
+      425982.48816561437,
+      3888165.6979829366
+    ],
+    "display_pred_utm": [
+      425959.4556788108,
+      3888222.579007986
+    ],
+    "graphic_residual_m": 61.36730773811815
+  },
+  "fit_rms_m": 113.10562872333522,
+  "limitation": "Map8 printed scale 500 yd/135 px implies ~3.3867 m per 1180px render px, ~3.69m per 590px raw frame px; this display scale ~1.06 is not historical distance. Fixed printed scale terrain match failed. Source group centroid residuals 78\u2013141m and skirmisher holdout ~61m; these quantify graphics disagreement only, NOT historical position uncertainty. Use in combined visual scene only, no coordinates exported/attached to people or units; label icon geometry as approximate source-relative visual alignment; no source raster copied."
+}

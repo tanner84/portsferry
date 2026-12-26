@@ -1,0 +1,106 @@
+{
+  "status": "PASS modern terrain; HOLD historic registration and troop mapping",
+  "source": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/SC_Northern_D24/TIFF/USGS_1M_17_x42y389_SC_Northern_D24.tif",
+  "metadata": "https://www.fisheries.noaa.gov/inport/item/79557",
+  "acquisition_range": [
+    "2024-12-05",
+    "2025-02-19"
+  ],
+  "publication": "2026-04-16",
+  "actual_horizontal_crs": "EPSG:26917 NAD83 UTM zone 17N",
+  "project_vertical_crs": "EPSG:5703 NAVD88 metres per metadata, no vertical CRS encoded in 1m crop",
+  "original_project_horizontal_crs": "EPSG:6346 NAD83(2011) UTM17N",
+  "original_project_resolution_m": 0.5,
+  "actual_crop_pixel_m": 1,
+  "crop_shape": [
+    2500,
+    2500
+  ],
+  "crop_valid": 6250000,
+  "nodata": -999999,
+  "minmax_m": [
+    262.9234313964844,
+    300.19415283203125
+  ],
+  "geotransform": [
+    424999.99995737476,
+    1,
+    0,
+    3889099.9999906854,
+    0,
+    -1
+  ],
+  "bounds_utm_m": [
+    425000,
+    3886600,
+    427500,
+    3889100
+  ],
+  "bounds_wgs84_lon_lat": [
+    [
+      -81.8233181,
+      35.1419938
+    ],
+    [
+      -81.8230912,
+      35.119453
+    ],
+    [
+      -81.7956572,
+      35.1196362
+    ],
+    [
+      -81.7958765,
+      35.1421771
+    ]
+  ],
+  "rights": "public CC0 project data; cartography derived, no satellite imagery",
+  "negative_test": {
+    "source": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/SC_SavannahPeeDee_2019_B19/TIFF/USGS_1M_17_x42y389_SC_SavannahPeeDee_2019_B19.tif",
+    "metadata": "https://www.fisheries.noaa.gov/inport/item/65959",
+    "same_crop_valid": 0,
+    "same_crop_total": 6250000,
+    "same_crop_all_nodata": -999999,
+    "sha256": "8c3c7d43a573854b77053c984c8b09ae2de21507ff17bf0727459b5edc89b149",
+    "size_bytes": 117890,
+    "archive_as_usable_terrain": false
+  },
+  "historical_controls": {
+    "source": "Bearss 1974 NPS PDF fig1 p208, figs2-6 pp212-220, fig13 p234; printed pp101,103-104,119-120",
+    "road_date_warning": "junction changes between 1826 and 1845; SC11 realigned early 1930s; Top Soil Road obliterated in part 1950s",
+    "safe_controls": "dated modern monuments/house for later map only, original plats and stable drainage features for qualified comparisons; actual matched point pairs not yet obtained",
+    "hold": "Geographic transfer from Moncure, exact historic road and camp/individual/unit positions not established; no grid/world placement of those data"
+  },
+  "files": [
+    {
+      "name": "SC_Northern_D24_cowpens_crop.tif",
+      "bytes": 18488070,
+      "sha256": "5f750a15eadee57c39364bd2a00ae47d34d414183fd039e5648d160fb00f4075"
+    },
+    {
+      "name": "cowpens-modern-terrain-control.png",
+      "bytes": 2291807,
+      "sha256": "950723f5971dd799a47fc3b7d32290c06f1b1f404c915274a06d117bc8e2e58b"
+    },
+    {
+      "name": "cowpens-modern-hillshade.png",
+      "bytes": 1782036,
+      "sha256": "d572ddddb54967b7275ce3e846d4d502a147871212a39a20833ca9e1f0ca04da"
+    },
+    {
+      "name": "cowpens-modern-hillshade.pgw",
+      "bytes": 55,
+      "sha256": "ed3dd3c815cc1dd09359380249f80a047cf8134609d18bf5f2d9a23567dbb695"
+    },
+    {
+      "name": "GEOGRAPHIC-CONTROL.md",
+      "bytes": 14040,
+      "sha256": "693b15f1543356e4d35f145780324e37e72107bf128f783fce554ea7f6f5a1c4"
+    },
+    {
+      "name": "render-control.py",
+      "bytes": 3108,
+      "sha256": "4867fdbcc59225e42e17764647623c82c8f189fd67cb5080fc7594e541671ad4"
+    }
+  ]
+}

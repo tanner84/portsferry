@@ -1,0 +1,30 @@
+{
+  "status": "COMPARATIVE_GRAPHIC_DISPLAY_ONLY; HISTORICAL_GEOGRAPHIC_TRANSFER_HOLD",
+  "source": "John Moncure, The Cowpens Staff Ride and Battlefield Tour (1996), source-relative Map 8\u201314 symbol readings; point percentages retained from separate historical evidence review",
+  "modern_crop": {
+    "crs": "EPSG:26917",
+    "bounds_m": [
+      425000,
+      3886600,
+      427500,
+      3889100
+    ]
+  },
+  "display_region": {
+    "modern_context_center_easting": 426050,
+    "modern_context_center_northing": 3888210,
+    "normalized_camera_center_x": -0.08,
+    "normalized_camera_center_y": -0.144,
+    "justification": "NPS brochure interpretive-map vicinity used to frame the shared camera. The playback icons use a separate source-graphic comparison fit, not geographic unit coordinates."
+  },
+  "geographic_unit_position": null,
+  "geographic_person_position": null,
+  "history_limit": "No survey or verified geographic transfer. Do not assign UTM/MGRS cell references to playback formation icons, individuals, or historical arrows. No exact battle timing, troop routes or individual locations. Source diagram and NPS publication graphics represent distinct interpretations.",
+  "source_comparison": {
+    "manifest": "moncure-nps-display-fit.json",
+    "method": "Original raw source aspect ratio and printed north-arrow orientation; uniform display fit to four group graphic centroids in transferred NPS map; independent skirmisher graphic holdout. Graphic residuals quantify disagreement between source graphics, not historical geographic accuracy.",
+    "rms_graphic_difference_m": 113.1056,
+    "holdout_graphic_difference_m": 61.3673,
+    "historic_printed_scale_terrain_fit": "FAIL"
+  }
+}

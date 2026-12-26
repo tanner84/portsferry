@@ -1644,9 +1644,10 @@ PF.panels.showBattle = function (battle) {
   _wireBattleRecordLinks();
 };
 
-function _buildBattleRecord(battle) {
+function _buildBattleRecord(battle, include3D = true) {
   const sources = PF.data.getSourcesForEntity(battle);
   return `<div class="story-section">
+    ${include3D && battle.battle_id === 'bat_002' ? `<p><a class="story-prose" href="/battle/cowpens/">Open Cowpens 3D battle study</a></p>` : ''}
     ${battle.outcome ? _dataRow('Recorded outcome', h(battle.outcome)) : ''}
     ${battle.imported_from ? _dataRow('Reconstruction attribution', h(battle.imported_from)) : ''}
     ${battle.description ? `<p class="story-prose">${h(battle.description)}</p>` : ''}
@@ -1729,7 +1730,8 @@ PF.panels.showBattlePhase = function (battle, phase) {
         ${battle.imported_from ? ' · ' + h(battle.imported_from) : ''}
       </div>
       ${sequenceNeedsReview ? `<p class="battle-confidence-banner confidence-low">Movement animation unavailable: recorded positions contain conflicting or missing sequence information. All position records remain available to browse.</p>` : ''}
-      <details><summary>Battle record and sources</summary>${_buildBattleRecord(battle)}</details>
+      ${battle.battle_id === 'bat_002' ? `<p><a class="story-prose" href="/battle/cowpens/">Open Cowpens 3D battle study</a></p>` : ''}
+      <details><summary>Battle record and sources</summary>${_buildBattleRecord(battle, false)}</details>
     </div>
 
     ${_buildWeatherSection(battle)}

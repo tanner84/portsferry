@@ -1,0 +1,104 @@
+{
+  "version": "PF-COWPENS-GEO-v22.1",
+  "coordinateFrame": "Modern terrain: NAD83 / UTM zone 17N (EPSG:26917)",
+  "geographicDisplay": "WGS84 geographic (EPSG:4326), approximate; default NAD83→WGS84 transformation evaluated by GDAL",
+  "grid": "17S MU (modern WGS84 reference cells; 1 km or 100 m)",
+  "boundsUTM": [
+    425000,
+    3886600,
+    427500,
+    3889100
+  ],
+  "dem": {
+    "name": "USGS National Map SC Northern D24",
+    "source": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/SC_Northern_D24/TIFF/USGS_1M_17_x42y389_SC_Northern_D24.tif",
+    "metadata": "https://www.fisheries.noaa.gov/inport/item/79557",
+    "acquisition": "Dec 5, 2024–Feb 19, 2025 (project range)",
+    "sha256": "5f750a15eadee57c39364bd2a00ae47d34d414183fd039e5648d160fb00f4075",
+    "sourcePixelMeters": 1,
+    "webElevationSamplesMeters": 25,
+    "verticalDatum": "NAVD88 metres per project metadata; vertical CRS not encoded in the 1m crop",
+    "localAbsoluteAccuracy": "Not independently verified. Source pixel spacing is not position or elevation accuracy.",
+    "reportedDatasetQuality": {
+      "horizontalClassRMSEXandY_m": 0.36,
+      "reportedClass95Percent_m": 0.502,
+      "verticalClassRMSEZ_m": 0.1,
+      "USGS_DEM_NVA_RMSE_m": 0.0499,
+      "USGS_DEM_VVA_95th_percentile_m": 0.18,
+      "source": "https://www.fisheries.noaa.gov/inport/item/79557",
+      "sourceSection": "Data Quality, updated 2026-12-16, accessed 2026-12-25",
+      "qualification": "Dataset-level class and published vertical check only; not local crop/25m web mean accuracy or historical position uncertainty."
+    }
+  },
+  "imagery": {
+    "name": "USDA NAIP, via USGS National Map",
+    "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+    "acquisition": "Apr 9, 2023",
+    "nativePixelMeters": 0.6,
+    "webTextureMeters": 2,
+    "sourceSha256": "111af9b36c6ea710cde92b74cfb6af311a121a6c46156e172bd044d69fc13f38",
+    "localAbsoluteAccuracy": "Not independently verified. Imagery resolution is not georeferencing accuracy."
+  },
+  "comparisonSources": {
+    "nps": {
+      "citation": "NPS Division of Publications, Cowpens park map (1997 file; PDF made 1998)",
+      "source": "https://maps-prod.lib.utexas.edu/maps/national_parks/cowpens_park97.pdf",
+      "sourceSHA256": "f79368b01808df4f0f1545dbbc1f895df5c7fd6eba290d481ca154c7bcb21a47",
+      "transformId": "PF-COWPENS-NPS-BROCHURE-20261225-v1",
+      "transformSHA256": "c1edf704407295b1e70f11229162997eb6254e1cdf88311ea307626b3d08d68d",
+      "controlsResidualM": [
+        28,
+        18.5,
+        10
+      ],
+      "withheldResidualM": [
+        23.5,
+        16.9,
+        2.2
+      ],
+      "residualMeaning": "Modern brochure alignment checks only, not a measured historical error/confidence or troop location.",
+      "accuracy": "Historical location uncertainty unknown; geographic transfer of printed graphics only."
+    },
+    "moncure": {
+      "citation": "John Moncure, The Cowpens Staff Ride and Battlefield Tour (1996), Maps 8–14",
+      "source": "https://www.govinfo.gov/content/pkg/GOVPUB-D110-PURL-LPS59122/pdf/GOVPUB-D110-PURL-LPS59122.pdf",
+      "sourceSHA256": "51c06ab2178a87a0accdb22d0dac370922f0a03090920079777a1714722a27fa",
+      "transformId": "PF-COWPENS-MONCURE-NPS-COMPARISON-20261225-v1",
+      "transformSHA256": "68a331d7e67698fd0f550f71e8c725e24ccdc75216ee74a87fd3602b0115a77e",
+      "graphicResidualRmsM": 113.1,
+      "withheldGraphicResidualM": 61.4,
+      "terrainFit": "HOLD: fixed printed scale contour trial failed independent validation; incomplete DEM coverage.",
+      "accuracy": "Graphic comparison offsets only; historical position uncertainty unknown; no historical coordinates."
+    },
+    "babits": {
+      "citation": "Lawrence E. Babits, A Devil of a Whipping (1998), maps 10 and 12 (printed pp85,91)",
+      "source": "https://iucat.iu.edu/iun/4615366",
+      "sourceSHA256": "3c5bb6a56908fcef4319358ce67979aa54f75cceec84ebd77eecb7eaf5b666b8",
+      "transformId": null,
+      "comparisonSHA256": "65102158e31cb149df9d93bec0b37c138fdad9a2bc629188a284cbb542f0812d",
+      "graphicWithheldResidualM": [
+        182.8,
+        368.1
+      ],
+      "accuracy": "Source-specific diagnostic only; registered overlay HOLD; historical position uncertainty unknown."
+    }
+  },
+  "precision": {
+    "utmDisplayMeters": 100,
+    "mgrsCellSizesMeters": [
+      1000,
+      100
+    ],
+    "latLonDecimalDegrees": 3,
+    "note": "Readout rounding / cell size / raster sampling ≠ measured accuracy. UTM nearest 100 m, MGRS enclosing cells truncated, decimal degrees rounded."
+  },
+  "accuracy": {
+    "modern": "Local absolute terrain/imagery position and elevation accuracy not independently established.",
+    "historic": "Unknown; no historical unit or individual geographic location is asserted."
+  },
+  "method": {
+    "datum": "GDAL 3.10.3 default EPSG:26917→32617 transform differs by approximately 0.000106 m in checked crop corners/center. Does NOT establish datum-realization/epoch accuracy. Use modern coarse reference only.",
+    "mgrs": "https://earth-info.nga.mil/index.php?action=coordsys&dir=coordsys",
+    "conversion": "Scoped inverse Transverse Mercator on WGS84-compatible UTM frame; compared to independent GDAL EPSG:26917→4326 at representative crop locations."
+  }
+}
