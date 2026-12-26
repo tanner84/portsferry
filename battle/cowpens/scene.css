@@ -250,3 +250,65 @@
 @media(max-width:760px){#phaseTitle{min-height:1.14em;max-height:1.14em;-webkit-line-clamp:1}#phaseSummary{min-height:2.5em;max-height:2.5em}}
 
 .campaign-return{color:inherit;text-decoration:underline;text-underline-offset:2px}.campaign-return:focus-visible{outline:2px solid #e4c481;outline-offset:2px}
+
+/* Compact HUD: preserve all documentary controls while maximizing battlefield space. */
+@media(min-width:901px){
+ #formationRail{padding:4px 12px;gap:4px 10px;grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:center}
+ .formation-rail-heading{grid-column:1/-1;gap:8px;font-size:11px;line-height:1.2}
+ .formation-rail-heading b,.formation-rail-key{font-size:10px}
+ .formation-side-row{gap:6px}
+ .formation-side-label{flex:0 0 auto;min-width:34px;font-size:11px}
+ .formation-chips{gap:4px;padding:2px 0;scrollbar-width:thin;height:46px;overflow-x:scroll;overflow-y:hidden}
+ .formation-chip{min-height:30px;min-width:64px;padding:3px 6px}
+ .formation-chip b{font-size:10px}.formation-chip small{font-size:9px}
+ #mapReadout,#app.detail-open #mapReadout{
+  grid-template-columns:minmax(76px,.68fr) minmax(139px,1.1fr) minmax(104px,.85fr) minmax(134px,1.05fr) minmax(152px,1.15fr) minmax(177px,1.3fr);
+  gap:0;padding:4px 12px;line-height:1.13;align-items:center
+ }
+ #mapReadout .map-readout-lead,#mapReadout .coordinate-cell,#app.detail-open #mapReadout .coordinate-cell,#app.detail-open #mapReadout .map-readout-lead{
+  padding:0 8px;gap:2px;min-width:0
+ }
+ #mapReadout .map-readout-lead{padding-left:0}
+ #mapReadout .coordinate-cell:nth-child(3){border-right:1px solid #a8b6a028}
+ #mapReadout .coordinate-cell:last-child{padding-right:0;border:0}
+ #mapReadout .map-readout-lead b,#mapReadout .map-readout-lead span,#mapReadout .coordinate-cell span{font-size:10px}
+ #mapReadout .coordinate-cell strong,#app.detail-open #mapReadout .coordinate-cell strong{font-size:12px;line-height:1.15;overflow-wrap:normal}
+ #mapReadout .coordinate-cell small{font-size:10px;line-height:1.15}
+ #mapReadout .source-cell strong,#mapReadout .limits-cell strong,#app.detail-open #mapReadout .source-cell strong,#app.detail-open #mapReadout .limits-cell strong{font-size:11px}
+ #mapReadout #rendererStatus{display:block}
+ #timeline,#app.detail-open #timeline{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4px 12px;padding:5px 12px;align-items:center}
+ #timeline:has(.track-status:not([hidden])){row-gap:4px}
+ .track-status{padding:1px 0 3px;gap:8px;min-height:24px;font-size:11px}
+ .track-status button,.track-status #clearTrack{padding:2px 7px;min-height:24px;font-size:11px}
+ .phase-context{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"number title evidence" "summary summary summary";gap:2px 8px;align-items:center;min-width:0;margin:0}
+ #phaseNumber{grid-area:number;white-space:nowrap;font-size:10px}
+ #phaseTitle{grid-area:title;font-size:20px;line-height:1.15;min-height:0;max-height:none;display:block;overflow:visible}
+ #phaseSummary{grid-area:summary;font-size:12px;line-height:1.2;margin:0;min-height:0;max-height:none;display:block;overflow:visible;max-width:none}
+ #phaseEvidence{grid-area:evidence;white-space:nowrap;padding:3px 0;font-size:11px;min-height:26px}
+ .playback{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 6px;align-items:center;min-width:0}
+ .play-controls{justify-content:flex-start;gap:4px}
+ .play-controls button{min-width:32px;min-height:32px;height:32px;padding:2px 7px}
+ .play-controls #play{min-width:70px;white-space:nowrap}
+ #phaseButtons{margin:0;gap:4px;min-width:0}
+ #phaseButtons button{height:32px;min-width:26px;padding:2px}
+ #phaseProgress{grid-column:1/-1;margin:0}
+ .foot-note{grid-column:1/-1;gap:3px;align-items:center;line-height:1.15;font-size:10px}
+ #earlierToggle{padding:2px 0;font-size:10px}
+}
+@media(min-width:1500px){
+ #formationRail{grid-template-columns:minmax(190px,235px) minmax(0,4fr) minmax(0,7fr);gap:8px}
+ .formation-rail-heading{grid-column:auto;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.12;min-height:54px}
+ .formation-rail-key{margin-left:0}
+ .formation-chip{min-height:32px}
+}
+/* A narrow desktop pane leaves less map width than the viewport suggests.
+   Let readout cells wrap without cropping or sharing the evidence panel.
+   The previously approved tablet/phone layout remains unchanged at <=900px. */
+@media(min-width:901px) and (max-width:1250px){
+ #app.detail-open .formation-rail-heading{min-height:28px}
+ #app.detail-open #mapReadout{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 0}
+ #app.detail-open #mapReadout .coordinate-cell:nth-child(3){border-right:0}
+ #app.detail-open #timeline{grid-template-columns:minmax(0,1fr);gap:4px}
+ #app.detail-open .phase-context{grid-template-columns:auto minmax(0,1fr) auto}
+}
+@media(min-width:901px) and (max-width:1000px){#app.detail-open .formation-rail-heading{min-height:40px}}
